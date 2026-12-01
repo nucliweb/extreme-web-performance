@@ -1,0 +1,16 @@
+{
+  "name": "extreme-web-performance",
+  "private": true,
+  "type": "module",
+  "description": "Extreme web performance: deep trace analysis with Chrome DevTools and Perfetto, Core Web Vitals, and modern frontend standards with Modern Web Guidance. DevFest Menorca 2026 (CA/ES/EN).",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "start": "node scripts/build.js && node scripts/serve.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "crux": "node scripts/crux.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,43 @@
+{
+  "source": "CrUX API, records:queryRecord, origin level",
+  "formFactor": "PHONE",
+  "percentile": 75,
+  "lastDate": "2026-11-29",
+  "sites": [
+    {
+      "id": "trasmed",
+      "origin": "https://www.trasmed.com",
+      "lcp": 3158,
+      "inp": 384,
+      "cls": 0.24
+    },
+    {
+      "id": "balearia",
+      "origin": "https://www.balearia.com",
+      "lcp": 3645,
+      "inp": 508,
+      "cls": 0.12
+    },
+    {
+      "id": "artiem",
+      "origin": "https://www.artiemhotels.com",
+      "lcp": 3182,
+      "inp": 229,
+      "cls": 0.01
+    },
+    {
+      "id": "ria",
+      "origin": "https://www.riamenorca.com",
+      "lcp": 2133,
+      "inp": 164,
+      "cls": 0.21
+    },
+    {
+      "id": "xoroi",
+      "origin": "https://www.covadenxoroi.com",
+      "lcp": 1970,
+      "inp": 76,
+      "cls": 0.12
+    }
+  ]
+}

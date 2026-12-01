@@ -1,0 +1,700 @@
+/* Visual language of the webperf-snippets demos (public/demos/README.md in
+   that repository), so slides and demos read as one set. Both themes come
+   from light-dark(): the system decides, unless data-theme forces one. */
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0d1117);
+  --surface: light-dark(#f6f8fa, #161b22);
+  --surface2: light-dark(#eaeef2, #21262d);
+  --border: light-dark(#d0d7de, #30363d);
+  --text: light-dark(#1f2328, #e6edf3);
+  --muted: light-dark(#656d76, #8b949e);
+  --accent: light-dark(#0969da, #58a6ff);
+  --tab-active-bg: light-dark(#dbeafe, #1c2a3f);
+  --c-good: light-dark(#1a7f37, #3fb950);
+  --c-mid: light-dark(#9a6700, #e3b341);
+  --c-poor: light-dark(#cf222e, #f85149);
+
+  /* One color per pillar, taken from the phase colors of the demos. Text on
+     a pillar color uses --on-pillar, with AA contrast in both themes. */
+  --pillar-cwv: light-dark(#0969da, #58a6ff);
+  --pillar-extrem: light-dark(#bf3989, #f778ba);
+  --pillar-modern: light-dark(#1b7c83, #39c5cf);
+  --on-pillar: light-dark(#ffffff, #0d1117);
+
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --controls-height: 0px;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+[data-pillar='cwv'] { --pillar: var(--pillar-cwv); }
+[data-pillar='extrem'], [data-section='extrem'] { --pillar: var(--pillar-extrem); }
+[data-pillar='modern'], [data-section='modern'] { --pillar: var(--pillar-modern); }
+[data-section='cwv'] { --pillar: var(--pillar-cwv); }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.5 var(--font);
+}
+
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+kbd {
+  font: 0.85em var(--mono);
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+/* ------------------------------------------------------------------ Slides */
+
+#deck { container-type: inline-size; }
+
+.slide {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.6em;
+  padding: 4cqi 6cqi;
+  border-bottom: 1px solid var(--border);
+  /* Readable at every size, never below 1rem; --fit shrinks a crowded slide. */
+  font-size: max(1rem, calc(2.1cqi * var(--fit, 1)));
+}
+
+.slide h1, .slide h2 { margin: 0; line-height: 1.15; text-wrap: balance; }
+.slide h1 { font-size: 2.4em; }
+.slide h2 { font-size: 1.9em; }
+.slide p { margin: 0; max-width: 60ch; text-wrap: pretty; }
+
+/* The script hides every slide but the current one; display: flex above
+   must not override the hidden attribute. */
+.slide[hidden] { display: none; }
+
+/* Presentation: one slide fills the screen above the controls bar. */
+.js[data-mode='slides'] .slide {
+  height: calc(100dvh - var(--controls-height));
+  overflow: auto;
+  border-bottom: 0;
+}
+
+/* Notes: part of the content, toggled with N. Without the script they show. */
+.notes {
+  margin-top: 1em;
+  padding: 0.8em 1em;
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  border-radius: 0 6px 6px 0;
+  font-size: max(1rem, 0.7em);
+}
+.notes p { max-width: 75ch; }
+.notes p + p { margin-top: 0.6em; }
+.notes-heading {
+  margin: 0 0 0.4em;
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.js[data-notes='hidden'] .notes { display: none; }
+
+/* ------------------------------------------------------------------- Cover */
+
+/* The title fills the slide; the byline and the GDG Menorca logo share the
+   bottom edge, one at each side. */
+.cover-main { flex: 1; display: flex; align-items: center; }
+.cover-title { font-size: 2.6em; max-width: 22ch; }
+.cover-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1em 2em;
+}
+.cover-byline { color: var(--muted); font-size: 1.1em; }
+.cover-logo { display: block; width: auto; height: 3em; }
+.cover-logo .logo-name { fill: var(--text); }
+.cover-logo .logo-chapter { fill: var(--muted); }
+
+/* The pillar words of the title. Each step paints one with its color; an
+   inactive step leaves the word as plain text. */
+mark.pillar {
+  color: var(--on-pillar);
+  background: var(--pillar);
+  padding: 0 0.15em;
+  border-radius: 0.12em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+mark.pillar[data-step-off] { color: inherit; background: transparent; }
+/* Only after the first paint: the page loads with every pillar painted (for
+   readers without the script) and must not fade them out on load. */
+[data-ready] mark.pillar { transition: background-color 0.3s, color 0.3s; }
+
+/* ------------------------------------------------------- Pillar sections */
+
+.slide-section {
+  background: color-mix(in srgb, var(--pillar) 14%, var(--bg));
+  /* A shadow, not a border: it paints the stripe without taking space, so
+     the content and the pillar track stay put from slide to slide. */
+  box-shadow: inset 1.2cqi 0 var(--pillar);
+}
+.section-kicker {
+  font-size: 0.8em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text);
+}
+.section-title { font-size: 3.4em !important; }
+.section-lead { font-size: 1.3em; }
+
+/* The three pillars at the foot of every slide of a pillar, with the
+   current one filled; aria-current says it without color. */
+.pillar-track {
+  display: flex;
+  gap: 0.5em;
+  margin: auto 0 0;
+  padding: 1em 0 0;
+  list-style: none;
+  /* From the width of the deck, not from the slide: --fit shrinks a crowded
+     slide, and the track must keep its size and place on every slide. */
+  font-size: max(0.875rem, calc(2.1cqi * 0.55));
+}
+.pillar-track li {
+  padding: 0.2em 0.7em;
+  border: 1px solid var(--pillar);
+  border-radius: 4px;
+  color: var(--text);
+}
+.pillar-track li[aria-current='step'] {
+  color: var(--on-pillar);
+  background: var(--pillar);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------- Data tables */
+
+table { border-collapse: collapse; }
+.slide table { font-size: 0.8em; }
+.slide caption { caption-side: top; text-align: start; color: var(--muted); padding-bottom: 0.6em; }
+.slide th, .slide td { padding: 0.35em 0.8em; border-bottom: 1px solid var(--border); text-align: start; }
+.slide thead th {
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  background: var(--surface2);
+}
+.slide .num { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.is-good { color: var(--c-good); }
+.is-poor { color: var(--c-poor); font-weight: 600; }
+.crux-table tr.is-chosen { background: color-mix(in srgb, var(--pillar) 6%, transparent); }
+.crux-table tr.is-chosen th { box-shadow: inset 4px 0 var(--pillar); }
+.badge {
+  display: inline-block;
+  margin-inline-start: 0.4em;
+  padding: 0 0.5em;
+  border-radius: 4px;
+  font-size: 0.75em;
+  font-weight: 600;
+  color: var(--on-pillar);
+  background: var(--pillar);
+  vertical-align: 0.1em;
+}
+.takeaway { font-weight: 600; }
+.source { color: var(--muted); font-size: 0.7em; }
+
+/* Icons of the demos: a mask draws the shape, the color is the status tone. */
+.ic {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  margin-inline-end: 0.3em;
+  vertical-align: -0.2em;
+  background: currentColor;
+  -webkit-mask: var(--ic-shape) center / contain no-repeat;
+  mask: var(--ic-shape) center / contain no-repeat;
+}
+.ic-ok { --ic-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='m8 12.5 3 3 5-6'/%3E%3C/svg%3E"); color: var(--c-good); }
+.ic-bad { --ic-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='m9 9 6 6M15 9l-6 6'/%3E%3C/svg%3E"); color: var(--c-poor); }
+.ic-warn { --ic-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z'/%3E%3Cpath d='M12 9.5v4.2M12 17h.01'/%3E%3C/svg%3E"); color: var(--c-mid); }
+
+/* Steps of a [data-build] list keep their place while hidden. */
+[data-build] > [data-step-off] { visibility: hidden; }
+/* A card still to come shows only its outline, like a skeleton, so the
+   slide does not look empty; its content stays hidden from everyone. */
+:is(.cwv-card, .source-card, .reading)[data-step-off] {
+  visibility: visible;
+  background: transparent;
+  border-style: dashed;
+}
+:is(.cwv-card, .source-card, .reading)[data-step-off] > * { visibility: hidden; }
+
+/* Charts drawn from tables: visual view shows the chart, text view the table. */
+/* A table ignores width: 1px, so when it is long it is hidden through a
+   wrapper that clips it; otherwise it would still make the slide scroll. */
+[data-view='visual'] :is(.chart-table, .chart-data) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[data-view='text'] .chart-view, :root:not(.js) .chart-view { display: none; }
+.chart-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(14em, 1fr)); gap: 1em; }
+.chart-panel-title, .chart-caption { color: var(--muted); font-size: 0.8em; }
+.chart-item { display: grid; grid-template-columns: 8em 1fr auto; gap: 0.5em; align-items: center; font-size: 0.8em; }
+.chart-track { height: 0.8em; background: var(--surface2); border-radius: 3px; }
+.chart-bar { display: block; height: 100%; width: calc(var(--share) * 100%); background: var(--accent); border-radius: 3px; }
+.chart-item.is-good .chart-bar { background: var(--c-good); }
+.chart-item.is-poor .chart-bar { background: var(--c-poor); }
+
+/* ------------------------------------------------------------------- Demos */
+
+.demo { position: relative; }
+.demo-open[hidden] { display: none; }
+.demo.is-open iframe {
+  position: fixed;
+  inset: 3rem 0 var(--controls-height);
+  width: 100%;
+  height: calc(100dvh - 3rem - var(--controls-height));
+  border: 0;
+  background: var(--bg);
+  z-index: 5;
+}
+.demo-controls {
+  position: fixed;
+  inset: 0 0 auto;
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  z-index: 6;
+}
+.demo:fullscreen { background: var(--bg); }
+.alt-reveal {
+  padding: 0.5em 0.8em;
+  border: 1px dashed var(--border);
+  background: var(--surface);
+  font-size: 0.8em;
+}
+
+/* --------------------------------------------------------------- Controls */
+
+button {
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text);
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+button[aria-pressed='true'] { background: var(--tab-active-bg); border-color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: default; }
+
+#deck-controls {
+  position: fixed;
+  inset: auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  z-index: 10;
+  transition: opacity 0.2s, translate 0.2s;
+}
+#deck-controls[hidden] { display: none; }
+#slide-counter { margin-inline-start: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+[data-controls='hidden'] #deck-controls:not(:focus-within, :hover) { opacity: 0; translate: 0 100%; }
+
+.key-hint {
+  display: none;
+  margin-inline-start: 0.4em;
+  padding: 0 0.35em;
+  border-radius: 3px;
+  font: 0.75em var(--mono);
+  color: var(--on-pillar);
+  background: var(--accent);
+}
+[data-hints='visible'] .key-hint { display: inline-block; }
+
+/* ------------------------------------------------------------------- Help */
+
+#help {
+  max-width: min(60rem, 95vw);
+  max-height: 90dvh;
+  padding: 1.5rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+#help::backdrop { background: rgb(0 0 0 / 0.6); }
+#help h2 { margin-top: 0; }
+.help-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.5rem; }
+#help table { font-size: 0.875rem; }
+#help th, #help td { padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--border); text-align: start; vertical-align: top; }
+#help fieldset { border: 1px solid var(--border); border-radius: 6px; margin: 0 0 1rem; }
+#help fieldset label { display: block; }
+.muted { color: var(--muted); }
+.languages { display: flex; gap: 1rem; padding: 0; list-style: none; }
+.languages a[aria-current='true'] { font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ------------------------------------------------------------- About me */
+
+.speaker {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 1.5rem 3rem;
+  align-items: center;
+}
+.speaker-photo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 70dvh;
+  border-radius: 0.75rem;
+}
+.speaker-info h2 { margin-block: 0 0.25rem; }
+.speaker-role { margin-block: 0 1.25rem; color: var(--muted); }
+.logos, .profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-block: 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+.logos img { display: block; width: auto; height: 4rem; }
+/* The logos are white cards in both themes; the focus ring goes around them. */
+.logos a { display: block; border-radius: 0.6rem; }
+
+/* As a slide: the photo bleeds to the edges at the full height of the slide
+   and everything is sized from that height (cqh), so the slide never needs
+   to scroll, with or without the notes and the controls. */
+.js[data-mode='slides'] #about-me { container-type: size; padding: 0; justify-content: stretch; }
+.js[data-mode='slides'] #about-me .speaker {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 0;
+  flex: 1;
+  min-height: 0;
+}
+.js[data-mode='slides'] #about-me .speaker > picture,
+.js[data-mode='slides'] #about-me .speaker-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+}
+.js[data-mode='slides'] #about-me .speaker-photo { object-fit: cover; object-position: 50% 40%; border-radius: 0; }
+.js[data-mode='slides'] #about-me .speaker-info { padding: 4cqh clamp(1.5rem, 5vw, 5rem); }
+.js[data-mode='slides'] #about-me .speaker-info h2 { font-size: clamp(1.75rem, 13cqh, 6rem); line-height: 1; }
+.js[data-mode='slides'] #about-me .speaker-role { margin-block-end: 6cqh; font-size: clamp(1rem, 6cqh, 2.5rem); }
+.js[data-mode='slides'] #about-me .logos { flex-wrap: nowrap; gap: 1.5cqw; margin-block-end: 5cqh; }
+/* Four 2:1 logos in one row: limited by the height of the slide and by the
+   width of the text column (3/5 of the slide minus its padding). */
+.js[data-mode='slides'] #about-me .logos img {
+  height: clamp(1.75rem, min(11cqh, (60cqw - 2 * clamp(1.5rem, 5vw, 5rem) - 4.5cqw) / 8), 6rem);
+}
+.js[data-mode='slides'] #about-me .profile-links { gap: 1cqh 2rem; margin: 0; font-size: clamp(0.9rem, 4.5cqh, 1.75rem); }
+/* The notes keep their place below the photo when they are shown. */
+.js[data-mode='slides'] #about-me .notes { margin: 0; border-radius: 0; }
+
+/* Narrow screens or 200% zoom: photo on top as a band, text below. */
+@media (max-width: 48rem) {
+  .js[data-mode='slides'] #about-me { container-type: normal; }
+  .js[data-mode='slides'] #about-me .speaker { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .js[data-mode='slides'] #about-me .speaker > picture,
+  .js[data-mode='slides'] #about-me .speaker-photo { height: 35dvh; }
+  .js[data-mode='slides'] #about-me .speaker-info h2,
+  .js[data-mode='slides'] #about-me .speaker-role,
+  .js[data-mode='slides'] #about-me .profile-links { font-size: revert-layer; }
+  .js[data-mode='slides'] #about-me .logos img { height: 3rem; }
+}
+
+/* ----------------------------------------------- What are Core Web Vitals */
+
+.lead { color: var(--muted); }
+.cwv-cards, .source-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16em, 100%), 1fr));
+  gap: 1em;
+  margin: 0.4em 0;
+  padding: 0;
+  list-style: none;
+}
+/* A frame of the demos: an uppercase title bar across the top and a body. */
+.cwv-card, .source-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  padding: 0 0 1em;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow: hidden;
+}
+/* The body keeps one inline padding whatever the font size of each part. */
+.cwv-card > *, .source-card > * { padding-inline: 1.4cqi; }
+.cwv-aspect, .card-label {
+  max-width: none !important;
+  padding-block: 0.4em;
+  background: var(--surface2);
+  font-size: 0.65em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+.cwv-card h3 { margin: 0.2em 0 0; font-size: 1.5em; line-height: 1.1; }
+.cwv-name { display: block; font-size: 0.45em; font-weight: 500; color: var(--muted); }
+.cwv-card .frame-summary { font-size: 0.8em; flex: 1; }
+
+/* Thresholds: three equal zones, with each limit under the border between
+   two zones. The bar repeats the sentence before it, which screen readers
+   and the text view use. */
+.threshold-bar {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  padding-bottom: 1.6em;
+  font-size: 0.6em;
+  font-weight: 600;
+  background-clip: content-box;
+}
+.threshold-bar .zone { padding: 0.5em 0.3em; text-align: center; white-space: nowrap; border-top: 3px solid; color: var(--text); }
+.threshold-bar .is-good { background: color-mix(in srgb, var(--c-good) 12%, transparent); border-color: var(--c-good); }
+.threshold-bar .is-mid { background: color-mix(in srgb, var(--c-mid) 16%, transparent); border-color: var(--c-mid); }
+.threshold-bar .is-poor { background: color-mix(in srgb, var(--c-poor) 12%, transparent); border-color: var(--c-poor); }
+.threshold-bar .mark {
+  position: absolute;
+  bottom: 0;
+  translate: -50% 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* The bar has the inline padding of the card body; the limits sit on the
+   borders of its content box. */
+.threshold-bar .mark:nth-child(2) { left: calc(1.4cqi + (100% - 2.8cqi) / 3); }
+.threshold-bar .mark:nth-child(4) { left: calc(1.4cqi + (100% - 2.8cqi) * 2 / 3); }
+.threshold-text { font-size: 0.7em; }
+[data-view='visual'] .threshold-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-view='text'] .threshold-bar { display: none; }
+
+/* ----------------------------------------------------- Lab and field data */
+
+.source-cards { grid-template-columns: repeat(auto-fit, minmax(min(20em, 100%), 1fr)); }
+.source-card h3 { margin: 0.2em 0 0; font-size: 1.1em; line-height: 1.2; }
+.source-card[data-source='lab'] .card-label { box-shadow: inset 4px 0 var(--pillar-extrem); }
+.source-card[data-source='field'] .card-label { box-shadow: inset 4px 0 var(--pillar-cwv); }
+.source-card dl { margin: 0; font-size: 0.8em; }
+.source-card dt {
+  margin-top: 0.6em;
+  font-size: 0.75em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.source-card dd { margin: 0.1em 0 0; }
+
+/* ------------------------------------------------------------------ Agenda */
+
+.agenda {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14em, 100%), 1fr));
+  gap: 1em;
+  margin: 0.4em 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: agenda;
+}
+/* Each pillar is a card with its color across the top and its number. */
+.agenda-item {
+  counter-increment: agenda;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  padding: 1em 1.2em;
+  border: 1px solid var(--border);
+  border-top: 0.4em solid var(--pillar);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.agenda-item h3 { margin: 0; font-size: 1.4em; line-height: 1.15; }
+.agenda-item h3::before {
+  content: counter(agenda) ". ";
+  color: var(--pillar);
+}
+.agenda-summary { font-size: 0.85em; flex: 1; }
+.agenda-time { color: var(--muted); font-size: 0.8em; font-variant-numeric: tabular-nums; }
+.agenda-closing { color: var(--muted); }
+
+/* ---------------------------------------------------------- Why the p75 */
+
+.p75-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1em 2em;
+  align-items: end;
+}
+/* Bars of the example visits, sorted, with the LCP limits as dashed lines.
+   The left end holds the limit labels: the fastest visits are short there. */
+.visit-chart { position: relative; height: 9em; margin-top: 1em; border-bottom: 1px solid var(--border); }
+.visit-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.2em;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.visit-bar {
+  position: relative;
+  flex: 1;
+  height: calc(var(--share) * 100%);
+  border-radius: 2px 2px 0 0;
+}
+.visit-bar.is-good { background: var(--c-good); }
+.visit-bar.is-mid { background: var(--c-mid); }
+.visit-bar.is-poor { background: var(--c-poor); }
+.visit-bar[data-mark] { outline: 2px solid var(--text); outline-offset: 1px; }
+.visit-mark {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: -50% -0.3em;
+  font-size: 0.6em;
+  font-weight: 600;
+  color: var(--text);
+}
+.visit-threshold {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(var(--share) * 100%);
+  border-top: 1px dashed var(--muted);
+  pointer-events: none;
+}
+.visit-threshold span {
+  position: absolute;
+  left: 0;
+  bottom: 0.15em;
+  padding: 0 0.3em;
+  font-size: 0.55em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  background: var(--bg);
+}
+/* The table is the chart for the text view: it spans the layout there. */
+.p75-layout .chart-data { grid-column: 1 / -1; }
+.readings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.reading {
+  padding: 0.4em 1em;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.reading h3 { margin: 0; font-size: 0.9em; display: flex; justify-content: space-between; gap: 1em; align-items: baseline; }
+.reading-value { font-size: 1.3em; font-variant-numeric: tabular-nums; }
+.reading-value.is-mid { color: var(--c-mid); font-weight: 600; }
+.reading-value.is-good { font-weight: 600; }
+.reading .frame-summary { font-size: 0.75em; line-height: 1.35; }
+.reading[data-reading='p75'] { border-color: var(--pillar); box-shadow: inset 4px 0 var(--pillar); }
+
+@media (max-width: 48rem) {
+  .p75-layout { grid-template-columns: 1fr; }
+}
+
+/* ------------------------------------------------------ CrUX in practice */
+
+.crux-practice {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1em 2em;
+}
+.crux-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14em, 100%), 1fr));
+  gap: 0.8em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.crux-tool {
+  padding: 0.6em 1em;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.crux-tool h3 { margin: 0 0 0.2em; font-size: 1em; }
+.crux-tool p { font-size: 0.75em; }
+.crux-scopes { display: flex; flex-direction: column; gap: 0.8em; }
+.crux-scopes h3 { margin: 0; font-size: 1em; }
+.crux-scope {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  padding: 0 0 0.8em;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.crux-scope > * { padding-inline: 1em; }
+.crux-scope p:not(.card-label) { font-size: 0.8em; }
+.crux-scope[data-scope='origin'] .card-label { box-shadow: inset 4px 0 var(--pillar-cwv); }
+.crux-scope[data-scope='url'] .card-label { box-shadow: inset 4px 0 var(--pillar-modern); }
+
+@media (max-width: 48rem) {
+  .crux-practice { grid-template-columns: 1fr; }
+}
