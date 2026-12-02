@@ -30,7 +30,8 @@ HTML, CSS and JavaScript of the platform, and a Node build with no dependencies.
 - `src/layout.js`, `src/root.js`: the page of each language and the root language picker.
 - `src/client/deck.js`, `src/client/deck.css`: the runtime of the deck and its styles.
 - `src/data/crux-menorca.json`: CrUX field data of the Menorca sites (`npm run crux` refreshes it; needs `CRUX_API_KEY`).
-- `public/`: copied as is to the root of the site (`public/traces/` for the trace files of the demos, `public/demos/` for the interactive demos).
+- `public/`: copied as is to the root of the site (`public/demos/` for the interactive demos, `public/assets/` for images and the screenshots of the traces).
+- `traces/`: the source traces of the demos, not published. A slide with a trace declares it (`trace: { source, annotations }`) and the build writes it to `traces/<name>.<lang>.json.gz` of the site with DevTools annotations: the events come from `src/traces.js` finders, the labels from the `annotations` texts of the slide.
 
 A language is built only when the interface and every slide have exactly the keys of Catalan; a language that is present but incomplete fails `npm test`.
 
@@ -48,7 +49,7 @@ npm start        # build and serve dist/ at http://127.0.0.1:8000/
 
 Concepts are explained with interactive demos that follow the contract and the visual language of the webperf-snippets demos (`public/demos/README.md` in that repository): self-contained HTML with no network requests, both themes, reduced motion respected, usable with the keyboard and a screen reader. Demos copied from webperf-snippets are translated; new ones follow the same components.
 
-Every demo of a trace has a screenshot with a text alternative, and an "open" button (shortcut `O`, or `1`, `2`... with several) that loads the trace from `public/traces/` in trace.cafe or Perfetto UI, as plan B for the live demo.
+Every demo of a trace has a screenshot with a text alternative, and an "open" button (shortcut `O`, or `1`, `2`... with several) that loads the annotated trace of its language in trace.cafe or Perfetto UI, as plan B for the live demo. The screenshot shows the trace as it opens, annotations included, so there is one per language (`<name>.<lang>.avif` and `.webp`).
 
 ## Accessibility is mandatory
 

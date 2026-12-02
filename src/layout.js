@@ -17,7 +17,7 @@ const renderSlide = (slide, lang, u) => {
   const classes = ['slide', slide.kind && `slide-${slide.kind}`].filter(Boolean).join(' ');
   return html`
       <section class="${classes}" id="${slide.id}" data-section="${slide.section}">
-        ${slide.render({ t, lang, locale: u.locale })}
+        ${slide.render({ t, lang, locale: u.locale, ui: u })}
         ${inPillar ? html`
         <ol class="pillar-track" aria-label="${u.pillarTrack}">
           ${PILLARS.map((pillar) => html`<li data-pillar="${pillar}"${pillar === slide.section ? html` aria-current="step"` : ''}>${u.pillars[pillar]}</li>`)}

@@ -1,8 +1,10 @@
-import { mkdir, rm, writeFile, cp, access } from 'node:fs/promises';
+import { mkdir, rm, writeFile, readFile, cp, access } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LANGS, SOURCE_LANG, DEFAULT_SITE_URL } from './config.js';
-import { keyPaths } from './i18n.js';
+import { keyPaths, fill } from './i18n.js';
+import { readTrace, writeTrace, finder, annotate } from './traces.js';
+import { annotatedTraceName } from './trace-demo.js';
 import { slides } from './slides/index.js';
 import { ui } from './ui.js';
 import { renderDeck } from './layout.js';
@@ -19,6 +21,27 @@ export const isComplete = (lang) =>
 
 const exists = (path) => access(path).then(() => true, () => false);
 
+// Each slide with a trace publishes it once per language, annotated with the
+// texts of that language. The source traces in traces/ are not published.
+const writeTraces = async (outDir, languages) => {
+  await mkdir(join(outDir, 'traces'), { recursive: true });
+  for (const slide of slides.filter((slide) => slide.trace)) {
+    const trace = readTrace(await readFile(join(ROOT, 'traces', slide.trace.source)));
+    const { zoom, entries = [], ranges = [], links = [] } = slide.trace.annotations(finder(trace));
+    for (const lang of languages) {
+      const ms = new Intl.NumberFormat(ui[lang].locale, { maximumFractionDigits: 0 });
+      const label = ({ text, start, end }) => fill(slide.text[lang].annotations[text], { ms: ms.format((end - start) / 1000) });
+      const annotated = annotate(trace, {
+        zoom,
+        entries: entries.map((entry) => ({ key: entry.key, label: label(entry) })),
+        ranges: ranges.map((range) => ({ start: range.start, end: range.end, label: label(range) })),
+        links,
+      });
+      await writeFile(join(outDir, 'traces', annotatedTraceName(slide.trace.source, lang)), writeTrace(annotated));
+    }
+  }
+};
+
 export const build = async ({ outDir, siteUrl = DEFAULT_SITE_URL }) => {
   const site = siteUrl.endsWith('/') ? siteUrl : `${siteUrl}/`;
   const languages = LANGS.filter(isComplete);
@@ -29,6 +52,7 @@ export const build = async ({ outDir, siteUrl = DEFAULT_SITE_URL }) => {
   const publicDir = join(ROOT, 'public');
   if (await exists(publicDir)) await cp(publicDir, outDir, { recursive: true });
   for (const file of ['deck.js', 'deck.css']) await cp(join(ROOT, 'src/client', file), join(outDir, file));
+  await writeTraces(outDir, languages);
 
   for (const lang of languages) {
     await mkdir(join(outDir, lang), { recursive: true });

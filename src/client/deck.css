@@ -173,16 +173,17 @@ mark.pillar[data-step-off] { color: inherit; background: transparent; }
    current one filled; aria-current says it without color. */
 .pillar-track {
   display: flex;
-  gap: 0.5em;
-  margin: auto 0 0;
+  gap: 0.4em;
+  /* Low on the slide, half into its bottom padding: a footer, not content. */
+  margin: auto 0 -2cqi;
   padding: 1em 0 0;
   list-style: none;
   /* From the width of the deck, not from the slide: --fit shrinks a crowded
      slide, and the track must keep its size and place on every slide. */
-  font-size: max(0.875rem, calc(2.1cqi * 0.55));
+  font-size: max(0.75rem, calc(2.1cqi * 0.4));
 }
 .pillar-track li {
-  padding: 0.2em 0.7em;
+  padding: 0.15em 0.6em;
   border: 1px solid var(--pillar);
   border-radius: 4px;
   color: var(--text);
@@ -294,6 +295,21 @@ table { border-collapse: collapse; }
   z-index: 6;
 }
 .demo:fullscreen { background: var(--bg); }
+/* A paragraph of the slide, but it spans the whole screen like the controls bar. */
+.slide p.demo-controls { max-width: none; }
+/* The screenshot of a trace: as large as the slide allows, never cropped. */
+.demo figure { margin: 0; }
+.trace-shot {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 55dvh;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.demo figcaption { margin-top: 0.4em; color: var(--muted); font-size: 0.65em; }
+.demo .demo-open { margin-top: 0.6em; }
 .alt-reveal {
   padding: 0.5em 0.8em;
   border: 1px dashed var(--border);
@@ -722,3 +738,64 @@ button:disabled { opacity: 0.5; cursor: default; }
 @media (max-width: 48rem) {
   .crux-practice { grid-template-columns: 1fr; }
 }
+
+/* ------------------------------------------------------ Recording a trace */
+
+.record-steps {
+  display: grid;
+  gap: 0.7em;
+  margin: 0.4em 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: record-step;
+}
+.record-steps li {
+  display: grid;
+  grid-template-columns: 1.8em 1fr;
+  column-gap: 0.7em;
+  counter-increment: record-step;
+}
+.record-steps li::before {
+  content: counter(record-step);
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 1.6em;
+  height: 1.6em;
+  border: 2px solid var(--pillar);
+  border-radius: 50%;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.record-steps h3 { margin: 0; font-size: 1em; line-height: 1.6; }
+.record-steps p { font-size: 0.8em; color: var(--muted); }
+
+/* ------------------------------------------------------------ Trace demos */
+
+/* The screenshot takes most of the width; the parts of the metric and the
+   takeaway sit beside it, and under it when the slide is narrow. */
+.trace-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(10em, 1fr);
+  gap: 1em 2em;
+  align-items: start;
+}
+@container (max-width: 50rem) {
+  .trace-layout { grid-template-columns: minmax(0, 1fr); }
+}
+.trace-layout .trace-shot { max-height: 53dvh; }
+.trace-facts { display: flex; flex-direction: column; gap: 1.2em; }
+.phases {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.phases li { padding: 0.2em 0 0.3em 0.7em; border-left: 4px solid var(--border); }
+.phases .phase-name { display: block; font-size: 0.75em; color: var(--muted); }
+.phases .phase-value { font-size: 1.5em; font-weight: 700; font-variant-numeric: tabular-nums; }
+/* The main part is marked by its border and its weight, not only by color. */
+.phases .is-main { border-left-color: var(--pillar); border-left-width: 8px; }
+.phases .is-main .phase-name { color: var(--text); font-weight: 600; }

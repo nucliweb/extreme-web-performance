@@ -74,7 +74,7 @@
     const slide = slides[current];
     slide.style.removeProperty('--fit');
     if (preferences.documentMode || !slide.checkVisibility()) return;
-    for (let fit = 0.95; fit >= MIN_FIT && slide.scrollHeight > slide.clientHeight + 1; fit -= 0.05) {
+    for (let fit = 0.95; fit >= MIN_FIT && slide.scrollHeight > slide.clientHeight; fit -= 0.05) {
       slide.style.setProperty('--fit', fit.toFixed(2));
     }
   };
@@ -324,6 +324,21 @@
   // trace viewer (trace.cafe, Perfetto) or an interactive demo on top. A trace
   // viewer is hidden from assistive technology, which keeps reading the
   // screenshot's description.
+  // A demo opens a URL of its own (data-demo-url, on the button or on its
+  // .demo container) or a trace of the site (data-trace, a relative path),
+  // which trace.cafe's Performance panel loads from where the deck is served.
+  const TRACE_VIEWER = 'https://trace.cafe/devtools_front_end/trace_app.html';
+  const traceViewerUrl = (path) => {
+    const url = new URL(TRACE_VIEWER);
+    url.searchParams.set('traceURL', new URL(path, document.baseURI).href);
+    url.searchParams.set('panel', 'timeline');
+    return url.href;
+  };
+  const demoUrlOf = (button) => {
+    const container = button.closest('.demo');
+    const trace = button.dataset.trace || container.dataset.trace;
+    return button.dataset.demoUrl || container.dataset.demoUrl || (trace ? traceViewerUrl(trace) : null);
+  };
   let openDemo = null;
   const closeDemo = () => {
     if (!openDemo) return;
@@ -333,7 +348,7 @@
     container.querySelector('.demo-controls')?.remove();
     container.classList.remove('is-open');
     for (const button of container.querySelectorAll('.demo-open')) {
-      button.hidden = !(button.dataset.demoUrl || container.dataset.demoUrl);
+      button.hidden = !demoUrlOf(button);
     }
     openButton.focus();
     openDemo = null;
@@ -372,11 +387,10 @@
   });
   window.addEventListener('blur', hideHints);
 
-  // Each "open" button loads its own URL (data-demo-url on the button, or on
-  // its .demo container), so a slide can offer more than one.
+  // Each "open" button loads its own URL, so a slide can offer more than one.
   for (const openButton of document.querySelectorAll('.demo .demo-open')) {
     const container = openButton.closest('.demo');
-    const url = openButton.dataset.demoUrl || container.dataset.demoUrl;
+    const url = demoUrlOf(openButton);
     if (!url) continue;
     openButton.hidden = false;
     openButton.addEventListener('click', () => {
@@ -384,9 +398,13 @@
       const frame = document.createElement('iframe');
       frame.src = url;
       frame.title = openButton.dataset.frameTitle;
+      // When the deck runs locally, trace.cafe fetches the trace from the
+      // loopback address, which Chrome only allows with this permission.
+      frame.allow = 'local-network-access';
       // An interactive demo is accessible on its own; a trace viewer is not,
       // so it stays out of the accessibility tree and the screenshot speaks.
-      if (!container.hasAttribute('data-demo-interactive')) {
+      const viewer = !container.hasAttribute('data-demo-interactive');
+      if (viewer) {
         frame.setAttribute('aria-hidden', 'true');
         frame.tabIndex = -1;
       }
@@ -410,15 +428,26 @@
       container.append(controlsRow, frame);
       container.classList.add('is-open');
       for (const button of container.querySelectorAll('.demo-open')) button.hidden = true;
-      openDemo = { container, openButton };
+      openDemo = { container, openButton, frame, closeButton, viewer, pointerOnFrame: false };
+      frame.addEventListener('pointerenter', () => { if (openDemo) openDemo.pointerOnFrame = true; });
+      frame.addEventListener('pointerleave', () => { if (openDemo) openDemo.pointerOnFrame = false; });
       closeButton.focus();
     });
   }
 
+  // A trace viewer may take the focus while it loads, and the deck keys
+  // (Esc, F, arrows) would stop working. Unless the presenter clicked into
+  // it, the focus goes back to the close button.
+  window.addEventListener('blur', () => {
+    setTimeout(() => {
+      if (openDemo?.viewer && document.activeElement === openDemo.frame && !openDemo.pointerOnFrame) openDemo.closeButton.focus();
+    });
+  });
+
   // Demo keys: O opens a slide's only demo; on a slide with several, 1, 2...
   // open each one, and O the first. F toggles fullscreen on the open demo.
   const demoButtonsOf = (slide) =>
-    [...slide.querySelectorAll('.demo .demo-open')].filter((button) => button.dataset.demoUrl || button.closest('.demo').dataset.demoUrl);
+    [...slide.querySelectorAll('.demo .demo-open')].filter(demoUrlOf);
   for (const slide of slides) {
     const buttons = demoButtonsOf(slide);
     buttons.forEach((button, i) => {

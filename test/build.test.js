@@ -1,13 +1,14 @@
 // Builds the deck into a temporary folder and checks the HTML a browser gets.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm, access } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, access, readdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { build } from '../src/build.js';
 import { slides } from '../src/slides/index.js';
 import { PILLARS } from '../src/config.js';
 import { FORBIDDEN } from '../src/i18n.js';
+import { readTrace } from '../src/traces.js';
 
 const SITE = 'https://example.test/talk/';
 let out;
@@ -141,6 +142,50 @@ test('the CrUX slide sits between lab and field and Why Trasmed, and links every
   assert.deepEqual(tools.map((match) => match[1]), ['pagespeed', 'crux-vis', 'crux-api', 'devtools']);
   const scopes = [...slide.matchAll(/<div class="crux-scope" data-scope="(\w+)"/g)].map((match) => match[1]);
   assert.deepEqual(scopes, ['origin', 'url']);
+});
+
+test('the Extrem block starts with DevTools: how to record, the load and one interaction, right after its section slide', async () => {
+  const extrem = order().indexOf('extrem');
+  assert.deepEqual(order().slice(extrem + 1, extrem + 4), ['record-trace', 'trace-load', 'trace-interaction']);
+  for (const id of ['record-trace', 'trace-load', 'trace-interaction']) {
+    assert.match(await slideHtml(id), /data-section="extrem"/, id);
+  }
+});
+
+test('every trace demo has a screenshot with a text alternative, an open button and a trace the site serves', async () => {
+  const html = await read('ca/index.html');
+  const demos = [...html.matchAll(/<div class="demo" data-trace="([^"]+)">([\s\S]*?)<\/div>/g)];
+  const ids = [...html.matchAll(/<section class="slide[^"]*" id="([^"]+)"[\s\S]*?<\/section>/g)]
+    .filter(([section]) => section.includes('class="demo" data-trace='))
+    .map(([, id]) => id);
+  assert.deepEqual(ids, ['trace-load', 'trace-interaction']);
+  for (const [, trace, body] of demos) {
+    assert.match(trace, /^\.\.\/traces\/[\w-]+\.ca\.json\.gz$/, `the trace of the language: ${trace}`);
+    assert.ok(await exists(join('ca', trace)), `the trace exists: ${trace}`);
+    assert.match(body, /<img class="trace-shot" src="\.\.\/assets\/[\w-]+\.ca\.webp"/, `${trace}: the screenshot of the language`);
+    assert.match(body, /<figure>[\s\S]*<img\b[^>]*\balt="[^"]{80,}"[\s\S]*<figcaption>/, `${trace}: screenshot with a full description`);
+    assert.match(body, /<button type="button" class="demo-open" hidden data-frame-title="[^"]+"/, `${trace}: open button`);
+  }
+});
+
+test('each language gets its traces annotated in its language, zoomed in, and the source traces are not published', async () => {
+  const published = await readdir(join(out, 'traces'));
+  for (const slide of slides.filter((slide) => slide.trace)) {
+    for (const lang of built.languages) {
+      const name = slide.trace.source.replace(/\.json\.gz$/, `.${lang}.json.gz`);
+      assert.ok(published.includes(name), name);
+      const { modifications } = readTrace(await readFile(join(out, 'traces', name))).metadata;
+      const labels = [...modifications.annotations.entryLabels, ...modifications.annotations.labelledTimeRanges].map((a) => a.label);
+      assert.ok(labels.length > 0, `${name}: annotated`);
+      const texts = Object.values(slide.text[lang].annotations).map((text) => text.split('{')[0]);
+      for (const label of labels) {
+        assert.ok(texts.some((text) => label.startsWith(text)), `${name}: "${label}" is a text of ${lang}`);
+        assert.doesNotMatch(label, /[{}]/, `${name}: "${label}" has every value filled in`);
+      }
+      assert.ok(modifications.initialBreadcrumb.child, `${name}: opens zoomed in`);
+    }
+  }
+  assert.deepEqual(published.filter((file) => !/\.(ca|es|en)\.json\.gz$/.test(file)), []);
 });
 
 test('the slide counter sits in the controls bar but outside its buttons, so hiding the buttons keeps the number', async () => {

@@ -9,6 +9,9 @@ import whyP75 from './why-p75.js';
 import labVsField from './lab-vs-field.js';
 import cruxInPractice from './crux-in-practice.js';
 import whyTrasmed from './why-trasmed.js';
+import recordTrace from './record-trace.js';
+import traceLoad from './trace-load.js';
+import traceInteraction from './trace-interaction.js';
 
 export const slides = [
   // Opening
@@ -24,6 +27,9 @@ export const slides = [
   whyTrasmed,
   // Block 2: Extrem
   extrem,
+  recordTrace,
+  traceLoad,
+  traceInteraction,
   // Block 3: Modern
   modern,
 ];
