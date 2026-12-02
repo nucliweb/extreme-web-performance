@@ -106,7 +106,8 @@ kbd {
   border-radius: 0 6px 6px 0;
   font-size: max(1rem, 0.7em);
 }
-.notes p { max-width: 75ch; }
+/* Notes use the whole width of their box: no line limit, not even the one of .slide p. */
+.notes p { max-width: none; }
 .notes p + p { margin-top: 0.6em; }
 .notes-heading {
   margin: 0 0 0.4em;
@@ -328,11 +329,34 @@ button:disabled { opacity: 0.5; cursor: default; }
   background: var(--surface);
   border-top: 1px solid var(--border);
   z-index: 10;
-  transition: opacity 0.2s, translate 0.2s;
+  transition: background-color 0.2s, border-color 0.2s;
 }
 #deck-controls[hidden] { display: none; }
-#slide-counter { margin-inline-start: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
-[data-controls='hidden'] #deck-controls:not(:focus-within, :hover) { opacity: 0; translate: 0 100%; }
+.controls-buttons {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  transition: opacity 0.2s, translate 0.2s;
+}
+#slide-counter {
+  margin-inline-start: auto;
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+/* H hides the buttons, not the slide number: the bar turns transparent, the
+   buttons slide out (and come back while one has focus) and the number stays
+   in its corner, on its own background so it reads over any slide. */
+[data-controls='hidden'] #deck-controls:not(:focus-within) {
+  background: transparent;
+  border-top-color: transparent;
+  pointer-events: none;
+}
+[data-controls='hidden'] #deck-controls:not(:focus-within) .controls-buttons { opacity: 0; translate: 0 calc(100% + 1rem); }
+[data-controls='hidden'] #deck-controls:not(:focus-within) #slide-counter { background: var(--surface); }
 
 .key-hint {
   display: none;

@@ -143,6 +143,17 @@ test('the CrUX slide sits between lab and field and Why Trasmed, and links every
   assert.deepEqual(scopes, ['origin', 'url']);
 });
 
+test('the slide counter sits in the controls bar but outside its buttons, so hiding the buttons keeps the number', async () => {
+  const html = await read('ca/index.html');
+  const nav = html.match(/<nav id="deck-controls"[\s\S]*?<\/nav>/)?.[0];
+  assert.ok(nav, 'the controls bar exists');
+  const buttons = nav.match(/<div class="controls-buttons">[\s\S]*?<\/div>/)?.[0];
+  assert.ok(buttons, 'the buttons are grouped');
+  assert.match(buttons, /id="next-slide"/);
+  assert.doesNotMatch(buttons, /slide-counter/);
+  assert.match(nav, /<\/div>\s*<span id="slide-counter"><\/span>\s*<\/nav>/);
+});
+
 test('internal links are relative, so the deck works under any base path', async () => {
   for (const page of ['index.html', ...built.languages.map((lang) => `${lang}/index.html`)]) {
     const html = await read(page);

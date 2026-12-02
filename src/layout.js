@@ -98,12 +98,14 @@ export const renderDeck = ({ lang, languages, slides, site }) => {
     </main>
 
     <nav id="deck-controls" aria-label="${u.controls.label}" hidden>
-      <button type="button" id="prev-slide" aria-keyshortcuts="ArrowLeft">${u.controls.prev}</button>
-      <button type="button" id="next-slide" aria-keyshortcuts="ArrowRight">${u.controls.next}</button>
-      <button type="button" id="toggle-notes" aria-pressed="false" aria-keyshortcuts="N">${u.controls.notes}</button>
-      <button type="button" id="toggle-document" aria-pressed="false" aria-keyshortcuts="D">${u.controls.document}</button>
-      <button type="button" id="toggle-view" aria-pressed="false" aria-keyshortcuts="G">${u.controls.view}</button>
-      <button type="button" id="open-help" aria-keyshortcuts="?">${u.controls.help}</button>
+      <div class="controls-buttons">
+        <button type="button" id="prev-slide" aria-keyshortcuts="ArrowLeft">${u.controls.prev}</button>
+        <button type="button" id="next-slide" aria-keyshortcuts="ArrowRight">${u.controls.next}</button>
+        <button type="button" id="toggle-notes" aria-pressed="false" aria-keyshortcuts="N">${u.controls.notes}</button>
+        <button type="button" id="toggle-document" aria-pressed="false" aria-keyshortcuts="D">${u.controls.document}</button>
+        <button type="button" id="toggle-view" aria-pressed="false" aria-keyshortcuts="G">${u.controls.view}</button>
+        <button type="button" id="open-help" aria-keyshortcuts="?">${u.controls.help}</button>
+      </div>
       <span id="slide-counter"></span>
     </nav>
 
