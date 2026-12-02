@@ -1,0 +1,50 @@
+// Every interactive demo in public/demos follows the contract of the
+// webperf-snippets demos: self-contained, both themes, its height reported to
+// the parent, reduced motion respected and usable without a mouse.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readdir, readFile } from 'node:fs/promises';
+import { FORBIDDEN } from '../src/i18n.js';
+
+const DIR = new URL('../public/demos/', import.meta.url);
+const demos = (await readdir(DIR).catch(() => [])).filter((name) => name.endsWith('.html'));
+const read = (name) => readFile(new URL(name, DIR), 'utf8');
+
+test('the DevTools and Perfetto demo exists', () => {
+  assert.ok(demos.includes('devtools-vs-perfetto.html'));
+});
+
+test('demos load nothing from the network', async () => {
+  for (const name of demos) {
+    const html = await read(name);
+    assert.doesNotMatch(html, /<script[^>]+\bsrc=/i, `${name}: external script`);
+    assert.doesNotMatch(html, /<link[^>]+rel="?stylesheet/i, `${name}: external stylesheet`);
+    assert.doesNotMatch(html, /url\(\s*['"]?https?:/i, `${name}: remote CSS url()`);
+    assert.doesNotMatch(html, /\b(fetch|XMLHttpRequest|import)\s*\(/, `${name}: network request in script`);
+  }
+});
+
+test('demos follow the theme of the page, report their height and respect reduced motion', async () => {
+  for (const name of demos) {
+    const html = await read(name);
+    assert.ok(html.includes('localStorage.getItem("theme")'), `${name}: reads the stored theme`);
+    assert.ok(html.includes('addEventListener("storage"'), `${name}: reacts to theme changes`);
+    assert.ok(html.includes('matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme)'), `${name}: follows the OS`);
+    assert.ok(html.includes('[data-theme="light"]'), `${name}: styles the light theme`);
+    assert.ok(html.includes('demoHeight'), `${name}: reports its height`);
+    assert.match(html, /@media \(prefers-reduced-motion: reduce\)/, `${name}: reduced motion`);
+  }
+});
+
+test('demo choices are toggle buttons in labelled groups, and changes are announced', async () => {
+  for (const name of demos) {
+    const html = await read(name);
+    assert.match(html, /role="group" aria-label="[^"]+"/, `${name}: labelled group`);
+    assert.match(html, /aria-pressed/, `${name}: toggle state`);
+    assert.match(html, /aria-live="polite"/, `${name}: live explanation`);
+  }
+});
+
+test('demos have no em dash and no emoji', async () => {
+  for (const name of demos) assert.doesNotMatch(await read(name), FORBIDDEN, name);
+});

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DevTools Performance o Perfetto: fins on arriba cadascun</title>
+<style>
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface2: #21262d;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  /* Frame titles: small uppercase text on --surface2, AA in both themes */
+  --label: #8b949e;
+  --tab-active-bg: #1c2a3f;
+  --accent: #58a6ff;
+  --c-good: #3fb950;
+  --c-mid: #e3b341;
+  --c-poor: #f85149;
+  /* Where the time goes: one color per script origin, one per Event Timing phase */
+  --o-tiktok: #f778ba;
+  --o-facebook: #58a6ff;
+  --o-gtm: #e3b341;
+  --o-antibots: #d2a8ff;
+  --o-trasmed: #3fb950;
+  --o-other: #8b949e;
+  --o-none: #6e7681;
+  --p-delay: #39c5cf;
+  --p-processing: #f0883e;
+  --p-presentation: #d2a8ff;
+}
+
+[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f6f8fa;
+  --surface2: #eaeef2;
+  --border: #d0d7de;
+  --text: #1f2328;
+  --muted: #656d76;
+  --label: #57606a;
+  --tab-active-bg: #dbeafe;
+  --accent: #0969da;
+  --c-good: #1a7f37;
+  --c-mid: #9a6700;
+  --c-poor: #cf222e;
+  --o-tiktok: #bf3989;
+  --o-facebook: #0969da;
+  --o-gtm: #9a6700;
+  --o-antibots: #8250df;
+  --o-trasmed: #1a7f37;
+  --o-other: #656d76;
+  --o-none: #8c959f;
+  --p-delay: #1b7c83;
+  --p-processing: #bc4c00;
+  --p-presentation: #8250df;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+button { font: inherit; color: inherit; }
+
+/* Scenario tabs: one per question */
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab {
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.tab:hover { color: var(--text); border-color: var(--accent); }
+.tab[aria-pressed="true"] { color: var(--text); background: var(--tab-active-bg); border-color: var(--accent); }
+.tab:focus-visible, .btn:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Legend strip */
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  flex-wrap: wrap;
+}
+.legend-label {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  white-space: nowrap;
+  margin-right: 4px;
+}
+.lg {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  white-space: nowrap;
+  border: 1px solid var(--lg);
+  color: var(--text);
+  background: color-mix(in srgb, var(--lg) 14%, transparent);
+}
+.lg.none { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--lg) 30%, transparent) 0 3px, transparent 3px 6px); }
+
+/* Frame with a title bar */
+.frame { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.frame-label {
+  padding: 5px 12px;
+  background: var(--surface2);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--label);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.frame-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; }
+
+/* What each tool answers */
+.tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 10px; }
+.tool { border: 1px solid var(--border); border-radius: 6px; background: var(--surface); padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.tool h2 { font-size: 13px; font-weight: 600; }
+.verdict { font-size: 12px; font-weight: 600; }
+.tool p { color: var(--muted); }
+
+/* Bars: one row per click or session, the width is time */
+.rows { display: flex; flex-direction: column; gap: 9px; }
+.row { display: grid; grid-template-columns: minmax(120px, 190px) 1fr 64px; gap: 4px 10px; align-items: center; }
+.row-label { font-weight: 500; }
+.row-total { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; }
+.bar { display: flex; height: 16px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+.seg { height: 100%; background: var(--seg); }
+.seg + .seg { box-shadow: inset 1px 0 var(--bg); }
+.seg.none { background: repeating-linear-gradient(135deg, var(--seg) 0 3px, transparent 3px 6px); }
+.row-detail { grid-column: 2 / -1; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.scale { color: var(--muted); font-size: 11px; }
+
+details { border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+summary { cursor: pointer; padding: 7px 12px; font-weight: 500; }
+pre { margin: 0; padding: 10px 12px; border-top: 1px solid var(--border); overflow-x: auto; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+/* Explanation box: the accent follows the verdict */
+.expl {
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  border-left-width: 3px;
+  background: var(--surface);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+  min-height: 58px;
+  transition: border-color .3s;
+}
+.expl.t-ok { border-left-color: var(--c-good); }
+.expl.t-warn { border-left-color: var(--c-mid); }
+.expl.t-block { border-left-color: var(--c-poor); }
+.expl.t-neutral { border-left-color: var(--accent); }
+.expl strong { color: var(--text); }
+
+.note { color: var(--muted); font-size: 12px; padding: 0 2px; }
+main { display: flex; flex-direction: column; gap: 14px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 560px) {
+  .row { grid-template-columns: 1fr 64px; }
+  .row .bar { grid-column: 1 / -1; grid-row: 2; }
+  .row-detail { grid-column: 1 / -1; }
+}
+
+/* Icons (see "Icons" in README.md): a mask draws the shape, the color is the status tone */
+:root { --ic-good: #3fb950; --ic-mid: #e3b341; --ic-poor: #f85149; }
+[data-theme="light"] { --ic-good: #1a7f37; --ic-mid: #9a6700; --ic-poor: #cf222e; }
+.ic {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  margin-inline-end: .3em;
+  vertical-align: -.2em;
+  background: currentColor;
+  -webkit-mask: var(--ic-shape) center / contain no-repeat;
+  mask: var(--ic-shape) center / contain no-repeat;
+}
+.ic-end { margin-inline: .3em 0; }
+.ic-ok { --ic-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='m8 12.5 3 3 5-6'/%3E%3C/svg%3E"); color: var(--ic-good); }
+.ic-bad { --ic-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='m9 9 6 6M15 9l-6 6'/%3E%3C/svg%3E"); color: var(--ic-poor); }
+.ic-warn { --ic-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z'/%3E%3Cpath d='M12 9.5v4.2M12 17h.01'/%3E%3C/svg%3E"); color: var(--ic-mid); }
+.ic-check { --ic-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E"); color: var(--ic-good); }
+.ic-x { --ic-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 6 12 12M18 6 6 18'/%3E%3C/svg%3E"); color: var(--ic-poor); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1 class="visually-hidden" id="title">DevTools Performance o Perfetto: fins on arriba cadascun</h1>
+
+<div class="tabs" id="tabs" role="group" aria-label="Pregunta"></div>
+
+<div class="frame">
+  <div class="frame-label" id="tools-label"></div>
+  <div class="frame-body"><div class="tools" id="tools"></div></div>
+</div>
+
+<div class="legend" id="legend"></div>
+
+<div class="frame">
+  <div class="frame-label" id="data-label"></div>
+  <div class="frame-body">
+    <div class="rows" id="rows"></div>
+    <p class="scale" id="scale"></p>
+    <details id="sql" hidden>
+      <summary id="sql-summary"></summary>
+      <pre><code id="sql-code"></code></pre>
+    </details>
+  </div>
+</div>
+
+<div class="expl" id="story" aria-live="polite"></div>
+
+<p class="note" id="source"></p>
+</main>
+
+<script>
+// Data: one real session on trasmed.com, 2 December 2026, recorded with
+// Chromium (headless, emulated mobile, CPU 4x) after accepting cookies, with
+// five taps. Event Timing gives the phases; the trace gives the time of each
+// script inside each click: the JavaScript samples (what the DevTools flame
+// chart shows) and the FunctionCall events (what Perfetto can query with SQL).
+// Milliseconds. "none" is time that the FunctionCall events do not attribute.
+const CLICKS = ["next1", "next", "prev", "dot5", "menu"];
+const DATA = {
+  phases: {
+    next1: { delay: 18, processing: 123, presentation: 11 },
+    next: { delay: 36, processing: 22, presentation: 6 },
+    prev: { delay: 8, processing: 19, presentation: 5 },
+    dot5: { delay: 20, processing: 20, presentation: 0 },
+    menu: { delay: 23, processing: 139, presentation: 6 },
+  },
+  // Click 1 seen by each tool: samples (DevTools) and FunctionCall (Perfetto).
+  samples: { tiktok: 62.5, facebook: 40.4, gtm: 7.5, antibots: 4.2, trasmed: 1.8, other: 6.3 },
+  calls: {
+    next1: { facebook: 40.3, tiktok: 25.5, gtm: 8.5, trasmed: 2.8, antibots: 2.7, none: 42.9 },
+    next: { tiktok: 14.1, gtm: 6.6, facebook: 1.5, none: 0.1 },
+    prev: { tiktok: 12.5, gtm: 5.5, facebook: 1.0, none: 0.1 },
+    dot5: { tiktok: 12.8, gtm: 5.0, facebook: 1.2, other: 0.6, antibots: 0.4, none: 0.1 },
+    menu: { trasmed: 81.1, facebook: 24.9, tiktok: 14.4, gtm: 6.8, antibots: 1.8, none: 10.3 },
+  },
+  // The first click of the session, the same query on five traces: three
+  // sessions as they are and two with the three trackers blocked.
+  runs: [
+    { key: "with1", parts: { facebook: 40.3, tiktok: 25.5, gtm: 8.5, trasmed: 2.8, antibots: 2.7, none: 42.9 } },
+    { key: "with2", parts: { facebook: 43.3, tiktok: 25.2, gtm: 8.7, antibots: 2.8, trasmed: 2.1, other: 0.5, none: 39.7 } },
+    { key: "with3", parts: { facebook: 40.5, tiktok: 26.0, gtm: 7.6, trasmed: 3.0, antibots: 2.9, none: 46.3 } },
+    { key: "without1", parts: { antibots: 2.9, trasmed: 2.8, none: 2.2 } },
+    { key: "without2", parts: { trasmed: 2.7, antibots: 2.2, none: 1.7 } },
+  ],
+};
+
+const SQL = `-- Time of each script inside each click, by origin.
+-- Only top-level calls: a FunctionCall inside another one is not counted twice.
+WITH clicks AS (
+  SELECT id, ts, dur, track_id, ROW_NUMBER() OVER (ORDER BY ts) AS click
+  FROM slice
+  WHERE name = 'EventDispatch'
+    AND extract_arg(arg_set_id, 'args.data.type') = 'click'
+    AND dur > 1e6
+),
+calls AS (
+  SELECT c.click, c.dur AS click_dur, f.dur,
+    extract_arg(f.arg_set_id, 'args.data.url') AS url
+  FROM clicks c
+  JOIN slice f ON f.track_id = c.track_id
+    AND f.ts >= c.ts AND f.ts + f.dur <= c.ts + c.dur
+  WHERE f.name = 'FunctionCall'
+    AND NOT EXISTS (
+      SELECT 1 FROM slice p
+      WHERE p.track_id = f.track_id AND p.name = 'FunctionCall'
+        AND p.id != f.id AND p.depth < f.depth
+        AND p.ts <= f.ts AND p.ts + p.dur >= f.ts + f.dur)
+)
+SELECT click, ROUND(click_dur / 1e6, 1) AS click_ms,
+  CASE
+    WHEN url LIKE '%facebook.net%' THEN 'Facebook Pixel'
+    WHEN url LIKE '%tiktok.com%' THEN 'TikTok Pixel'
+    WHEN url LIKE '%googletagmanager.com%' THEN 'Google Tag Manager'
+    WHEN url LIKE '%stormcaster%' THEN 'Bot protection'
+    WHEN url LIKE '%trasmed.com%' THEN 'Trasmed'
+    ELSE 'Other'
+  END AS origin,
+  ROUND(SUM(dur) / 1e6, 1) AS ms
+FROM calls
+GROUP BY click, origin
+ORDER BY click, ms DESC;`;
+
+const ORIGINS = ["tiktok", "facebook", "gtm", "antibots", "trasmed", "other", "none"];
+const PHASES = ["delay", "processing", "presentation"];
+const QUESTIONS = ["which", "why", "all", "better", "beyond"];
+
+// Interface text, Catalan first. The demo takes ?lang=es.
+const T = {
+  ca: {
+    title: "DevTools Performance o Perfetto: fins on arriba cadascun",
+    tabsLabel: "Pregunta",
+    toolsLabel: "Què respon cada eina",
+    dataLabel: "Les dades",
+    legendOrigins: "Origen del temps",
+    legendPhases: "Fases de la interacció",
+    sqlSummary: "La consulta SQL de Perfetto",
+    rating: { ok: "Hi respon bé", warn: "Hi respon amb esforç", bad: "No hi respon" },
+    origins: { tiktok: "TikTok Pixel", facebook: "Facebook Pixel", gtm: "Google Tag Manager", antibots: "Antibots (stormcaster.js)", trasmed: "Codi de Trasmed", other: "Altres", none: "Sense autor" },
+    phases: { delay: "Retard d'entrada", processing: "Processament", presentation: "Presentació" },
+    clicks: { next1: "1. Següent targeta (primer clic)", next: "2. Següent targeta", prev: "3. Targeta anterior", dot5: "4. Diapositiva 5", menu: "5. Menú principal" },
+    runs: { with1: "Amb rastrejadors, sessió 1", with2: "Amb rastrejadors, sessió 2", with3: "Amb rastrejadors, sessió 3", without1: "Sense rastrejadors, sessió 1", without2: "Sense rastrejadors, sessió 2" },
+    views: { samples: "DevTools: mostres de JS", calls: "Perfetto: FunctionCall" },
+    scale: "Escala: de 0 a {max} ms, la mateixa per a totes les barres d'aquesta pregunta.",
+    source: "Dades reals de trasmed.com, 2 de desembre de 2026: mòbil emulat, CPU 4x, Chromium sense interfície, galetes acceptades i cinc tocs. Són dades de laboratori: serveixen per trobar la causa, no substitueixen les de camp (INP p75 de 384 ms a CrUX).",
+    questions: {
+      which: {
+        tab: "1. Quin clic és lent?",
+        devtools: ["ok", "La pista Interactions marca cada clic i el desglossa en retard d'entrada, processament i presentació, amb els llindars d'INP."],
+        perfetto: ["warn", "Té els esdeveniments EventTiming en brut, sense desglossament: les fases les has de calcular tu."],
+        verdict: ["t-ok", "<strong>Queda't a DevTools.</strong> Els dos clics lents, de 152 i 168 ms, són de <strong>processament</strong>: el temps se l'enduen els gestors del clic, no l'entrada ni la presentació."],
+      },
+      why: {
+        tab: "2. Per què tarda tant?",
+        devtools: ["ok", "El flame chart barreja les mostres de JavaScript amb els esdeveniments i atribueix cada mil·lisegon a un script: TikTok 62,5 ms, Facebook 40,4 ms, Google Tag Manager 7,5 ms. El codi del carrusel, 1,8 ms."],
+        perfetto: ["warn", "Veu les crides (FunctionCall) amb la URL de l'script, però les mostres d'aquesta traça no la porten: 42,9 ms de microtasques queden sense autor. DevTools sap que són de TikTok."],
+        verdict: ["t-ok", "<strong>Queda't a DevTools.</strong> Per entendre una interacció arriba més avall: fins a la funció i l'script, amb source maps i enllaç al codi. Aquí, el 90% del primer clic és de tres rastrejadors."],
+      },
+      all: {
+        tab: "3. Passa a tots els clics?",
+        devtools: ["warn", "Has d'obrir els clics un per un i sumar a mà. La vista Bottom-up agrupa per tercers, però barreja la càrrega, els temporitzadors i els clics."],
+        perfetto: ["ok", "Una consulta SQL dona una fila per clic i per origen, de tota la sessió alhora. I la pots desar i repetir."],
+        verdict: ["t-neutral", "<strong>Ara sí, passa a Perfetto.</strong> La pregunta ja no és d'un clic sinó de tots, i surten tres patrons: un <strong>peatge fix</strong> a cada clic (uns 20 ms, TikTok i Google Tag Manager), un <strong>primer clic</strong> molt més car (Facebook s'inicialitza, 123 ms en total) i un <strong>menú</strong> lent sobretot pel codi propi (81 ms de 139)."],
+      },
+      better: {
+        tab: "4. Hem millorat?",
+        devtools: ["warn", "Obres cada traça i compares a ull. Amb dues traces es pot fer; amb deu, no."],
+        perfetto: ["ok", "La mateixa consulta a cada traça (o a totes alhora, amb trace_processor) dona números comparables d'abans i després."],
+        verdict: ["t-neutral", "<strong>Perfetto.</strong> Sense els tres rastrejadors, els gestors del primer clic passen de <strong>122–126 ms a 7–8 ms</strong> en totes les sessions. És un límit superior: el que guanyaríem si no fessin feina dins del clic, no una recomanació de treure'ls. La solució realista és apartar-los de la interacció, i això és el bloc Modern."],
+      },
+      beyond: {
+        tab: "5. I fora del main thread?",
+        devtools: ["ok", "Mostra la presentació de cada interacció i els fils de raster i de GPU de la pàgina. Aquí la presentació és de 0 a 11 ms."],
+        perfetto: ["ok", "Té el camí sencer del dit al píxel (EventLatency, el procés del navegador, Viz), si la traça es grava amb les categories d'entrada."],
+        verdict: ["t-warn", "<strong>No cal anar més enllà.</strong> La presentació és de 0 a 11 ms: el problema és al main thread. Obrir aquí el camí sencer només impressionaria. I compte: amb entrada sintètica (Playwright, el MCP de DevTools) les etapes del navegador no són les d'un dit real."],
+      },
+    },
+    detailSep: ", ",
+    ms: "ms",
+  },
+  es: {
+    title: "DevTools Performance o Perfetto: hasta dónde llega cada uno",
+    tabsLabel: "Pregunta",
+    toolsLabel: "Qué responde cada herramienta",
+    dataLabel: "Los datos",
+    legendOrigins: "Origen del tiempo",
+    legendPhases: "Fases de la interacción",
+    sqlSummary: "La consulta SQL de Perfetto",
+    rating: { ok: "Responde bien", warn: "Responde con esfuerzo", bad: "No responde" },
+    origins: { tiktok: "TikTok Pixel", facebook: "Facebook Pixel", gtm: "Google Tag Manager", antibots: "Antibots (stormcaster.js)", trasmed: "Código de Trasmed", other: "Otros", none: "Sin autor" },
+    phases: { delay: "Retardo de entrada", processing: "Procesamiento", presentation: "Presentación" },
+    clicks: { next1: "1. Siguiente tarjeta (primer clic)", next: "2. Siguiente tarjeta", prev: "3. Tarjeta anterior", dot5: "4. Diapositiva 5", menu: "5. Menú principal" },
+    runs: { with1: "Con rastreadores, sesión 1", with2: "Con rastreadores, sesión 2", with3: "Con rastreadores, sesión 3", without1: "Sin rastreadores, sesión 1", without2: "Sin rastreadores, sesión 2" },
+    views: { samples: "DevTools: muestras de JS", calls: "Perfetto: FunctionCall" },
+    scale: "Escala: de 0 a {max} ms, la misma para todas las barras de esta pregunta.",
+    source: "Datos reales de trasmed.com, 2 de diciembre de 2026: móvil emulado, CPU 4x, Chromium sin interfaz, cookies aceptadas y cinco toques. Son datos de laboratorio: sirven para encontrar la causa, no sustituyen a los de campo (INP p75 de 384 ms en CrUX).",
+    questions: {
+      which: {
+        tab: "1. ¿Qué clic es lento?",
+        devtools: ["ok", "La pista Interactions marca cada clic y lo desglosa en retardo de entrada, procesamiento y presentación, con los umbrales de INP."],
+        perfetto: ["warn", "Tiene los eventos EventTiming en bruto, sin desglose: las fases las tienes que calcular tú."],
+        verdict: ["t-ok", "<strong>Quédate en DevTools.</strong> Los dos clics lentos, de 152 y 168 ms, son de <strong>procesamiento</strong>: el tiempo se lo llevan los manejadores del clic, no la entrada ni la presentación."],
+      },
+      why: {
+        tab: "2. ¿Por qué tarda tanto?",
+        devtools: ["ok", "El flame chart mezcla las muestras de JavaScript con los eventos y atribuye cada milisegundo a un script: TikTok 62,5 ms, Facebook 40,4 ms, Google Tag Manager 7,5 ms. El código del carrusel, 1,8 ms."],
+        perfetto: ["warn", "Ve las llamadas (FunctionCall) con la URL del script, pero las muestras de esta traza no la llevan: 42,9 ms de microtareas se quedan sin autor. DevTools sabe que son de TikTok."],
+        verdict: ["t-ok", "<strong>Quédate en DevTools.</strong> Para entender una interacción llega más abajo: hasta la función y el script, con source maps y enlace al código. Aquí, el 90% del primer clic es de tres rastreadores."],
+      },
+      all: {
+        tab: "3. ¿Pasa en todos los clics?",
+        devtools: ["warn", "Tienes que abrir los clics uno a uno y sumar a mano. La vista Bottom-up agrupa por terceros, pero mezcla la carga, los temporizadores y los clics."],
+        perfetto: ["ok", "Una consulta SQL da una fila por clic y por origen, de toda la sesión a la vez. Y la puedes guardar y repetir."],
+        verdict: ["t-neutral", "<strong>Ahora sí, pasa a Perfetto.</strong> La pregunta ya no es de un clic sino de todos, y salen tres patrones: un <strong>peaje fijo</strong> en cada clic (unos 20 ms, TikTok y Google Tag Manager), un <strong>primer clic</strong> mucho más caro (Facebook se inicializa, 123 ms en total) y un <strong>menú</strong> lento sobre todo por el código propio (81 ms de 139)."],
+      },
+      better: {
+        tab: "4. ¿Hemos mejorado?",
+        devtools: ["warn", "Abres cada traza y comparas a ojo. Con dos trazas se puede; con diez, no."],
+        perfetto: ["ok", "La misma consulta en cada traza (o en todas a la vez, con trace_processor) da números comparables de antes y después."],
+        verdict: ["t-neutral", "<strong>Perfetto.</strong> Sin los tres rastreadores, los manejadores del primer clic pasan de <strong>122–126 ms a 7–8 ms</strong> en todas las sesiones. Es un límite superior: lo que ganaríamos si no hicieran trabajo dentro del clic, no una recomendación de quitarlos. La solución realista es apartarlos de la interacción, y eso es el bloque Modern."],
+      },
+      beyond: {
+        tab: "5. ¿Y fuera del main thread?",
+        devtools: ["ok", "Muestra la presentación de cada interacción y los hilos de raster y de GPU de la página. Aquí la presentación es de 0 a 11 ms."],
+        perfetto: ["ok", "Tiene el camino entero del dedo al píxel (EventLatency, el proceso del navegador, Viz), si la traza se graba con las categorías de entrada."],
+        verdict: ["t-warn", "<strong>No hace falta ir más allá.</strong> La presentación es de 0 a 11 ms: el problema está en el main thread. Abrir aquí el camino entero solo impresionaría. Y ojo: con entrada sintética (Playwright, el MCP de DevTools) las etapas del navegador no son las de un dedo real."],
+      },
+    },
+    detailSep: ", ",
+    ms: "ms",
+  },
+};
+
+const lang = new URLSearchParams(location.search).get("lang") in T ? new URLSearchParams(location.search).get("lang") : "ca";
+const t = T[lang];
+document.documentElement.lang = lang;
+document.title = t.title;
+const number = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 });
+const ms = (value) => `${number.format(value)} ${t.ms}`;
+const $ = (id) => document.getElementById(id);
+$("title").textContent = t.title;
+
+const ICONS = { ok: "ic-ok", warn: "ic-warn", bad: "ic-bad" };
+const sum = (parts) => Object.values(parts).reduce((a, b) => a + b, 0);
+
+// A row: label, total and a bar of segments. The bar is drawn for sighted
+// readers; the detail line under it says the same values in text.
+function row(label, parts, keys, names, max, total = sum(parts)) {
+  const shown = keys.filter((k) => parts[k] > 0);
+  const segs = shown.map((k) => `<span class="seg${k === "none" ? " none" : ""}" style="--seg: var(--${PHASES.includes(k) ? "p" : "o"}-${k}); width: ${(parts[k] / max) * 100}%"></span>`).join("");
+  const detail = shown.toSorted((a, b) => parts[b] - parts[a]).map((k) => `${names[k]} ${ms(parts[k])}`).join(t.detailSep);
+  return `<div class="row"><span class="row-label">${label}</span><span class="bar" aria-hidden="true">${segs}</span><span class="row-total">${ms(total)}</span><span class="row-detail">${detail}</span></div>`;
+}
+
+function legend(kind) {
+  const keys = kind === "phases" ? PHASES : ORIGINS;
+  const names = kind === "phases" ? t.phases : t.origins;
+  const prefix = kind === "phases" ? "p" : "o";
+  $("legend").innerHTML = `<span class="legend-label">${kind === "phases" ? t.legendPhases : t.legendOrigins}</span>` +
+    keys.map((k) => `<span class="lg${k === "none" ? " none" : ""}" style="--lg: var(--${prefix}-${k})">${names[k]}</span>`).join("");
+}
+
+function render(question) {
+  const q = t.questions[question];
+  for (const tab of $("tabs").children) tab.setAttribute("aria-pressed", String(tab.dataset.q === question));
+
+  $("tools").innerHTML = [["DevTools Performance", q.devtools], ["Perfetto", q.perfetto]].map(([name, [rating, text]]) =>
+    `<div class="tool"><h2>${name}</h2><span class="verdict"><span class="ic ${ICONS[rating]}" aria-hidden="true"></span>${t.rating[rating]}</span><p>${text}</p></div>`).join("");
+
+  let rows = "";
+  let max = 0;
+  if (question === "which" || question === "beyond") {
+    legend("phases");
+    max = 170;
+    const keys = question === "beyond" ? ["presentation"] : PHASES;
+    rows = CLICKS.map((c) => {
+      const parts = Object.fromEntries(keys.map((k) => [k, DATA.phases[c][k]]));
+      return row(t.clicks[c], parts, keys, t.phases, max);
+    }).join("");
+  } else if (question === "why") {
+    legend("origins");
+    max = 125;
+    rows = row(t.views.samples, DATA.samples, ORIGINS, t.origins, max) + row(t.views.calls, DATA.calls.next1, ORIGINS, t.origins, max);
+  } else if (question === "all") {
+    legend("origins");
+    max = 140;
+    rows = CLICKS.map((c) => row(t.clicks[c], DATA.calls[c], ORIGINS, t.origins, max)).join("");
+  } else {
+    legend("origins");
+    max = 130;
+    rows = DATA.runs.map((r) => row(t.runs[r.key], r.parts, ORIGINS, t.origins, max)).join("");
+  }
+  $("rows").innerHTML = rows;
+  $("scale").textContent = t.scale.replace("{max}", number.format(max));
+  $("sql").hidden = !(question === "all" || question === "better");
+
+  $("story").className = `expl ${q.verdict[0]}`;
+  $("story").innerHTML = q.verdict[1];
+}
+
+$("tabs").setAttribute("aria-label", t.tabsLabel);
+$("tabs").innerHTML = QUESTIONS.map((q) => `<button class="tab" type="button" data-q="${q}" aria-pressed="false">${t.questions[q].tab}</button>`).join("");
+$("tabs").addEventListener("click", (event) => {
+  const tab = event.target.closest(".tab");
+  if (tab) render(tab.dataset.q);
+});
+$("tools-label").textContent = t.toolsLabel;
+$("data-label").textContent = t.dataLabel;
+$("sql-summary").textContent = t.sqlSummary;
+$("sql-code").textContent = SQL;
+$("source").textContent = t.source;
+render("which");
+
+// Theme
+function applyTheme() {
+  // The site stores "light", "dark" or "system"; anything but light or dark follows the OS
+  let stored = null;
+  try { stored = localStorage.getItem("theme"); } catch {}
+  const os = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", stored === "light" || stored === "dark" ? stored : os);
+}
+applyTheme();
+addEventListener("storage", (e) => { if (e.key === "theme") applyTheme(); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
+
+// Height
+function notifyHeight() { window.parent.postMessage({ demoHeight: document.body.offsetHeight }, "*"); }
+new ResizeObserver(notifyHeight).observe(document.body);
+</script>
+</body>
+</html>
