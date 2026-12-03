@@ -1,4 +1,4 @@
-import { mkdir, rm, writeFile, readFile, cp, access } from 'node:fs/promises';
+import { mkdir, rm, writeFile, readFile, cp, copyFile, access } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LANGS, SOURCE_LANG, DEFAULT_SITE_URL } from './config.js';
@@ -21,11 +21,16 @@ export const isComplete = (lang) =>
 
 const exists = (path) => access(path).then(() => true, () => false);
 
-// Each slide with a trace publishes it once per language, annotated with the
-// texts of that language. The source traces in traces/ are not published.
+// Each slide with an annotated trace publishes it once per language,
+// annotated with the texts of that language; the annotated source traces in
+// traces/ are not published. A trace with no annotations is published once,
+// as recorded.
 const writeTraces = async (outDir, languages) => {
   await mkdir(join(outDir, 'traces'), { recursive: true });
-  for (const slide of slides.filter((slide) => slide.trace)) {
+  for (const slide of slides.filter((slide) => slide.trace && !slide.trace.annotations)) {
+    await copyFile(join(ROOT, 'traces', slide.trace.source), join(outDir, 'traces', slide.trace.source));
+  }
+  for (const slide of slides.filter((slide) => slide.trace?.annotations)) {
     const trace = readTrace(await readFile(join(ROOT, 'traces', slide.trace.source)));
     const { zoom, entries = [], ranges = [], links = [] } = slide.trace.annotations(finder(trace));
     for (const lang of languages) {

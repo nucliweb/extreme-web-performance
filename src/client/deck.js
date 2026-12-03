@@ -227,6 +227,9 @@
     savePreferences();
     render();
     announce(t.theme[theme]);
+    // An open interactive demo switches with the deck. The deck does not
+    // write localStorage.theme: on a shared origin it belongs to other sites.
+    if (openDemo && !openDemo.viewer) openDemo.frame.contentWindow?.postMessage({ theme }, location.origin);
   };
 
   // T switches to the opposite of the theme on screen, whether it comes from
@@ -334,8 +337,50 @@
     url.searchParams.set('panel', 'timeline');
     return url.href;
   };
+  // With data-viewer="perfetto" the trace opens in Perfetto UI, which runs
+  // the SQL of data-query once it loads (a startup command it allows from the
+  // URL). Perfetto only fetches traces over HTTPS, so a deck served over HTTP
+  // (npm start) hands it the trace with postMessage instead, the way its
+  // documentation describes; from the loopback address it opens it without
+  // asking. Over HTTPS, the same message would make it ask whether to trust
+  // the deck, so there it gets the URL.
+  const PERFETTO = 'https://ui.perfetto.dev';
+  const traceUrlOf = (container) => new URL(container.dataset.trace, document.baseURI);
+  const perfettoUrl = (container) => {
+    const args = [['hideSidebar', 'true']];
+    const trace = traceUrlOf(container);
+    if (trace.protocol === 'https:') args.push(['url', trace.href]);
+    const { query, queryTitle } = container.dataset;
+    if (query) args.push(['startupCommands', JSON.stringify([{ id: 'dev.perfetto.RunQueryAndShowTab', args: [query, queryTitle] }])]);
+    return `${PERFETTO}/#!/?${args.map(([key, value]) => `${key}=${encodeURIComponent(value)}`).join('&')}`;
+  };
+  const postTraceToPerfetto = async (frame, container) => {
+    const trace = traceUrlOf(container);
+    if (trace.protocol === 'https:') return;
+    const buffer = await (await fetch(trace)).arrayBuffer();
+    if (!frame.isConnected) return;
+    // Perfetto answers PING with PONG once it listens for traces.
+    const ping = setInterval(() => frame.contentWindow?.postMessage('PING', PERFETTO), 500);
+    const onMessage = (event) => {
+      if (event.source !== frame.contentWindow || event.data !== 'PONG') return;
+      clearInterval(ping);
+      window.removeEventListener('message', onMessage);
+      const fileName = trace.pathname.split('/').pop();
+      frame.contentWindow.postMessage({ perfetto: { buffer, title: fileName, fileName } }, PERFETTO, [buffer]);
+    };
+    window.addEventListener('message', onMessage);
+    // Closing the demo removes the frame; stop asking it.
+    const stop = new MutationObserver(() => {
+      if (frame.isConnected) return;
+      clearInterval(ping);
+      window.removeEventListener('message', onMessage);
+      stop.disconnect();
+    });
+    stop.observe(container, { childList: true });
+  };
   const demoUrlOf = (button) => {
     const container = button.closest('.demo');
+    if (container.dataset.viewer === 'perfetto') return perfettoUrl(container);
     const trace = button.dataset.trace || container.dataset.trace;
     return button.dataset.demoUrl || container.dataset.demoUrl || (trace ? traceViewerUrl(trace) : null);
   };
@@ -396,14 +441,17 @@
     openButton.addEventListener('click', () => {
       closeDemo();
       const frame = document.createElement('iframe');
-      frame.src = url;
+      // An interactive demo is accessible on its own; a trace viewer is not,
+      // so it stays out of the accessibility tree and the screenshot speaks.
+      const viewer = !container.hasAttribute('data-demo-interactive');
+      // An interactive demo follows the theme of the deck (see setTheme).
+      const src = new URL(url, document.baseURI);
+      if (!viewer) src.searchParams.set('theme', preferences.theme);
+      frame.src = src.href;
       frame.title = openButton.dataset.frameTitle;
       // When the deck runs locally, trace.cafe fetches the trace from the
       // loopback address, which Chrome only allows with this permission.
       frame.allow = 'local-network-access';
-      // An interactive demo is accessible on its own; a trace viewer is not,
-      // so it stays out of the accessibility tree and the screenshot speaks.
-      const viewer = !container.hasAttribute('data-demo-interactive');
       if (viewer) {
         frame.setAttribute('aria-hidden', 'true');
         frame.tabIndex = -1;
@@ -432,7 +480,24 @@
       frame.addEventListener('pointerenter', () => { if (openDemo) openDemo.pointerOnFrame = true; });
       frame.addEventListener('pointerleave', () => { if (openDemo) openDemo.pointerOnFrame = false; });
       closeButton.focus();
+      if (container.dataset.viewer === 'perfetto') {
+        frame.addEventListener('load', () => postTraceToPerfetto(frame, container), { once: true });
+      }
     });
+  }
+
+  // Buttons that open and close dialogs declare it (commandfor and command,
+  // invoker commands). Where the browser does not run them yet, the script
+  // does the same.
+  if (!('command' in HTMLButtonElement.prototype)) {
+    for (const button of document.querySelectorAll('button[commandfor]')) {
+      button.addEventListener('click', () => {
+        const dialog = document.getElementById(button.getAttribute('commandfor'));
+        const command = button.getAttribute('command');
+        if (command === 'show-modal') dialog?.showModal();
+        else if (command === 'close') dialog?.close();
+      });
+    }
   }
 
   // A trace viewer may take the focus while it loads, and the deck keys

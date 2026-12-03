@@ -117,6 +117,29 @@ kbd {
   color: var(--muted);
 }
 .js[data-notes='hidden'] .notes { display: none; }
+/* In the presentation the notes are a drawer over the bottom of the slide,
+   right above the controls bar: the slide keeps its place and its size, and
+   the notes scroll on their own. In the document, and without the script,
+   they stay in the flow, after their slide. */
+.js[data-mode='slides'] .notes {
+  position: fixed;
+  inset: auto 0 var(--controls-height);
+  z-index: 4;
+  max-height: 45dvh;
+  overflow: auto;
+  margin: 0;
+  padding: 1rem 6cqi;
+  border-left: 0;
+  border-top: 3px solid var(--accent);
+  border-radius: 0;
+  box-shadow: 0 -0.5rem 1.5rem rgb(0 0 0 / 0.25);
+}
+/* With the bar hidden the slide number stays in the corner: room for it. */
+.js[data-mode='slides'][data-controls='hidden'] .notes { padding-bottom: 3rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .js[data-mode='slides'] .notes { animation: notes-in 0.2s ease-out; }
+}
+@keyframes notes-in { from { translate: 0 100%; } }
 
 /* ------------------------------------------------------------------- Cover */
 
@@ -168,6 +191,25 @@ mark.pillar[data-step-off] { color: inherit; background: transparent; }
 }
 .section-title { font-size: 3.4em !important; }
 .section-lead { font-size: 1.3em; }
+
+/* A pause inside a pillar: one message on the solid color of the pillar.
+   Text, track and focus ring switch to --on-pillar, which keeps AA contrast
+   on the pillar color in both themes. */
+.slide-statement {
+  background: var(--pillar);
+  color: var(--on-pillar);
+}
+.statement-title {
+  margin-block: auto !important;
+  font-size: 3.4em !important;
+  text-align: center;
+}
+.slide-statement :focus-visible { outline-color: var(--on-pillar); }
+.slide-statement .pillar-track { margin-top: 0; }
+.slide-statement .pillar-track li { border-color: var(--on-pillar); color: var(--on-pillar); }
+.slide-statement .pillar-track li[aria-current='step'] { background: var(--on-pillar); color: var(--pillar); }
+/* The notes keep their own surface, so they keep the text color of the page. */
+.slide-statement .notes { color: var(--text); }
 
 /* The three pillars at the foot of every slide of a pillar, with the
    current one filled; aria-current says it without color. */
@@ -470,8 +512,6 @@ button:disabled { opacity: 0.5; cursor: default; }
   height: clamp(1.75rem, min(11cqh, (60cqw - 2 * clamp(1.5rem, 5vw, 5rem) - 4.5cqw) / 8), 6rem);
 }
 .js[data-mode='slides'] #about-me .profile-links { gap: 1cqh 2rem; margin: 0; font-size: clamp(0.9rem, 4.5cqh, 1.75rem); }
-/* The notes keep their place below the photo when they are shown. */
-.js[data-mode='slides'] #about-me .notes { margin: 0; border-radius: 0; }
 
 /* Narrow screens or 200% zoom: photo on top as a band, text below. */
 @media (max-width: 48rem) {
@@ -569,6 +609,8 @@ button:disabled { opacity: 0.5; cursor: default; }
 .source-card h3 { margin: 0.2em 0 0; font-size: 1.1em; line-height: 1.2; }
 .source-card[data-source='lab'] .card-label { box-shadow: inset 4px 0 var(--pillar-extrem); }
 .source-card[data-source='field'] .card-label { box-shadow: inset 4px 0 var(--pillar-cwv); }
+.source-card[data-source='devtools'] .card-label { box-shadow: inset 4px 0 var(--accent); }
+.source-card[data-source='perfetto'] .card-label { box-shadow: inset 4px 0 var(--pillar-extrem); }
 .source-card dl { margin: 0; font-size: 0.8em; }
 .source-card dt {
   margin-top: 0.6em;
@@ -579,6 +621,15 @@ button:disabled { opacity: 0.5; cursor: default; }
   color: var(--muted);
 }
 .source-card dd { margin: 0.1em 0 0; }
+/* Cards that give reasons, as a list, at the size of the rows of the others. */
+.source-card ul { margin: 0; padding-inline-start: 1.2em; font-size: 0.8em; }
+.source-card ul li + li { margin-top: 0.3em; }
+/* Without the script there is no overlay: the demo opens on its own page. */
+.demo-link { display: none; }
+:root:not(.js) .demo-link { display: inline; }
+/* A screenshot as evidence, captioned like the trace screenshots. */
+.evidence { margin: 0; }
+.evidence figcaption { margin-top: 0.4em; color: var(--muted); font-size: 0.65em; }
 
 /* ------------------------------------------------------------------ Agenda */
 
@@ -799,3 +850,52 @@ button:disabled { opacity: 0.5; cursor: default; }
 /* The main part is marked by its border and its weight, not only by color. */
 .phases .is-main { border-left-color: var(--pillar); border-left-width: 8px; }
 .phases .is-main .phase-name { color: var(--text); font-weight: 600; }
+
+/* In the text view, the text of a screenshot (the result of a query, as a
+   table) takes its place, as a table takes the place of a chart. */
+[data-view='text'] .trace-main:has(> .chart-data) .trace-shot { display: none; }
+.trace-main .chart-table { margin-top: 0.8em; }
+/* A long result (one row per origin) has to fit where the screenshot was. */
+.trace-main .chart-table :is(th, td) { padding-block: 0.2em; }
+.demo .query-open { margin-top: 0.6em; }
+
+/* The query of a Perfetto demo, in a modal dialog over the slide: the header
+   stays, the code scrolls inside. Sizes in rem, as the dialog sits in the
+   top layer, outside the slide that shrinks to fit. */
+.query-dialog {
+  width: min(80rem, 94vw);
+  max-height: 90dvh;
+  padding: 1.25rem 1.5rem;
+  font-size: clamp(1rem, 1.3vw, 1.4rem);
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.query-dialog[open] { display: flex; flex-direction: column; gap: 0.75rem; }
+.query-dialog::backdrop { background: rgb(0 0 0 / 0.6); }
+.query-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.query-header h3 { margin: 0; font-size: 1.4em; }
+.slide .query-label { max-width: none; margin: 0; font-size: 1em; color: var(--muted); }
+.query {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  overflow: auto;
+  padding: 1rem 1.25rem;
+  font: 0.95em / 1.5 var(--mono);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.query code { font: inherit; }
+/* Without the script the page is a document: the query is part of it. */
+:root:not(.js) .query-dialog { position: static; display: block; width: auto; max-height: none; margin: 1em 0; }
+:root:not(.js) :is(.query-open, .query-close) { display: none; }
+
+/* Syntax colors, GitHub's, AA on the code background in both themes. */
+.tok-keyword { color: light-dark(#cf222e, #ff7b72); }
+.tok-function { color: light-dark(#8250df, #d2a8ff); }
+.tok-string { color: light-dark(#0a3069, #a5d6ff); }
+.tok-number { color: light-dark(#0550ae, #79c0ff); }
+.tok-comment { color: light-dark(#59636e, #9198a1); font-style: italic; }

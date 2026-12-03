@@ -17,7 +17,7 @@ export const ui = {
       view: 'Vista de text',
       help: 'Ajuda i configuració',
     },
-    demo: { open: 'Obre la traça', close: 'Tanca la demo', fullscreen: 'Pantalla completa' },
+    demo: { open: 'Obre la traça', close: 'Tanca la demo', fullscreen: 'Pantalla completa', showQuery: 'Mostra la consulta SQL', closeQuery: 'Tanca la consulta', openDemo: 'Obre la demo', demoLink: 'La demo, en una pàgina a part' },
     help: {
       title: 'Ajuda i configuració',
       shortcutsTitle: 'Dreceres de teclat',

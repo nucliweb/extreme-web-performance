@@ -505,15 +505,23 @@ $("source").textContent = t.source;
 render("which");
 
 // Theme
+// The page that embeds the demo (the deck) sets its theme: ?theme= when it
+// opens it, and a message when it changes. Otherwise, the site's stored one.
+let pageTheme = new URLSearchParams(location.search).get("theme");
 function applyTheme() {
   // The site stores "light", "dark" or "system"; anything but light or dark follows the OS
-  let stored = null;
-  try { stored = localStorage.getItem("theme"); } catch {}
+  let stored = pageTheme;
+  if (!stored) try { stored = localStorage.getItem("theme"); } catch {}
   const os = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   document.documentElement.setAttribute("data-theme", stored === "light" || stored === "dark" ? stored : os);
 }
 applyTheme();
 addEventListener("storage", (e) => { if (e.key === "theme") applyTheme(); });
+addEventListener("message", (e) => {
+  if (e.source !== window.parent || typeof e.data?.theme !== "string") return;
+  pageTheme = e.data.theme;
+  applyTheme();
+});
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
 
 // Height

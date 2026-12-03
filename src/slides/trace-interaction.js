@@ -22,7 +22,7 @@ const SCRIPTS = {
   facebook: /connect\.facebook\.net\//,
   tiktok: /analytics\.tiktok\.com\//,
 };
-const TRACE = {
+export const TRACE = {
   source: 'trasmed-session.json.gz',
   annotations: (find) => {
     const tap = find.slowestInteraction();

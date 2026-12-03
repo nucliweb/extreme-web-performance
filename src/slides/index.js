@@ -12,6 +12,13 @@ import whyTrasmed from './why-trasmed.js';
 import recordTrace from './record-trace.js';
 import traceLoad from './trace-load.js';
 import traceInteraction from './trace-interaction.js';
+import whatIsPerfetto from './what-is-perfetto.js';
+import tracePerfetto from './trace-perfetto.js';
+import devtoolsVsPerfetto from './devtools-vs-perfetto.js';
+import thirdPartyBlocking from './third-party-blocking.js';
+import backToDevtools from './back-to-devtools.js';
+import youtubeNetwork from './youtube-network.js';
+import youtubeLayers from './youtube-layers.js';
 
 export const slides = [
   // Opening
@@ -30,6 +37,13 @@ export const slides = [
   recordTrace,
   traceLoad,
   traceInteraction,
+  whatIsPerfetto,
+  tracePerfetto,
+  devtoolsVsPerfetto,
+  thirdPartyBlocking,
+  backToDevtools,
+  youtubeNetwork,
+  youtubeLayers,
   // Block 3: Modern
   modern,
 ];

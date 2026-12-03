@@ -144,23 +144,25 @@ test('the CrUX slide sits between lab and field and Why Trasmed, and links every
   assert.deepEqual(scopes, ['origin', 'url']);
 });
 
-test('the Extrem block starts with DevTools: how to record, the load and one interaction, right after its section slide', async () => {
+test('the Extrem block starts with DevTools: how to record, the load and one interaction, right after its section slide, then Perfetto: what it is, the same trace, when to use each tool, and who blocks the main thread of Balearia, then back to DevTools for the evidence on YouTube', async () => {
   const extrem = order().indexOf('extrem');
-  assert.deepEqual(order().slice(extrem + 1, extrem + 4), ['record-trace', 'trace-load', 'trace-interaction']);
-  for (const id of ['record-trace', 'trace-load', 'trace-interaction']) {
+  const ids = ['record-trace', 'trace-load', 'trace-interaction', 'what-is-perfetto', 'trace-perfetto', 'devtools-vs-perfetto', 'third-party-blocking', 'back-to-devtools', 'youtube-network', 'youtube-layers'];
+  assert.deepEqual(order().slice(extrem + 1, extrem + 1 + ids.length), ids);
+  for (const id of ids) {
     assert.match(await slideHtml(id), /data-section="extrem"/, id);
   }
 });
 
 test('every trace demo has a screenshot with a text alternative, an open button and a trace the site serves', async () => {
   const html = await read('ca/index.html');
-  const demos = [...html.matchAll(/<div class="demo" data-trace="([^"]+)">([\s\S]*?)<\/div>/g)];
+  const demos = [...html.matchAll(/<div class="demo" data-trace="([^"]+)"[^>]*>([\s\S]*?)<\/div>/g)];
   const ids = [...html.matchAll(/<section class="slide[^"]*" id="([^"]+)"[\s\S]*?<\/section>/g)]
     .filter(([section]) => section.includes('class="demo" data-trace='))
     .map(([, id]) => id);
-  assert.deepEqual(ids, ['trace-load', 'trace-interaction']);
+  assert.deepEqual(ids, ['trace-load', 'trace-interaction', 'trace-perfetto', 'third-party-blocking']);
   for (const [, trace, body] of demos) {
-    assert.match(trace, /^\.\.\/traces\/[\w-]+\.ca\.json\.gz$/, `the trace of the language: ${trace}`);
+    // Annotated traces are one per language; a trace that only Perfetto opens is the same in every language.
+    assert.match(trace, /^\.\.\/traces\/[\w-]+(\.ca)?\.json\.gz$/, `the trace of the language: ${trace}`);
     assert.ok(await exists(join('ca', trace)), `the trace exists: ${trace}`);
     assert.match(body, /<img class="trace-shot" src="\.\.\/assets\/[\w-]+\.ca\.webp"/, `${trace}: the screenshot of the language`);
     assert.match(body, /<figure>[\s\S]*<img\b[^>]*\balt="[^"]{80,}"[\s\S]*<figcaption>/, `${trace}: screenshot with a full description`);
@@ -168,9 +170,83 @@ test('every trace demo has a screenshot with a text alternative, an open button 
   }
 });
 
+test('what Perfetto is: a definition, then DevTools and Perfetto side by side, one card per step, the same rows in each', async () => {
+  const slide = await slideHtml('what-is-perfetto');
+  assert.match(slide, /<p class="lead">[^<]{60,}<\/p>/, 'a definition first');
+  const cards = [...slide.matchAll(/<li class="source-card" data-source="([\w-]+)">([\s\S]*?)<\/li>/g)];
+  assert.deepEqual(cards.map((card) => card[1]), ['devtools', 'perfetto']);
+  assert.match(slide, /<ol class="source-cards" data-build="cumulative">/);
+  const rows = (card) => [...card.matchAll(/<dt>([^<]+)<\/dt><dd>[^<]+<\/dd>/g)].map((row) => row[1]);
+  assert.equal(rows(cards[0][2]).length, 3);
+  assert.deepEqual(rows(cards[0][2]), rows(cards[1][2]));
+});
+
+// A Perfetto demo: its trace and query, the dialog that shows the query
+// (opened declaratively, with invoker commands) and the result table.
+const perfettoDemo = (slide) => {
+  const demo = slide.match(/<div class="demo" data-trace="([^"]+)" data-viewer="perfetto" data-query="([^"]+)" data-query-title="[^"]+">/);
+  assert.ok(demo, 'a Perfetto demo with its query');
+  const unescape = (text) => text.replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const opener = slide.match(/<button type="button" class="query-open" commandfor="([\w-]+)" command="show-modal">[^<]+<\/button>/);
+  assert.ok(opener, 'a button opens the query');
+  const dialog = slide.match(new RegExp(`<dialog class="query-dialog" id="${opener[1]}" aria-labelledby="${opener[1]}-title">([\\s\\S]*?)</dialog>`))?.[1];
+  assert.ok(dialog, 'the dialog the button opens, named by its title');
+  assert.match(dialog, new RegExp(`<h3 id="${opener[1]}-title">[^<]+</h3>`));
+  assert.match(dialog, new RegExp(`<button type="button" class="query-close" commandfor="${opener[1]}" command="close">[^<]+</button>`));
+  const shown = dialog.match(/<pre class="query" tabindex="0" aria-labelledby="[\w-]+-title"><code>([\s\S]*?)<\/code><\/pre>/);
+  assert.ok(shown, 'the code scrolls inside the dialog and takes the keyboard');
+  assert.equal(unescape(demo[2]), unescape(shown[1]), 'the demo runs the query the dialog shows');
+  assert.match(shown[1], /<span class="tok-keyword">SELECT<\/span>/, 'the code is highlighted');
+  const main = slide.match(/<div class="trace-main">([\s\S]*?)<div class="trace-facts">/)?.[1];
+  assert.ok(main, 'the screenshot column comes before the facts');
+  const table = main.match(/<div class="chart-data">[\s\S]*?<table[\s\S]*?<\/table>/)?.[0];
+  assert.ok(table, 'the result, as a table in the screenshot column, hidden in the visual view');
+  return { trace: demo[1], query: unescape(shown[1]), rows: [...table.matchAll(/<tr>\s*<th scope="row">/g)].length };
+};
+
+test('the Perfetto demo opens the trace of the interaction with the query the slide shows in a dialog, and the slide has its result as a table', async () => {
+  const { trace, query, rows } = perfettoDemo(await slideHtml('trace-perfetto'));
+  const interaction = (await slideHtml('trace-interaction')).match(/<div class="demo" data-trace="([^"]+)"/)[1];
+  assert.equal(trace, interaction, 'the same trace as the interaction');
+  assert.match(query, /FunctionCall/);
+  assert.equal(rows, 5, 'one row per click');
+});
+
+test('who blocks the main thread of Balearia: its load in Perfetto, with the blocking time of each origin, served as recorded', async () => {
+  const { trace, query, rows } = perfettoDemo(await slideHtml('third-party-blocking'));
+  assert.equal(trace, '../traces/balearia-home.json.gz');
+  assert.deepEqual(await readFile(join(out, 'traces/balearia-home.json.gz')), await readFile(new URL('../traces/balearia-home.json.gz', import.meta.url)), 'the trace as recorded');
+  assert.match(query, /dur - 50e6/, 'the part of each task over 50 ms, as TBT counts it');
+  assert.ok(rows >= 10, `one row per origin: ${rows}`);
+});
+
+test('when to use DevTools and when Perfetto: one card per step, and the interactive demo of the five questions, in the language of the page', async () => {
+  const slide = await slideHtml('devtools-vs-perfetto');
+  const cards = [...slide.matchAll(/<li class="source-card" data-source="([\w-]+)">([\s\S]*?)<\/li>\s*(?=<li class="source-card"|<\/ol>)/g)];
+  assert.deepEqual(cards.map((card) => card[1]), ['devtools', 'perfetto']);
+  for (const [, tool, body] of cards) assert.ok([...body.matchAll(/<li>[^<]+<\/li>/g)].length >= 3, `${tool}: at least three reasons`);
+  assert.match(slide, /<ol class="source-cards" data-build="cumulative">/);
+  const demo = slide.match(/<div class="demo" data-demo-url="([^"]+)" data-demo-interactive>([\s\S]*?)<\/div>/);
+  assert.ok(demo, 'an interactive demo, which stays in the accessibility tree');
+  assert.equal(demo[1], '../demos/devtools-vs-perfetto.html?lang=ca');
+  assert.ok(await exists('demos/devtools-vs-perfetto.html'), 'the demo is published');
+  assert.match(demo[2], /<button type="button" class="demo-open" hidden data-frame-title="[^"]+" data-close-label="[^"]+" data-fullscreen-label="[^"]+">[^<]+<\/button>/);
+  assert.match(demo[2], /<a class="demo-link" href="\.\.\/demos\/devtools-vs-perfetto\.html\?lang=ca">[^<]+<\/a>/, 'without the script, a link to the demo');
+});
+
+test('the evidence on YouTube: a screenshot of the Network panel and one of the Layers panel, each described and with its facts beside it', async () => {
+  for (const id of ['youtube-network', 'youtube-layers']) {
+    const slide = await slideHtml(id);
+    assert.match(slide, new RegExp(`<img class="trace-shot" src="\\.\\./assets/${id}\\.webp"[^>]*\\balt="[^"]{120,}"`), `${id}: one screenshot for every language, fully described`);
+    assert.match(slide, /<figcaption>[^<]+<\/figcaption>/, `${id}: caption`);
+    assert.ok([...slide.matchAll(/<li[^>]*><span class="phase-name">/g)].length >= 3, `${id}: facts beside it`);
+    assert.match(slide, /<p class="takeaway">/, `${id}: takeaway`);
+  }
+});
+
 test('each language gets its traces annotated in its language, zoomed in, and the source traces are not published', async () => {
   const published = await readdir(join(out, 'traces'));
-  for (const slide of slides.filter((slide) => slide.trace)) {
+  for (const slide of slides.filter((slide) => slide.trace?.annotations)) {
     for (const lang of built.languages) {
       const name = slide.trace.source.replace(/\.json\.gz$/, `.${lang}.json.gz`);
       assert.ok(published.includes(name), name);
@@ -185,7 +261,9 @@ test('each language gets its traces annotated in its language, zoomed in, and th
       assert.ok(modifications.initialBreadcrumb.child, `${name}: opens zoomed in`);
     }
   }
-  assert.deepEqual(published.filter((file) => !/\.(ca|es|en)\.json\.gz$/.test(file)), []);
+  // A trace with no annotations is published once, as it is.
+  const plain = slides.filter((slide) => slide.trace && !slide.trace.annotations).map((slide) => slide.trace.source);
+  assert.deepEqual(published.filter((file) => !/\.(ca|es|en)\.json\.gz$/.test(file)).sort(), [...new Set(plain)].sort());
 });
 
 test('the slide counter sits in the controls bar but outside its buttons, so hiding the buttons keeps the number', async () => {
