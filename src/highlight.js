@@ -34,3 +34,55 @@ export const highlightSql = (code) => {
   }
   return raw(out + escape(code.slice(last)));
 };
+
+// HTML: comments, tag names, attribute names and their values. Text between
+// tags stays plain.
+const HTML_TOKENS = /(<!--[\s\S]*?-->)|<(\/?)([A-Za-z][\w-]*)([^>]*)>/g;
+const HTML_ATTRS = /([A-Za-z_:][\w:.-]*)(?:=("[^"]*"|'[^']*'|[^\s"'>]+))?/g;
+
+const highlightAttrs = (attrs) => {
+  let out = '';
+  let last = 0;
+  for (const match of attrs.matchAll(HTML_ATTRS)) {
+    const [token, name, value] = match;
+    out += escape(attrs.slice(last, match.index));
+    last = match.index + token.length;
+    out += span('attr', name);
+    if (value !== undefined) out += `=${span('string', value)}`;
+  }
+  return out + escape(attrs.slice(last));
+};
+
+export const highlightHtml = (code) => {
+  let out = '';
+  let last = 0;
+  for (const match of code.matchAll(HTML_TOKENS)) {
+    const [token, comment, slash, name, attrs] = match;
+    out += escape(code.slice(last, match.index));
+    last = match.index + token.length;
+    if (comment) out += span('comment', comment);
+    else out += `${escape(`<${slash}`)}${span('tag', name)}${highlightAttrs(attrs)}${escape('>')}`;
+  }
+  return raw(out + escape(code.slice(last)));
+};
+
+// CSS: comments, at-rules, strings, property names (a name followed by a
+// colon and a space, as the deck writes them) and pseudo-classes. Selectors
+// and values stay plain.
+const CSS_TOKENS = /(\/\*[\s\S]*?\*\/)|(@[\w-]+)|("[^"]*"|'[^']*')|([\w-]+)(?=:\s)|(::?[A-Za-z][\w-]*)/g;
+
+export const highlightCss = (code) => {
+  let out = '';
+  let last = 0;
+  for (const match of code.matchAll(CSS_TOKENS)) {
+    const [token, comment, atRule, string, property, pseudo] = match;
+    out += escape(code.slice(last, match.index));
+    last = match.index + token.length;
+    if (comment) out += span('comment', comment);
+    else if (atRule) out += span('keyword', atRule);
+    else if (string) out += span('string', string);
+    else if (property) out += span('attr', property);
+    else out += span('function', pseudo);
+  }
+  return raw(out + escape(code.slice(last)));
+};

@@ -1,7 +1,7 @@
 // Syntax highlighting of the code a slide shows.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { highlightSql } from '../src/highlight.js';
+import { highlightSql, highlightHtml, highlightCss } from '../src/highlight.js';
 
 const text = (markup) =>
   String(markup)
@@ -53,4 +53,39 @@ test('a keyword inside a string or a comment stays part of it, and markup is esc
 
 test('a quote doubled inside a string does not end it', () => {
   assert.match(String(highlightSql(`SELECT 'it''s'`)), /<span class="tok-string">&#39;it&#39;&#39;s&#39;<\/span>/);
+});
+
+const HTML = `<!-- The menu is in the page from the start. -->
+<button commandfor="menu" command="show-modal">Menú</button>
+<dialog id="menu" aria-label="Menú principal">
+  <nav>…</nav>
+</dialog>`;
+
+test('HTML: keeps the code as it is and marks comments, tag names, attribute names and values', () => {
+  const html = String(highlightHtml(HTML));
+  assert.equal(text(html), HTML);
+  assert.match(html, /<span class="tok-comment">&lt;!-- The menu is in the page from the start\. --&gt;<\/span>/);
+  for (const tag of ['button', 'dialog', 'nav']) assert.match(html, new RegExp(`&lt;<span class="tok-tag">${tag}</span>`), tag);
+  assert.match(html, /&lt;\/<span class="tok-tag">dialog<\/span>&gt;/);
+  for (const attr of ['commandfor', 'command', 'id', 'aria-label']) assert.match(html, new RegExp(` <span class="tok-attr">${attr}</span>=`), attr);
+  assert.match(html, /=<span class="tok-string">&quot;show-modal&quot;<\/span>/);
+  // Text between tags stays plain.
+  assert.doesNotMatch(html, /<span class="tok-\w+">Menú<\/span>/);
+});
+
+const CSS = `/* No scroll behind the open menu. */
+html:has(#menu[open]) { overflow: hidden; }
+@starting-style {
+  #menu[open] { opacity: 0; }
+}`;
+
+test('CSS: keeps the code as it is and marks comments, at-rules, pseudo-classes and properties', () => {
+  const html = String(highlightCss(CSS));
+  assert.equal(text(html), CSS);
+  assert.match(html, /<span class="tok-comment">\/\* No scroll behind the open menu\. \*\/<\/span>/);
+  assert.match(html, /<span class="tok-keyword">@starting-style<\/span>/);
+  assert.match(html, /html<span class="tok-function">:has<\/span>\(/);
+  for (const property of ['overflow', 'opacity']) assert.match(html, new RegExp(`<span class="tok-attr">${property}</span>:`), property);
+  // Values and selectors stay plain.
+  for (const plain of ['hidden', 'html', 'open']) assert.doesNotMatch(html, new RegExp(`<span class="tok-\\w+">${plain}</span>`), plain);
 });
