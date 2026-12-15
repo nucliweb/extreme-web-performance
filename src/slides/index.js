@@ -21,6 +21,7 @@ import backToDevtools from './back-to-devtools.js';
 import youtubeNetwork from './youtube-network.js';
 import youtubeLayers from './youtube-layers.js';
 import baseline from './baseline.js';
+import menuDialog from './menu-dialog.js';
 
 export const slides = [
   // Opening
@@ -50,4 +51,5 @@ export const slides = [
   // Block 3: Modern
   modern,
   baseline,
+  menuDialog,
 ];

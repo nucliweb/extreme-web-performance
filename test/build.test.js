@@ -285,6 +285,26 @@ test('Baseline opens the Modern block: the three stages of a feature, one card p
   assert.match(slide, /<p class="takeaway">/);
 });
 
+test('the Trasmed menu as a patient of INP: what we find, then how it could improve, with the code and the Baseline status of each piece', async () => {
+  const slide = await slideHtml('menu-dialog');
+  assert.ok(slide, 'the slide exists');
+  assert.equal(order().indexOf('menu-dialog'), order().indexOf('baseline') + 1);
+  assert.match(slide, /data-section="modern"/);
+  // What we find: the figures of the Extrem block and of the live page.
+  const found = slide.match(/<ul class="phases"[\s\S]*?<\/ul>/)?.[0];
+  for (const value of ['171 ms', '80 ms', '92']) assert.ok(found?.includes(`<span class="phase-value">${value}</span>`), value);
+  // How it could improve: one step, announced by its heading and summary.
+  const fix = slide.match(/<div class="menu-fix" data-step="1">[\s\S]*?<\/table>/)?.[0];
+  assert.ok(fix, 'the improvement is a step');
+  assert.match(fix, /<h3>[^<]+<\/h3>\s*<p class="frame-summary">/);
+  assert.match(fix, /<span class="tok-tag">dialog<\/span>/, 'highlighted HTML');
+  assert.match(fix, /<span class="tok-attr">command<\/span>=<span class="tok-string">&quot;show-modal&quot;<\/span>/);
+  assert.match(fix, /<span class="tok-function">:has<\/span>/, 'highlighted CSS');
+  const statuses = [...fix.matchAll(/<td class="baseline-status" data-status="(\w+)"/g)].map((match) => match[1]);
+  assert.deepEqual(statuses, ['newly', 'widely', 'widely', 'newly']);
+  assert.match(slide, /<p class="takeaway">/);
+});
+
 test('each language gets its traces annotated in its language, zoomed in, and the source traces are not published', async () => {
   const published = await readdir(join(out, 'traces'));
   for (const slide of slides.filter((slide) => slide.trace?.annotations)) {

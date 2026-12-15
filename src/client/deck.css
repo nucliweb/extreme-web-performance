@@ -1000,3 +1000,31 @@ button:disabled { opacity: 0.5; cursor: default; }
   white-space: pre-wrap;
 }
 .code-block code { font: inherit; }
+
+/* ------------------------------------------------------- Menu as a dialog */
+
+/* What we find, narrow, beside how it could improve. */
+.menu-layout {
+  display: grid;
+  grid-template-columns: minmax(10em, 1fr) minmax(0, 2.4fr);
+  gap: 1em 2.5em;
+  align-items: start;
+}
+@container (max-width: 50rem) {
+  .menu-layout { grid-template-columns: minmax(0, 1fr); }
+}
+.menu-layout h3 { margin: 0 0 0.5em; font-size: 1.1em; }
+.menu-found { display: flex; flex-direction: column; gap: 0.8em; }
+.menu-found h3 { margin: 0; }
+.menu-found > p { font-size: 0.8em; }
+.menu-fix { display: flex; flex-direction: column; gap: 0.6em; }
+.menu-fix h3 { margin: 0; }
+.menu-fix .frame-summary { font-size: 0.85em; }
+.menu-fix[data-step-off] { visibility: hidden; }
+.fix-table { border-collapse: collapse; font-size: 0.75em; }
+.fix-table :is(th, td) { padding: 0.3em 0.8em 0.3em 0; text-align: start; vertical-align: top; border-bottom: 1px solid var(--border); }
+.fix-table thead th { font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text); }
+.fix-table tbody th { font-weight: 500; }
+.fix-table code { font: 0.95em var(--mono); white-space: nowrap; }
+.baseline-status { white-space: nowrap; font-weight: 600; }
+.baseline-status .ic { color: var(--stage); }
