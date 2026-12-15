@@ -95,7 +95,18 @@ export const finder = ({ traceEvents: events }) => {
     return found('r', match.index, match.event.ts, match.event.ts + match.event.dur);
   };
 
-  return { navigation, firstByte, lcp, request, slowestInteraction, dispatch, call };
+  // The largest layout shift, as CLS counts them: without recent input. A
+  // shift is a synthetic event in DevTools, keyed from its raw event; the
+  // score is the one CLS adds up (weighted_score_delta).
+  const largestShift = () => {
+    const match = named('LayoutShift')
+      .filter(({ event }) => event.args?.data && !event.args.data.had_recent_input)
+      .reduce((a, b) => (!a || b.event.args.data.weighted_score_delta > a.event.args.data.weighted_score_delta ? b : a), null);
+    if (!match) throw new Error('No layout shift without recent input in the trace');
+    return { ...found('s', match.index, match.event.ts), score: match.event.args.data.weighted_score_delta };
+  };
+
+  return { navigation, firstByte, lcp, request, slowestInteraction, dispatch, call, largestShift };
 };
 
 const traceWindow = (min, max) => ({ min, max, range: max - min });

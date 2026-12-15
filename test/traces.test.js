@@ -73,6 +73,13 @@ test('finds the longest call of a script inside a span, so a label can name who 
   assert.throws(() => find.call(click, /missing\.example/), /No call of/);
 });
 
+test('finds the largest layout shift without recent input, keyed as DevTools keys a shift, with its score', () => {
+  const shift = (ts, score, recent = false) => ({ name: 'LayoutShift', ph: 'I', ts, args: { frame: 'F', data: { weighted_score_delta: score, had_recent_input: recent } } });
+  const find = finder({ traceEvents: [...loadEvents(), shift(2_000_000, 0.0009), shift(2_268_000, 0.244), shift(3_000_000, 0.5, true)] });
+  assert.deepEqual(find.largestShift(), { key: 's-9', start: 2_268_000, end: 2_268_000, score: 0.244 });
+  assert.throws(() => finder({ traceEvents: [...loadEvents(), shift(1, 0.3, true)] }).largestShift(), /No layout shift/);
+});
+
 test('writes annotations and the initial zoom in the format DevTools saves, keeping the rest of the trace', () => {
   const trace = { traceEvents: sessionEvents(), metadata: { 'trace-capture-datetime': 'now' } };
   const annotated = annotate(trace, {
