@@ -20,6 +20,7 @@ import thirdPartyBlocking from './third-party-blocking.js';
 import backToDevtools from './back-to-devtools.js';
 import youtubeNetwork from './youtube-network.js';
 import youtubeLayers from './youtube-layers.js';
+import baseline from './baseline.js';
 
 export const slides = [
   // Opening
@@ -48,4 +49,5 @@ export const slides = [
   youtubeLayers,
   // Block 3: Modern
   modern,
+  baseline,
 ];

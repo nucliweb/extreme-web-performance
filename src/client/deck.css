@@ -966,6 +966,26 @@ button:disabled { opacity: 0.5; cursor: default; }
 .tok-number { color: light-dark(#0550ae, #79c0ff); }
 .tok-comment { color: light-dark(#59636e, #9198a1); font-style: italic; }
 
+/* ---------------------------------------------------------------- Baseline */
+
+/* The three stages side by side; the name of each one is always written,
+   the stripe of color only repeats it. */
+.baseline-stages { grid-template-columns: repeat(auto-fit, minmax(min(14em, 100%), 1fr)); }
+.baseline-stages h3 {
+  margin: 0;
+  padding-block: 0.5em;
+  border-top: 4px solid var(--stage);
+  background: var(--surface2);
+  font-size: 0.9em;
+}
+.baseline-stages .ic { color: var(--stage); }
+.baseline-stages .frame-summary { font-size: 0.8em; }
+.baseline-stages code { font: 0.95em var(--mono); }
+/* Each Baseline status has a color, used by the stages and the status cells. */
+[data-status='limited'] { --stage: var(--c-mid); }
+[data-status='newly'] { --stage: var(--accent); }
+[data-status='widely'] { --stage: var(--c-good); }
+
 /* --------------------------------------------------------- Code examples */
 
 .tok-tag { color: light-dark(#116329, #7ee787); }

@@ -269,6 +269,22 @@ test('the evidence on YouTube: a screenshot of the Network panel and one of the 
   }
 });
 
+test('Baseline opens the Modern block: the three stages of a feature, one card per step, each announced by its name and meaning', async () => {
+  const slide = await slideHtml('baseline');
+  assert.ok(slide, 'the slide exists');
+  assert.equal(order().indexOf('baseline'), order().indexOf('modern') + 1);
+  assert.match(slide, /data-section="modern"/);
+  assert.match(slide, /<ol class="source-cards baseline-stages" data-build="cumulative">/);
+  const stages = [...slide.matchAll(/<li class="source-card" data-status="(\w+)"/g)].map((match) => match[1]);
+  assert.deepEqual(stages, ['limited', 'newly', 'widely']);
+  // A step announces the h3 and the summary: the name of the stage is the h3.
+  for (const card of slide.match(/<li class="source-card"[\s\S]*?<\/li>/g)) {
+    assert.match(card, /<h3[^>]*>[\s\S]*?<\/h3>\s*<p class="frame-summary">[^<]+<\/p>/);
+  }
+  for (const fact of ['scheduler.yield()', 'Safari 26.2', 'loading="lazy"']) assert.ok(slide.includes(fact.replaceAll('"', '&quot;')) || slide.includes(fact), fact);
+  assert.match(slide, /<p class="takeaway">/);
+});
+
 test('each language gets its traces annotated in its language, zoomed in, and the source traces are not published', async () => {
   const published = await readdir(join(out, 'traces'));
   for (const slide of slides.filter((slide) => slide.trace?.annotations)) {
