@@ -1,6 +1,7 @@
 // The slides of the deck, in order. Each module holds its markup once and its
 // text in every language.
 import cover from './cover.js';
+import talkOrigin from './talk-origin.js';
 import aboutMe from './about-me.js';
 import agenda from './agenda.js';
 import { cwv, extrem, modern } from './section.js';
@@ -23,6 +24,7 @@ import youtubeLayers from './youtube-layers.js';
 export const slides = [
   // Opening
   cover,
+  talkOrigin,
   aboutMe,
   agenda,
   // Block 1: Core Web Vitals

@@ -453,6 +453,72 @@ button:disabled { opacity: 0.5; cursor: default; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
+/* ---------------------------------------------------------- Talk origin */
+
+/* The agenda card on the left, the chat about it on the right. Turns keep
+   their place while hidden, so the chat does not jump as it grows. */
+.origin {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 1.5em 2.5em;
+  align-items: start;
+}
+.origin-start { display: flex; flex-direction: column; gap: 1.2em; }
+.event-card {
+  padding: 1em 1.2em;
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.event-card p { margin: 0; }
+.event-time { color: var(--accent); font-weight: 700; }
+.event-duration { color: var(--muted); font-weight: 400; margin-left: 0.4em; }
+.slide .event-title { margin: 0.4em 0; font-size: 1.3em; line-height: 1.25; }
+.event-speaker { color: var(--accent); font-weight: 600; }
+.event-description { margin-top: 0.4em !important; }
+.event-place { margin-top: 0.4em !important; color: var(--muted); font-size: 0.85em; }
+/* Like the cover: the words of the pillars light up at the last step, and
+   stay lit in every other view and without the script. */
+.slide:has(.chat-outcome[data-step-off]) .event-card mark.pillar { color: inherit; background: transparent; }
+.chat-outcome { font-size: 1.05em; font-weight: 600; }
+
+.chat { font-size: 0.8em; }
+.chat p { margin: 0; max-width: none; }
+.chat-header { display: flex; align-items: center; gap: 0.6em; margin-bottom: 0.6em !important; font-weight: 600; font-size: 1.1em; }
+.chat-avatar {
+  display: grid;
+  place-items: center;
+  width: 2.2em;
+  height: 2.2em;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-pillar);
+  font-size: 0.85em;
+}
+.chat-date { margin-left: auto; color: var(--muted); font-weight: 400; font-size: 0.8em; }
+.chat-log { display: flex; flex-direction: column; gap: 0.4em; margin: 0; padding: 0; list-style: none; }
+.chat-turn { display: flex; flex-direction: column; gap: 0.15em; max-width: 88%; }
+.chat-in { align-self: flex-start; align-items: flex-start; }
+.chat-out { align-self: flex-end; align-items: flex-end; }
+/* The sticker sits beside its message, as it does in the app. */
+.chat-turn:has(.chat-sticker) { flex-direction: row; align-items: center; gap: 0.5em; }
+.chat-msg { padding: 0.25em 0.7em; border-radius: 0.9em; line-height: 1.3; }
+.chat-in .chat-msg { background: var(--surface2); border-bottom-left-radius: 0.25em; }
+.chat-out .chat-msg { background: color-mix(in srgb, var(--accent) 16%, var(--bg)); border-bottom-right-radius: 0.25em; }
+/* Muted on a bubble falls short of AA: the time keeps the text color, smaller. */
+.chat-time { margin-left: 0.5em; font-size: 0.75em; white-space: nowrap; }
+.chat-quote {
+  display: block;
+  margin: 0.1em 0 0.2em;
+  padding: 0 0.5em;
+  border-left: 3px solid var(--accent);
+}
+.chat-quote-from { font-weight: 600; }
+.chat-sticker { width: 2.6em; height: auto; flex: none; }
+.chat-reaction { display: inline-flex; vertical-align: middle; }
+.chat-heart { width: 1em; height: auto; }
+.chat-turn[data-step-off], .chat-outcome[data-step-off] { visibility: hidden; }
+
 /* ------------------------------------------------------------- About me */
 
 .speaker {

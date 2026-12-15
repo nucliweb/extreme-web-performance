@@ -98,6 +98,31 @@ test('the lab and field slide compares both, one card per step, and names CrUX a
 const slideHtml = async (id) => (await read('ca/index.html')).match(new RegExp(`<section class="slide[^"]*" id="${id}"[\\s\\S]*?</section>`))?.[0];
 const order = () => slides.map((slide) => slide.id);
 
+test('right after the cover, the chat where the title came from: the agenda card, then one step per turn of the chat, and the pillars of the talk lit in the card at the end', async () => {
+  const slide = await slideHtml('talk-origin');
+  assert.ok(slide, 'the slide exists');
+  assert.equal(order().indexOf('talk-origin'), order().indexOf('cover') + 1);
+  assert.equal(order().indexOf('about-me'), order().indexOf('talk-origin') + 1);
+  assert.match(slide, /data-section="opening"/);
+  assert.doesNotMatch(slide, /class="pillar-track"/);
+  // The agenda card holds the words of the three pillars.
+  const card = slide.match(/<article class="event-card"[\s\S]*?<\/article>/)?.[0];
+  assert.ok(card, 'the agenda card');
+  assert.deepEqual([...card.matchAll(/<mark class="pillar" data-pillar="(\w+)"/g)].map((m) => m[1]).toSorted(), [...PILLARS].toSorted());
+  // Steps, in the order of their number (the deck's order, not the
+  // document's): every turn of the chat, then the outcome.
+  const steps = [...slide.matchAll(/class="(chat-turn|chat-outcome)[^"]*"[^>]*data-step="(\d+)"/g)].toSorted((a, b) => a[2] - b[2]);
+  assert.deepEqual(steps.map((m) => Number(m[2])), steps.map((_, i) => i + 1));
+  assert.equal(steps.at(-1)[1], 'chat-outcome');
+  assert.ok(steps.length >= 4, 'several turns');
+  // Each turn says who speaks, also to a screen reader.
+  for (const turn of slide.match(/<li class="chat-turn[\s\S]*?<\/li>/g)) {
+    assert.match(turn, /<span class="chat-sender[^"]*">[^<]+<\/span>/);
+  }
+  // The sticker and the reaction are drawings with a text alternative.
+  assert.match(slide, /<svg class="chat-sticker" role="img" aria-label="[^"]+"/);
+});
+
 test('the agenda follows About me and lists the three pillars in order, each with its time, outside any pillar', async () => {
   const slide = await slideHtml('agenda');
   assert.ok(slide, 'the slide exists');
