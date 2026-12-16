@@ -24,6 +24,7 @@ import baseline from './baseline.js';
 import menuDialog from './menu-dialog.js';
 import yieldMainThread from './yield-main-thread.js';
 import youtubeEmbed from './youtube-embed.js';
+import { method, adoption, thanks } from './closing.js';
 
 export const slides = [
   // Opening
@@ -56,4 +57,8 @@ export const slides = [
   menuDialog,
   yieldMainThread,
   youtubeEmbed,
+  // Closing
+  method,
+  adoption,
+  thanks,
 ];

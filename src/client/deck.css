@@ -1044,3 +1044,38 @@ button:disabled { opacity: 0.5; cursor: default; }
 .fix-table code { font: 0.95em var(--mono); white-space: nowrap; }
 .baseline-status { white-space: nowrap; font-weight: 600; }
 .baseline-status .ic { color: var(--stage); }
+
+/* ----------------------------------------------------------------- Closing */
+
+/* Steps of the method and questions before adopting: small cards in a row,
+   numbered, the number in the color of the accent. */
+.closing-steps { grid-template-columns: repeat(auto-fit, minmax(min(11em, 100%), 1fr)); }
+.closing-steps .source-card { padding-top: 0.8em; }
+.closing-steps h3 { display: flex; align-items: baseline; gap: 0.4em; }
+.closing-number {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  font-size: 0.8em;
+  color: var(--on-pillar);
+  background: var(--accent);
+}
+.closing-steps .frame-summary { font-size: 0.8em; }
+
+/* The thanks: links on the left, the QR code of the deck on the right. The
+   code keeps its white background in both themes, so phones can read it. */
+.thanks { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5em 3em; }
+.thanks-links { flex: 1 1 20em; display: flex; flex-direction: column; gap: 1em; }
+.thanks-list { display: flex; flex-direction: column; gap: 0.6em; margin: 0; padding: 0; list-style: none; }
+.thanks-list .phase-name { display: block; font-size: 0.7em; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.thanks-list a { font-size: 1.1em; overflow-wrap: anywhere; }
+.qr { width: min(14em, 40vw); height: auto; padding: 0.6em; background: #ffffff; border-radius: 8px; }
+/* With room, the method reads as one row and the questions as a square. */
+@container (min-width: 60rem) {
+  #method .closing-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #method .closing-steps h3 { flex-direction: column; align-items: flex-start; gap: 0.3em; font-size: 0.95em; }
+  #adoption .closing-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

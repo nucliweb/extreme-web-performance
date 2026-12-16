@@ -348,6 +348,31 @@ test('the YouTube embeds of Balearia as a case of the load: what we find, then t
   assert.match(slide, /<p class="takeaway">/);
 });
 
+test('the closing comes last, outside any pillar: the method, the adoption criteria and the thanks', async () => {
+  const ids = ['method', 'adoption', 'thanks'];
+  assert.deepEqual(order().slice(-ids.length), ids);
+  for (const id of ids) {
+    const slide = await slideHtml(id);
+    assert.ok(slide, `${id}: the slide exists`);
+    assert.match(slide, /data-section="closing"/, id);
+    assert.doesNotMatch(slide, /class="pillar-track"/, id);
+  }
+  // The method and the criteria go one card per step, each announced by its
+  // heading and summary.
+  for (const [id, count] of [['method', 5], ['adoption', 4]]) {
+    const slide = await slideHtml(id);
+    assert.match(slide, /<ol class="source-cards closing-steps" data-build="cumulative">/, id);
+    const cards = slide.match(/<li class="source-card"[\s\S]*?<\/li>/g) ?? [];
+    assert.equal(cards.length, count, id);
+    for (const card of cards) assert.match(card, /<h3[^>]*>[\s\S]*?<\/h3>\s*<p class="frame-summary">[^<]+<\/p>/, id);
+  }
+  // The thanks: where the deck lives, as a link and as a QR code with its text.
+  const thanks = await slideHtml('thanks');
+  assert.match(thanks, /<a href="https:\/\/nucliweb\.github\.io\/extreme-web-performance\/">/);
+  assert.match(thanks, /<img class="qr" src="\.\.\/assets\/qr-deck\.svg"[^>]*alt="[^"]*nucliweb\.github\.io\/extreme-web-performance/);
+  assert.match(thanks, /github\.com\/nucliweb\/extreme-web-performance/);
+});
+
 test('each language gets its traces annotated in its language, zoomed in, and the source traces are not published', async () => {
   const published = await readdir(join(out, 'traces'));
   for (const slide of slides.filter((slide) => slide.trace?.annotations)) {
