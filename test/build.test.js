@@ -382,7 +382,7 @@ test('Modern Web Guidance closes the Modern block: what it is in three steps, th
   const demo = await slideHtml('mwg-demo');
   assert.match(demo, /data-section="modern"/);
   assert.equal((demo.match(/<li class="source-card"/g) ?? []).length, 3);
-  assert.match(demo, /<pre class="code-block mwg-prompt"><code lang="en">Improve the INP/);
+  assert.match(demo, /<pre class="code-block mwg-prompt"><code>Millora l&#39;INP/, 'the prompt in the language of the talk');
   assert.match(demo, /<div class="demo" data-demo-url="\.\.\/demos\/patient\.html\?lang=ca" data-demo-interactive>/, 'the demo in the language of the page');
   assert.match(demo, /<a class="demo-link" href="\.\.\/demos\/patient\.html\?lang=ca">/);
   assert.equal(at('method'), at('papercuts') + 1, 'right before the closing');

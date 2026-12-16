@@ -9,7 +9,6 @@ import { html } from '../html.js';
 // latency readout. The first click on the menu goes from about 220 ms to
 // about 30 ms.
 const STEPS = ['page', 'prompt', 'measure'];
-const PROMPT = 'Improve the INP of the main menu and of clicks on this page using modern web platform features; keep it accessible.';
 
 export default {
   id: 'mwg-demo',
@@ -25,7 +24,7 @@ export default {
         <p class="frame-summary">${t.steps[step].summary}</p>
       </li>`)}
     </ol>
-    <pre class="code-block mwg-prompt"><code lang="en">${PROMPT}</code></pre>
+    <pre class="code-block mwg-prompt"><code>${t.prompt}</code></pre>
     <p class="takeaway">${t.takeaway}</p>
     <div class="demo" data-demo-url="${demo}" data-demo-interactive>
       <button type="button" class="demo-open" hidden data-frame-title="${t.frameTitle}" data-close-label="${ui.demo.close}" data-fullscreen-label="${ui.demo.fullscreen}">${ui.demo.openDemo}</button>
@@ -41,6 +40,7 @@ export default {
         prompt: { title: 'El prompt', summary: "Amb Modern Web Guidance instal·lat, li demanem que millori l'INP amb la plataforma." },
         measure: { title: 'La mesura', summary: 'La mateixa caixa de latència, abans i després del canvi.' },
       },
+      prompt: "Millora l'INP del menú principal i dels clics d'aquesta pàgina amb funcionalitats modernes de la plataforma web, i mantén-la accessible.",
       takeaway: 'El pla B és a la mateixa pàgina: la versió original i la millorada, amb la mesura.',
       frameTitle: 'Demo: la pàgina de prova, amb la versió original i la millorada',
       notes: [

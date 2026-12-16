@@ -16,8 +16,10 @@ To see it as on stage, open DevTools, emulate a mobile device and set the CPU to
 
 ## The live prompt
 
-In Antigravity, with Modern Web Guidance:
+In Antigravity, with Modern Web Guidance, in Catalan, the language of the talk (the slide shows the same prompt):
 
-> Improve the INP of the main menu and of clicks on this page using modern web platform features; keep it accessible.
+> Millora l'INP del menú principal i dels clics d'aquesta pàgina amb funcionalitats modernes de la plataforma web, i mantén-la accessible.
+
+In English: "Improve the INP of the main menu and of clicks on this page using modern web platform features, and keep it accessible."
 
 Then reload, repeat the same clicks and compare the numbers in the box.

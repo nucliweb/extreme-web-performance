@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ca">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Harbour Lines: ferries between Northport and Bluecove</title>
+<title>Harbour Lines: ferris entre Northport i Bluecove</title>
 <style>
 :root {
   --navy: #0b2545;
@@ -91,7 +91,7 @@ h2 { margin: 0 0 12px; font-size: 20px; }
   .video-desktop { display: block; }
 }
 
-/* Main menu */
+/* Menú principal */
 .overlay { position: fixed; inset: 0; z-index: 20; background: rgb(11 37 69 / .5); }
 .drawer {
   position: fixed;
@@ -114,7 +114,7 @@ h2 { margin: 0 0 12px; font-size: 20px; }
 .drawer-foot p { margin: 4px 0; }
 .drawer-foot a { display: inline; margin-right: 6px; }
 
-/* Development overlay: interaction latency of this page */
+/* Capa de desenvolupament: latència de les interaccions d'aquesta pàgina */
 .latency {
   position: fixed;
   right: 12px;
@@ -141,70 +141,70 @@ h2 { margin: 0 0 12px; font-size: 20px; }
   </p>
   <button class="menu-toggle" type="button" id="menu-toggle" aria-haspopup="dialog" aria-expanded="false">
     <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
-    Main menu
+    Menú principal
   </button>
 </header>
 
 <main>
   <section class="hero">
-    <h1>Cross to the islands</h1>
-    <p>Daily crossings between Northport and Bluecove, with your car or on foot.</p>
+    <h1>Creua a les illes</h1>
+    <p>Travessies diàries entre Northport i Bluecove, amb el cotxe o a peu.</p>
   </section>
 
   <section aria-labelledby="booking-title">
     <div class="booking">
-      <h2 id="booking-title">Book a crossing</h2>
-      <p class="field-label">Northport to Bluecove</p>
+      <h2 id="booking-title">Reserva una travessia</h2>
+      <p class="field-label">De Northport a Bluecove</p>
       <div>
-        <span class="field-label" id="trip-label">Trip</span>
+        <span class="field-label" id="trip-label">Trajecte</span>
         <div class="choice" role="group" aria-labelledby="trip-label">
-          <button type="button" data-trip="one" aria-pressed="false">One way</button>
-          <button type="button" data-trip="return" aria-pressed="true">Return</button>
+          <button type="button" data-trip="one" aria-pressed="false">Només anada</button>
+          <button type="button" data-trip="return" aria-pressed="true">Anada i tornada</button>
         </div>
       </div>
       <div>
-        <span class="field-label" id="pax-label">Passengers</span>
+        <span class="field-label" id="pax-label">Passatgers</span>
         <div class="stepper" role="group" aria-labelledby="pax-label">
-          <button type="button" id="pax-minus" aria-label="Remove a passenger">-</button>
-          <output id="pax">2 passengers</output>
-          <button type="button" id="pax-plus" aria-label="Add a passenger">+</button>
+          <button type="button" id="pax-minus" aria-label="Treu un passatger">-</button>
+          <output id="pax">2 passatgers</output>
+          <button type="button" id="pax-plus" aria-label="Afegeix un passatger">+</button>
         </div>
       </div>
-      <p class="price" id="price">From 116 EUR</p>
-      <button class="cta" type="button" id="search">Search crossings</button>
+      <p class="price" id="price">Des de 116 EUR</p>
+      <button class="cta" type="button" id="search">Cerca travessies</button>
       <p class="result" id="result" role="status"></p>
     </div>
   </section>
 
   <section aria-labelledby="perks-title">
-    <h2 id="perks-title">Why sail with us</h2>
+    <h2 id="perks-title">Per què viatjar amb nosaltres</h2>
     <ul class="perks">
-      <li>Up to 12 crossings a day in summer.</li>
-      <li>Pets travel with you on every route.</li>
-      <li>Free changes until 24 hours before departure.</li>
-      <li>Cabins and reclining seats on night crossings.</li>
-      <li>Car, motorbike and bicycle spaces on every ferry.</li>
+      <li>Fins a 12 travessies al dia a l'estiu.</li>
+      <li>Les mascotes viatgen amb tu a totes les rutes.</li>
+      <li>Canvis gratuïts fins a 24 hores abans de la sortida.</li>
+      <li>Cabines i seients reclinables a les travessies de nit.</li>
+      <li>Places per a cotxes, motos i bicicletes a tots els ferris.</li>
     </ul>
   </section>
 
   <section aria-labelledby="video-title">
-    <h2 id="video-title">The crossing in two minutes</h2>
+    <h2 id="video-title">La travessia en dos minuts</h2>
     <div class="video-slot video-mobile" id="video-mobile"></div>
     <div class="video-slot video-desktop" id="video-desktop"></div>
   </section>
 </main>
 
 <aside class="latency" aria-labelledby="latency-title">
-  <h2 id="latency-title">Interaction latency</h2>
-  <p id="latency-last">Last: no interaction yet</p>
-  <p id="latency-worst">Worst: no interaction yet</p>
-  <button type="button" id="latency-reset">Reset</button>
+  <h2 id="latency-title">Latència de les interaccions</h2>
+  <p id="latency-last">Última: encara no hi ha cap interacció</p>
+  <p id="latency-worst">La pitjor: encara no hi ha cap interacció</p>
+  <button type="button" id="latency-reset">Reinicia</button>
 </aside>
 
-<!-- Third-party: social ads pixel -->
+<!-- Tercers: píxel de publicitat social -->
 <script>
 (function () {
-  // Simulated vendor cost: the first event sets up the pixel.
+  // Cost simulat del proveïdor: el primer esdeveniment inicialitza el píxel.
   var ready = false;
   function work(ms) { var end = performance.now() + ms; while (performance.now() < end) {} }
   document.addEventListener("click", function (event) {
@@ -216,7 +216,7 @@ h2 { margin: 0 0 12px; font-size: 20px; }
 })();
 </script>
 
-<!-- Third-party: ads conversion pixel -->
+<!-- Tercers: píxel de conversions publicitàries -->
 <script>
 (function () {
   var ready = false;
@@ -230,7 +230,7 @@ h2 { margin: 0 0 12px; font-size: 20px; }
 })();
 </script>
 
-<!-- Third-party: tag manager -->
+<!-- Tercers: gestor d'etiquetes -->
 <script>
 (function () {
   var ready = false;
@@ -244,9 +244,9 @@ h2 { margin: 0 0 12px; font-size: 20px; }
 })();
 </script>
 
-<!-- Site scripts -->
+<!-- Scripts del web -->
 <script>
-// ---------------------------------------------------------------- Helpers
+// -------------------------------------------------------------- Utilitats
 function el(tag, attrs, children) {
   var node = document.createElement(tag);
   Object.keys(attrs || {}).forEach(function (name) { node.setAttribute(name, attrs[name]); });
@@ -254,21 +254,21 @@ function el(tag, attrs, children) {
   return node;
 }
 
-// Simulates the time our UI framework takes to render a component on a
-// mid-range phone.
+// Simula el temps que el nostre framework d'interfície triga a renderitzar un
+// component en un mòbil de gamma mitjana.
 function renderCost(ms) {
   var end = performance.now() + ms;
   while (performance.now() < end) {}
 }
 
-// -------------------------------------------------------------- Main menu
+// --------------------------------------------------------- Menú principal
 var MENU = [
-  ["Routes", ["Northport to Bluecove", "Bluecove to Northport", "Island hopper", "All routes"]],
-  ["Timetables", ["Today", "This week", "Summer season", "Winter season"]],
-  ["Offers", ["Families", "Residents", "Groups", "Last minute"]],
-  ["Travel info", ["Check-in", "Luggage", "Pets on board", "Accessibility"]],
-  ["Your booking", ["Manage booking", "Change dates", "Invoices", "Refunds"]],
-  ["Help", ["Contact", "Questions", "Port maps", "Travel alerts"]]
+  ["Rutes", ["De Northport a Bluecove", "De Bluecove a Northport", "D'illa en illa", "Totes les rutes"]],
+  ["Horaris", ["Avui", "Aquesta setmana", "Temporada d'estiu", "Temporada d'hivern"]],
+  ["Ofertes", ["Famílies", "Residents", "Grups", "Última hora"]],
+  ["Informació del viatge", ["Facturació", "Equipatge", "Mascotes a bord", "Accessibilitat"]],
+  ["La teva reserva", ["Gestiona la reserva", "Canvia les dates", "Factures", "Reemborsaments"]],
+  ["Ajuda", ["Contacte", "Preguntes", "Mapes dels ports", "Avisos de viatge"]]
 ];
 
 var MainMenu = {
@@ -278,7 +278,7 @@ var MainMenu = {
   toggle: document.getElementById("menu-toggle"),
 
   render: function () {
-    var close = el("button", { class: "drawer-close", type: "button" }, ["Close menu"]);
+    var close = el("button", { class: "drawer-close", type: "button" }, ["Tanca el menú"]);
     close.addEventListener("click", MainMenu.close);
 
     var sections = MENU.map(function (section) {
@@ -291,11 +291,11 @@ var MainMenu = {
     });
 
     var drawer = el("div", { class: "drawer", role: "dialog", "aria-modal": "true", "aria-labelledby": "drawer-title" }, [
-      el("div", { class: "drawer-head" }, [el("h2", { id: "drawer-title" }, ["Main menu"]), close]),
-      el("nav", { class: "drawer-nav", "aria-label": "Main" }, [el("ul", {}, sections)]),
+      el("div", { class: "drawer-head" }, [el("h2", { id: "drawer-title" }, ["Menú principal"]), close]),
+      el("nav", { class: "drawer-nav", "aria-label": "Principal" }, [el("ul", {}, sections)]),
       el("footer", { class: "drawer-foot" }, [
-        el("p", {}, ["Need help? ", el("a", { href: "#" }, ["Call us"])]),
-        el("p", {}, ["Language: ", el("a", { href: "#" }, ["English"]), el("a", { href: "#" }, ["Catalan"]), el("a", { href: "#" }, ["Spanish"])])
+        el("p", {}, ["Necessites ajuda? ", el("a", { href: "#" }, ["Truca'ns"])]),
+        el("p", {}, ["Idioma: ", el("a", { href: "#" }, ["Anglès"]), el("a", { href: "#" }, ["Català"]), el("a", { href: "#" }, ["Castellà"])])
       ])
     ]);
     drawer.addEventListener("keydown", MainMenu.onKeydown);
@@ -331,7 +331,7 @@ var MainMenu = {
     MainMenu.toggle.focus();
   },
 
-  // Escape closes the menu; Tab and Shift+Tab stay inside it.
+  // Escape tanca el menú; Tab i Maj+Tab no en surten.
   onKeydown: function (event) {
     if (event.key === "Escape") {
       event.preventDefault();
@@ -353,17 +353,17 @@ var MainMenu = {
 };
 MainMenu.toggle.addEventListener("click", MainMenu.open);
 
-// Links of this sample page go nowhere.
+// Els enllaços d'aquesta pàgina d'exemple no porten enlloc.
 document.addEventListener("click", function (event) {
   if (event.target.closest('a[href="#"]')) event.preventDefault();
 });
 
-// ----------------------------------------------------------- Booking card
+// -------------------------------------------------------- Targeta de reserva
 var booking = { passengers: 2, trip: "return" };
 function renderBooking() {
   var n = booking.passengers;
-  document.getElementById("pax").textContent = n + (n === 1 ? " passenger" : " passengers");
-  document.getElementById("price").textContent = "From " + n * (booking.trip === "return" ? 58 : 32) + " EUR";
+  document.getElementById("pax").textContent = n + (n === 1 ? " passatger" : " passatgers");
+  document.getElementById("price").textContent = "Des de " + n * (booking.trip === "return" ? 58 : 32) + " EUR";
 }
 document.getElementById("pax-minus").addEventListener("click", function () {
   booking.passengers = Math.max(1, booking.passengers - 1);
@@ -384,32 +384,32 @@ document.querySelectorAll("[data-trip]").forEach(function (button) {
 });
 document.getElementById("search").addEventListener("click", function () {
   var n = booking.passengers;
-  document.getElementById("result").textContent = "3 crossings found for " + n + (n === 1 ? " passenger" : " passengers") + ", " + (booking.trip === "return" ? "return" : "one way") + ".";
+  document.getElementById("result").textContent = "S'han trobat 3 travessies per a " + n + (n === 1 ? " passatger" : " passatgers") + ", " + (booking.trip === "return" ? "anada i tornada" : "només anada") + ".";
 });
 
-// ------------------------------------------------------------ Video embed
-// Stand-in for the video provider's embed: a full player document with its
-// own script. One player for the mobile layout and one for the desktop
-// layout; CSS shows the right one.
+// -------------------------------------------------------- Vídeo incrustat
+// Substitut de la inserció del proveïdor de vídeo: un document de reproductor
+// complet amb el seu propi script. Un reproductor per al disseny de mòbil i un
+// altre per al d'escriptori; el CSS mostra el que toca.
 function playerDocument() {
   var related = "";
   for (var i = 0; i < 40; i++) {
-    related += "<li><span class='thumb'></span><span class='meta'><span>Crossing diary, episode " + (i + 1) + "</span><span>" + (2 + (i % 5)) + ":" + String((i * 7) % 60).padStart(2, "0") + "</span><span>" + (i + 3) * 120 + " views</span></span></li>";
+    related += "<li><span class='thumb'></span><span class='meta'><span>Diari de la travessia, episodi " + (i + 1) + "</span><span>" + (2 + (i % 5)) + ":" + String((i * 7) % 60).padStart(2, "0") + "</span><span>" + (i + 3) * 120 + " visualitzacions</span></span></li>";
   }
   var chapters = "";
-  for (var j = 0; j < 24; j++) chapters += "<li><span>" + j + ":00</span> <span>Chapter " + (j + 1) + "</span></li>";
-  return "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>Video player</title><style>" +
+  for (var j = 0; j < 24; j++) chapters += "<li><span>" + j + ":00</span> <span>Capítol " + (j + 1) + "</span></li>";
+  return "<!DOCTYPE html><html lang='ca'><head><meta charset='utf-8'><title>Reproductor de vídeo</title><style>" +
     "body{margin:0;background:#0d1117;color:#e6edf3;font:14px system-ui,sans-serif;overflow:hidden}" +
     ".stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(170deg,#1c2a3f,#0d1117 70%)}" +
     ".stage p{margin:0}button{font:inherit;color:#0d1117;background:#e6edf3;border:0;border-radius:6px;padding:8px 14px;cursor:pointer}" +
     "button:focus-visible{outline:2px solid #58a6ff;outline-offset:2px}.offscreen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}" +
-    "</style></head><body><div class='stage'><p><strong>The crossing in two minutes</strong></p><button type='button'>Play</button></div>" +
+    "</style></head><body><div class='stage'><p><strong>La travessia en dos minuts</strong></p><button type='button'>Reprodueix</button></div>" +
     "<div class='offscreen'><ul>" + chapters + "</ul><ul>" + related + "</ul></div>" +
     "<script>var end=performance.now()+60;while(performance.now()<end){}<\/script></body></html>";
 }
 function createPlayer() {
   var frame = document.createElement("iframe");
-  frame.title = "Video: the crossing in two minutes";
+  frame.title = "Reproductor de vídeo: la travessia en dos minuts";
   frame.srcdoc = playerDocument();
   return frame;
 }
@@ -417,8 +417,8 @@ document.getElementById("video-mobile").append(createPlayer());
 document.getElementById("video-desktop").append(createPlayer());
 </script>
 
-<!-- Development overlay: measures the latency of every interaction with
-     the Event Timing API. It is a measuring aid, not part of the page. -->
+<!-- Capa de desenvolupament: mesura la latència de cada interacció amb
+     l'API Event Timing. És una ajuda per mesurar, no forma part de la pàgina. -->
 <script>
 (function () {
   var interactions = {};
@@ -427,8 +427,8 @@ document.getElementById("video-desktop").append(createPlayer());
   var worstOut = document.getElementById("latency-worst");
   var reset = document.getElementById("latency-reset");
 
-  // The events of one interaction (pointerdown, pointerup, click or
-  // keydown, keyup) share an interactionId: they are measured together.
+  // Els esdeveniments d'una interacció (pointerdown, pointerup, click o
+  // keydown, keyup) comparteixen interactionId: es mesuren junts.
   new PerformanceObserver(function (list) {
     list.getEntries().forEach(function (entry) {
       if (!entry.interactionId || reset.contains(entry.target)) return;
@@ -444,17 +444,17 @@ document.getElementById("video-desktop").append(createPlayer());
       var delay = Math.max(0, item.processingStart - item.start);
       var processing = Math.max(0, item.processingEnd - item.processingStart);
       var presentation = Math.max(0, item.duration - delay - processing);
-      last.textContent = "Last: " + Math.round(item.duration) + " ms (input delay " + Math.round(delay) + ", processing " + Math.round(processing) + ", presentation " + Math.round(presentation) + ")";
+      last.textContent = "Última: " + Math.round(item.duration) + " ms (retard d'entrada " + Math.round(delay) + ", processament " + Math.round(processing) + ", retard de presentació " + Math.round(presentation) + ")";
       worst = Math.max(worst, item.duration);
-      worstOut.textContent = "Worst: " + Math.round(worst) + " ms (good up to 200 ms, poor above 500 ms)";
+      worstOut.textContent = "La pitjor: " + Math.round(worst) + " ms (bo fins a 200 ms, dolent per sobre de 500 ms)";
     });
   }).observe({ type: "event", durationThreshold: 16, buffered: true });
 
   reset.addEventListener("click", function () {
     interactions = {};
     worst = 0;
-    last.textContent = "Last: no interaction yet";
-    worstOut.textContent = "Worst: no interaction yet";
+    last.textContent = "Última: encara no hi ha cap interacció";
+    worstOut.textContent = "La pitjor: encara no hi ha cap interacció";
   });
 })();
 </script>
