@@ -1037,6 +1037,11 @@ button:disabled { opacity: 0.5; cursor: default; }
 .patient-fix .patient-status { font-size: 0.75em; }
 .patient-options { margin: 0; padding-inline-start: 1.4em; font-size: 0.8em; }
 .patient-options li + li { margin-top: 0.4em; }
+/* Two frames of a trace, before and after a change, side by side. */
+.cls-frames { display: flex; gap: 0.8em; }
+.cls-frames figure { margin: 0; flex: 1 1 0; min-width: 0; }
+.cls-frames img { display: block; width: 100%; height: auto; max-height: 42dvh; object-fit: contain; border: 1px solid var(--border); border-radius: 6px; }
+.cls-frames figcaption { margin-top: 0.3em; font-size: 0.7em; font-weight: 600; text-align: center; }
 .fix-table { border-collapse: collapse; font-size: 0.75em; }
 .fix-table :is(th, td) { padding: 0.3em 0.8em 0.3em 0; text-align: start; vertical-align: top; border-bottom: 1px solid var(--border); }
 .fix-table thead th { font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text); }

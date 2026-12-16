@@ -24,7 +24,9 @@ import youtubeLayers from './youtube-layers.js';
 import baseline from './baseline.js';
 import menuDialog from './menu-dialog.js';
 import yieldMainThread from './yield-main-thread.js';
+import lcpImage from './lcp-image.js';
 import youtubeEmbed from './youtube-embed.js';
+import clsReserve from './cls-reserve.js';
 import mwg from './mwg.js';
 import papercuts from './papercuts.js';
 import { method, adoption, thanks } from './closing.js';
@@ -60,7 +62,9 @@ export const slides = [
   baseline,
   menuDialog,
   yieldMainThread,
+  lcpImage,
   youtubeEmbed,
+  clsReserve,
   mwg,
   papercuts,
   // Closing

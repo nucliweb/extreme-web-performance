@@ -335,7 +335,7 @@ test('the trackers inside every click as a patient of INP: what we find, then ho
 test('the YouTube embeds of Balearia as a case of the load: what we find, then three ways to wait, one of them Baseline', async () => {
   const slide = await slideHtml('youtube-embed');
   assert.ok(slide, 'the slide exists');
-  assert.equal(order().indexOf('youtube-embed'), order().indexOf('yield-main-thread') + 1);
+  assert.equal(order().indexOf('youtube-embed'), order().indexOf('lcp-image') + 1);
   assert.match(slide, /data-section="modern"/);
   const found = slide.match(/<ul class="phases"[\s\S]*?<\/ul>/)?.[0];
   for (const value of ['797 ms', '2,3 MB', '2']) assert.ok(found?.includes(`<span class="phase-value">${value}</span>`), value);
@@ -346,6 +346,31 @@ test('the YouTube embeds of Balearia as a case of the load: what we find, then t
   assert.equal([...fix.matchAll(/<li>/g)].length, 3, 'three options');
   assert.match(fix, /<span class="baseline-status" data-status="widely"/);
   assert.match(slide, /<p class="takeaway">/);
+});
+
+test('the cases of the Modern block go by metric: INP, then LCP and the load, then CLS, before Modern Web Guidance', async () => {
+  const at = (id) => order().indexOf(id);
+  assert.deepEqual(order().slice(at('baseline'), at('mwg')), ['baseline', 'menu-dialog', 'yield-main-thread', 'lcp-image', 'youtube-embed', 'cls-reserve']);
+  for (const id of ['lcp-image', 'cls-reserve']) {
+    const slide = await slideHtml(id);
+    assert.match(slide, /data-section="modern"/, id);
+    const fix = slide.match(/<div class="patient-fix" data-step="1">[\s\S]*?<\/ol>/)?.[0];
+    assert.ok(fix, `${id}: the improvement is a step`);
+    assert.match(fix, /<h3>[^<]+<\/h3>\s*<p class="frame-summary">/, id);
+    assert.equal([...fix.matchAll(/<li>/g)].length, 3, `${id}: three options`);
+    assert.match(slide, /<p class="takeaway">/, id);
+  }
+  const lcp = await slideHtml('lcp-image');
+  assert.match(lcp, /<span class="tok-attr">fetchpriority<\/span>=<span class="tok-string">&quot;high&quot;<\/span>/);
+  assert.match(lcp, /<span class="baseline-status" data-status="newly"/);
+  assert.ok(lcp.includes('<span class="phase-value">280 ms</span>'), 'the load delay');
+  // The shift, before and after, in two frames of the trace with their times.
+  const cls = await slideHtml('cls-reserve');
+  for (const frame of ['before', 'after']) {
+    assert.match(cls, new RegExp(`<img src="\\.\\./assets/trasmed-cls-${frame}\\.webp" width="250" height="500"[^>]*alt="[^"]{40,}"`), frame);
+  }
+  assert.equal([...cls.matchAll(/<figcaption>[^<]+<\/figcaption>/g)].length, 2, 'each frame says when');
+  assert.match(cls, /<span class="tok-attr">min-height<\/span>/);
 });
 
 test('Modern Web Guidance closes the Modern block: what it is in three steps, the install line for Antigravity, then the warning about agents that measure', async () => {
