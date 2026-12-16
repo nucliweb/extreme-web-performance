@@ -61,6 +61,26 @@ test('the patient demo shows the same page in an original and an improved versio
   assert.match(html, /type: "event", durationThreshold: 16/, 'measures interactions with Event Timing');
 });
 
+// The text of the patient demo lives in one dictionary, Catalan first: every
+// language has exactly the keys of Catalan, so a new one can be added safely.
+test('the patient demo is in Catalan by default and every language has the keys of Catalan', async () => {
+  const html = await read('patient.html');
+  assert.match(html, /<html lang="ca">/);
+  const source = html.match(/const T = (\{[\s\S]*?\n\});/)?.[1];
+  assert.ok(source, 'the dictionary T');
+  const T = new Function(`return ${source}`)();
+  assert.deepEqual(Object.keys(T)[0], 'ca', 'Catalan comes first');
+  assert.match(html, /: "ca";/, 'Catalan is the default language');
+  const shape = (value) => Array.isArray(value)
+    ? value.map(shape)
+    : value && typeof value === 'object'
+      ? Object.fromEntries(Object.keys(value).sort().map((key) => [key, shape(value[key])]))
+      : typeof value;
+  for (const lang of Object.keys(T)) assert.deepEqual(shape(T[lang]), shape(T.ca), `${lang} has the keys of ca`);
+  assert.ok(Object.keys(T).includes('en'), 'English is kept');
+  assert.doesNotMatch(html, /id="read"/, 'no button that only writes to a hidden region');
+});
+
 // The page a coding agent fixes on stage: the original version only, with
 // no hint of the fix and no forbidden characters.
 test('the patient page has the problems and no hint of the fix', async () => {

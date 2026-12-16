@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ca">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>A test page: the same homepage, original and improved</title>
+<title>Una pàgina de prova: la mateixa portada, original i millorada</title>
 <style>
 :root {
   --bg: #0d1117;
@@ -269,16 +269,16 @@ pre { margin: 0; padding: 10px 12px; border-top: 1px solid var(--border); overfl
 </head>
 <body>
 <main>
-<h1 class="visually-hidden" id="title">A test page: the same homepage, original and improved</h1>
+<h1 class="visually-hidden" id="title" data-t="title"></h1>
 
-<div class="tabs" id="tabs" role="group" aria-label="Version of the page">
-  <button class="tab" type="button" data-version="original" aria-pressed="true">Original</button>
-  <button class="tab" type="button" data-version="improved" aria-pressed="false">Improved</button>
+<div class="tabs" id="tabs" role="group" aria-label="Versió de la pàgina" data-t-label="versionsLabel">
+  <button class="tab" type="button" data-version="original" aria-pressed="true" data-t="versions.original"></button>
+  <button class="tab" type="button" data-version="improved" aria-pressed="false" data-t="versions.improved"></button>
 </div>
 
 <div class="layout">
   <section class="frame" aria-labelledby="site-label">
-    <h2 class="frame-label" id="site-label">The page: Harbour Lines, a fictional ferry company</h2>
+    <h2 class="frame-label" id="site-label" data-t="siteLabel"></h2>
     <div class="site" id="site">
       <header class="site-head">
         <p class="logo">
@@ -288,56 +288,56 @@ pre { margin: 0; padding: 10px 12px; border-top: 1px solid var(--border); overfl
         <!-- Original: a component builds the menu on every click -->
         <button class="btn menu-button" type="button" id="menu-button-original" data-only="original" aria-haspopup="dialog" aria-expanded="false">
           <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
-          Main menu
+          <span data-t="menuButton"></span>
         </button>
         <!-- Improved: the button opens the dialog that is already in the HTML -->
         <button class="btn menu-button" type="button" id="menu-button-improved" data-only="improved" hidden commandfor="menu" command="show-modal" aria-haspopup="dialog">
           <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
-          Main menu
+          <span data-t="menuButton"></span>
         </button>
       </header>
 
       <div class="site-section hero">
-        <h3>Cross to the islands</h3>
-        <p>Daily crossings between Northport and Bluecove, with your car or on foot.</p>
+        <h3 data-t="heroTitle"></h3>
+        <p data-t="heroText"></p>
       </div>
 
       <div class="site-section">
         <div class="card" id="booking">
-          <h3>Book a crossing</h3>
-          <p class="route">Northport to Bluecove</p>
+          <h3 data-t="bookingTitle"></h3>
+          <p class="route" data-t="route"></p>
           <div class="field">
-            <span class="field-label" id="trip-label">Trip</span>
+            <span class="field-label" id="trip-label" data-t="tripLabel"></span>
             <div class="seg-toggle" role="group" aria-labelledby="trip-label">
-              <button class="btn" type="button" data-trip="one" aria-pressed="false">One way</button>
-              <button class="btn" type="button" data-trip="return" aria-pressed="true">Return</button>
+              <button class="btn" type="button" data-trip="one" aria-pressed="false" data-t="trips.one"></button>
+              <button class="btn" type="button" data-trip="return" aria-pressed="true" data-t="trips.return"></button>
             </div>
           </div>
           <div class="field">
-            <span class="field-label" id="pax-label">Passengers</span>
+            <span class="field-label" id="pax-label" data-t="paxLabel"></span>
             <div class="stepper" role="group" aria-labelledby="pax-label">
-              <button class="btn" type="button" id="pax-minus" aria-label="Remove a passenger">-</button>
-              <output id="pax" aria-live="polite">2 passengers</output>
-              <button class="btn" type="button" id="pax-plus" aria-label="Add a passenger">+</button>
+              <button class="btn" type="button" id="pax-minus" data-t-label="paxMinus">-</button>
+              <output id="pax" aria-live="polite"></output>
+              <button class="btn" type="button" id="pax-plus" data-t-label="paxPlus">+</button>
             </div>
           </div>
-          <p class="price" id="price">From 116 EUR</p>
-          <button class="btn btn-primary" type="button" id="search">Search crossings</button>
+          <p class="price" id="price"></p>
+          <button class="btn btn-primary" type="button" id="search" data-t="search"></button>
           <p class="result" id="result" role="status"></p>
         </div>
       </div>
 
       <div class="site-section">
-        <h3>Why sail with us</h3>
+        <h3 data-t="perksTitle"></h3>
         <ul class="perks">
-          <li>Up to 12 crossings a day in summer.</li>
-          <li>Pets travel with you on every route.</li>
-          <li>Free changes until 24 hours before departure.</li>
+          <li data-t="perks.0"></li>
+          <li data-t="perks.1"></li>
+          <li data-t="perks.2"></li>
         </ul>
       </div>
 
       <div class="site-section">
-        <h3 id="video-title">The crossing in two minutes</h3>
+        <h3 id="video-title" data-t="videoTitle"></h3>
         <!-- Original: the player is created at load; a hidden copy for desktop too -->
         <div class="video" id="video-original" data-only="original"></div>
         <div class="desktop-only" id="video-original-desktop" data-only="original"></div>
@@ -345,30 +345,30 @@ pre { margin: 0; padding: 10px 12px; border-top: 1px solid var(--border); overfl
         <div class="video" id="video-improved" data-only="improved" hidden>
           <button class="facade" type="button" id="facade">
             <svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="rgb(0 0 0 / .55)" stroke="#fff" stroke-width="2"/><path d="M22 17v20l16-10z" fill="#fff"/></svg>
-            Play video: the crossing in two minutes
+            <span data-t="facade"></span>
           </button>
         </div>
       </div>
 
-      <!-- The menu of the improved version, in the HTML from the start -->
+      <!-- The menu of the improved version, in the HTML from the start; only its text is filled in, per language, when the page starts -->
       <dialog id="menu" class="menu" closedby="any" aria-labelledby="menu-title">
         <div class="menu-head">
-          <h2 id="menu-title">Main menu</h2>
-          <button class="btn" type="button" commandfor="menu" command="close" autofocus>Close menu</button>
+          <h2 id="menu-title" data-t="menuButton"></h2>
+          <button class="btn" type="button" commandfor="menu" command="close" autofocus data-t="closeMenu"></button>
         </div>
-        <nav aria-label="Main">
+        <nav data-t-label="navLabel">
           <ul class="menu-list">
-            <li><h3><span class="menu-ico" aria-hidden="true"></span>Routes</h3><ul><li><a href="#">Northport to Bluecove</a></li><li><a href="#">Bluecove to Northport</a></li><li><a href="#">Island hopper</a></li><li><a href="#">All routes</a></li></ul></li>
-            <li><h3><span class="menu-ico" aria-hidden="true"></span>Timetables</h3><ul><li><a href="#">Today</a></li><li><a href="#">This week</a></li><li><a href="#">Summer season</a></li><li><a href="#">Winter season</a></li></ul></li>
-            <li><h3><span class="menu-ico" aria-hidden="true"></span>Offers</h3><ul><li><a href="#">Families</a></li><li><a href="#">Residents</a></li><li><a href="#">Groups</a></li><li><a href="#">Last minute</a></li></ul></li>
-            <li><h3><span class="menu-ico" aria-hidden="true"></span>Travel info</h3><ul><li><a href="#">Check-in</a></li><li><a href="#">Luggage</a></li><li><a href="#">Pets on board</a></li><li><a href="#">Accessibility</a></li></ul></li>
-            <li><h3><span class="menu-ico" aria-hidden="true"></span>Your booking</h3><ul><li><a href="#">Manage booking</a></li><li><a href="#">Change dates</a></li><li><a href="#">Invoices</a></li><li><a href="#">Refunds</a></li></ul></li>
-            <li><h3><span class="menu-ico" aria-hidden="true"></span>Help</h3><ul><li><a href="#">Contact</a></li><li><a href="#">Questions</a></li><li><a href="#">Port maps</a></li><li><a href="#">Travel alerts</a></li></ul></li>
+            <li><h3><span class="menu-ico" aria-hidden="true"></span><span data-t="menu.0.0"></span></h3><ul><li><a href="#" data-t="menu.0.1.0"></a></li><li><a href="#" data-t="menu.0.1.1"></a></li><li><a href="#" data-t="menu.0.1.2"></a></li><li><a href="#" data-t="menu.0.1.3"></a></li></ul></li>
+            <li><h3><span class="menu-ico" aria-hidden="true"></span><span data-t="menu.1.0"></span></h3><ul><li><a href="#" data-t="menu.1.1.0"></a></li><li><a href="#" data-t="menu.1.1.1"></a></li><li><a href="#" data-t="menu.1.1.2"></a></li><li><a href="#" data-t="menu.1.1.3"></a></li></ul></li>
+            <li><h3><span class="menu-ico" aria-hidden="true"></span><span data-t="menu.2.0"></span></h3><ul><li><a href="#" data-t="menu.2.1.0"></a></li><li><a href="#" data-t="menu.2.1.1"></a></li><li><a href="#" data-t="menu.2.1.2"></a></li><li><a href="#" data-t="menu.2.1.3"></a></li></ul></li>
+            <li><h3><span class="menu-ico" aria-hidden="true"></span><span data-t="menu.3.0"></span></h3><ul><li><a href="#" data-t="menu.3.1.0"></a></li><li><a href="#" data-t="menu.3.1.1"></a></li><li><a href="#" data-t="menu.3.1.2"></a></li><li><a href="#" data-t="menu.3.1.3"></a></li></ul></li>
+            <li><h3><span class="menu-ico" aria-hidden="true"></span><span data-t="menu.4.0"></span></h3><ul><li><a href="#" data-t="menu.4.1.0"></a></li><li><a href="#" data-t="menu.4.1.1"></a></li><li><a href="#" data-t="menu.4.1.2"></a></li><li><a href="#" data-t="menu.4.1.3"></a></li></ul></li>
+            <li><h3><span class="menu-ico" aria-hidden="true"></span><span data-t="menu.5.0"></span></h3><ul><li><a href="#" data-t="menu.5.1.0"></a></li><li><a href="#" data-t="menu.5.1.1"></a></li><li><a href="#" data-t="menu.5.1.2"></a></li><li><a href="#" data-t="menu.5.1.3"></a></li></ul></li>
           </ul>
         </nav>
         <footer class="menu-foot">
-          <p>Need help? <a href="#">Call us</a></p>
-          <p>Language: <a href="#">English</a><a href="#">Catalan</a><a href="#">Spanish</a></p>
+          <p><span data-t="needHelp"></span> <a href="#" data-t="callUs"></a></p>
+          <p><span data-t="languageLabel"></span> <a href="#" data-t="languages.0"></a><a href="#" data-t="languages.1"></a><a href="#" data-t="languages.2"></a></p>
         </footer>
       </dialog>
     </div>
@@ -378,58 +378,311 @@ pre { margin: 0; padding: 10px 12px; border-top: 1px solid var(--border); overfl
     <div class="expl" id="story" aria-live="polite"></div>
 
     <section class="frame" aria-labelledby="measure-label">
-      <h2 class="frame-label" id="measure-label">Interaction latency, measured with Event Timing</h2>
+      <h2 class="frame-label" id="measure-label" data-t="measureLabel"></h2>
       <div class="frame-body">
-        <h3 class="sub">Last interaction</h3>
-        <p class="last-label" id="last-label">No interaction measured yet. Use the page: open the main menu, add a passenger.</p>
+        <h3 class="sub" data-t="lastTitle"></h3>
+        <p class="last-label" id="last-label"></p>
         <p class="big"><span class="big-value" id="last-total">-</span><span class="rating" id="last-rating"></span></p>
         <div class="bar" id="last-bar" aria-hidden="true"></div>
         <p class="row-detail" id="last-detail"></p>
         <div class="legend" aria-hidden="true">
-          <span class="lg" style="--lg: var(--p-delay)">Input delay</span>
-          <span class="lg" style="--lg: var(--p-processing)">Processing</span>
-          <span class="lg" style="--lg: var(--p-presentation)">Presentation delay</span>
+          <span class="lg" style="--lg: var(--p-delay)" data-t="phases.delay"></span>
+          <span class="lg" style="--lg: var(--p-processing)" data-t="phases.processing"></span>
+          <span class="lg" style="--lg: var(--p-presentation)" data-t="phases.presentation"></span>
         </div>
-        <p class="scale" id="scale">Scale: 0 to 250 ms. The vertical line marks 200 ms.</p>
+        <p class="scale" id="scale"></p>
 
-        <h3 class="sub">Worst so far, like INP</h3>
+        <h3 class="sub" data-t="worstTitle"></h3>
         <ul class="worst" id="worst"></ul>
-        <p class="scale">INP thresholds: good up to 200 ms, needs improvement up to 500 ms, poor above 500 ms. Event Timing only reports interactions of 16 ms or more.</p>
+        <p class="scale" data-t="thresholds"></p>
 
         <div class="table-wrap">
           <table>
-            <caption>Recent interactions</caption>
-            <thead><tr><th scope="col">Version</th><th scope="col">Interaction</th><th scope="col" class="num">Total</th><th scope="col" class="num">Input delay</th><th scope="col" class="num">Processing</th><th scope="col" class="num">Presentation</th></tr></thead>
+            <caption data-t="historyCaption"></caption>
+            <thead><tr><th scope="col" data-t="columns.version"></th><th scope="col" data-t="columns.interaction"></th><th scope="col" class="num" data-t="columns.total"></th><th scope="col" class="num" data-t="columns.delay"></th><th scope="col" class="num" data-t="columns.processing"></th><th scope="col" class="num" data-t="columns.presentation"></th></tr></thead>
             <tbody id="history"></tbody>
           </table>
         </div>
 
+        <h3 class="sub" id="summary-title" data-t="summaryTitle"></h3>
+        <p class="scale" id="announce" aria-live="polite"></p>
+
         <div class="actions">
-          <button class="btn" type="button" id="reset">Reset measurements</button>
-          <button class="btn" type="button" id="read">Read the result</button>
+          <button class="btn" type="button" id="reset" data-t="reset"></button>
         </div>
-        <p class="visually-hidden" id="announce" aria-live="polite"></p>
       </div>
     </section>
 
     <section class="frame" aria-labelledby="load-label">
-      <h2 class="frame-label" id="load-label">What the page loads</h2>
+      <h2 class="frame-label" id="load-label" data-t="loadLabel"></h2>
       <div class="frame-body"><ul class="load" id="load"></ul></div>
     </section>
 
     <details>
-      <summary>The code of this version</summary>
+      <summary data-t="codeSummary"></summary>
       <pre><code id="code"></code></pre>
     </details>
   </div>
 </div>
 
-<p class="note">A fictional page that reproduces three findings of real traces. The costs are simulated with time, so they are the same on any computer: a component that renders the menu (80 ms), three tracking pixels (110 ms on the first click of a session, about 20 ms on each one after it, as in the real traces) and a video player (60 ms of script for each copy). Reset measurements also starts a new session.</p>
+<p class="note" data-t="note"></p>
 </main>
 
 <script>
 const $ = (id) => document.getElementById(id);
 const SITE = $("site");
+
+// Interface text, Catalan first. The demo takes ?lang=en.
+// Placeholders in braces are filled in by fill(); objects with "one" and
+// "other" are plural forms, chosen by plural().
+const T = {
+  ca: {
+    title: "Una pàgina de prova: la mateixa portada, original i millorada",
+    versionsLabel: "Versió de la pàgina",
+    versions: { original: "Original", improved: "Millorada" },
+    siteLabel: "La pàgina: Harbour Lines, una companyia de ferris inventada",
+    menuButton: "Menú principal",
+    heroTitle: "Creua a les illes",
+    heroText: "Travessies diàries entre Northport i Bluecove, amb el cotxe o a peu.",
+    bookingTitle: "Reserva una travessia",
+    route: "De Northport a Bluecove",
+    tripLabel: "Trajecte",
+    trips: { one: "Només anada", return: "Anada i tornada" },
+    tripResult: { one: "només anada", return: "anada i tornada" },
+    paxLabel: "Passatgers",
+    paxMinus: "Treu un passatger",
+    paxPlus: "Afegeix un passatger",
+    passengers: { one: "{n} passatger", other: "{n} passatgers" },
+    price: "Des de {price} EUR",
+    search: "Cerca travessies",
+    found: "S'han trobat 3 travessies per a {passengers}, {trip}.",
+    perksTitle: "Per què viatjar amb nosaltres",
+    perks: ["Fins a 12 travessies al dia a l'estiu.", "Les mascotes viatgen amb tu a totes les rutes.", "Canvis gratuïts fins a 24 hores abans de la sortida."],
+    videoTitle: "La travessia en dos minuts",
+    facade: "Reprodueix el vídeo: la travessia en dos minuts",
+    closeMenu: "Tanca el menú",
+    navLabel: "Principal",
+    menu: [
+      ["Rutes", ["De Northport a Bluecove", "De Bluecove a Northport", "D'illa en illa", "Totes les rutes"]],
+      ["Horaris", ["Avui", "Aquesta setmana", "Temporada d'estiu", "Temporada d'hivern"]],
+      ["Ofertes", ["Famílies", "Residents", "Grups", "Última hora"]],
+      ["Informació del viatge", ["Facturació", "Equipatge", "Mascotes a bord", "Accessibilitat"]],
+      ["La teva reserva", ["Gestiona la reserva", "Canvia les dates", "Factures", "Reemborsaments"]],
+      ["Ajuda", ["Contacte", "Preguntes", "Mapes dels ports", "Avisos de viatge"]],
+    ],
+    needHelp: "Necessites ajuda?",
+    callUs: "Truca'ns",
+    languageLabel: "Idioma:",
+    languages: ["Anglès", "Català", "Castellà"],
+    player: {
+      title: "Reproductor de vídeo (simulat)",
+      frameTitle: "Reproductor de vídeo: la travessia en dos minuts",
+      idle: "Reproductor simulat",
+      playing: "Reproduint (simulat, no es carrega cap vídeo)",
+      play: "Reprodueix",
+      pause: "Pausa",
+      episode: "Diari de la travessia, episodi {n}",
+      views: "{n} visualitzacions",
+      chapter: "Capítol {n}",
+    },
+    stories: {
+      original: "<strong>Original, com el web real.</strong> El menú principal el construeix un component de JavaScript a cada clic ({size} elements i uns 100 ms de renderitzat) i l'elimina quan es tanca. Tres píxels de seguiment escolten cada clic pel seu compte, dins de la interacció. I el reproductor de vídeo es crea a la càrrega, dues vegades: la còpia per a escriptori queda amagada, però es carrega i s'executa igualment.",
+      improved: "<strong>Millorada, amb la plataforma.</strong> El menú és un <code>&lt;dialog&gt;</code> que és a l'HTML des del principi, i el seu botó l'obre amb Invoker Commands (<code>commandfor</code> i <code>command=\"show-modal\"</code>): cap script dins del clic. El navegador gestiona el focus, la tecla Escape i el fons enfosquit, i <code>html:has(#menu[open])</code> bloqueja el desplaçament. Els rastrejadors ja no escolten pel seu compte: el clic fa primer el que veu l'usuari, cedeix el fil principal i després els envia l'esdeveniment. El vídeo és una façana: el reproductor es carrega quan algú fa clic a Reprodueix, i no hi ha cap còpia amagada.",
+    },
+    code: {
+      original: {
+        menu: "El menú: un component el construeix a cada clic",
+        size: "uns 90 elements + 100 ms de renderitzat",
+        trap: "focus, Escape i bloqueig del desplaçament a mà",
+        pixels: "Cada píxel escolta cada clic pel seu compte",
+        video: "El vídeo: dos reproductors a la càrrega, un d'ells amagat",
+      },
+      improved: {
+        fallback: "Només on commandfor no és compatible",
+        listener: "Un sol gestor: primer el que veu l'usuari, després els rastrejadors",
+        video: "El vídeo: un botó façana; el reproductor es carrega en fer clic a Reprodueix",
+      },
+    },
+    measureLabel: "Latència de les interaccions, mesurada amb Event Timing",
+    lastTitle: "Última interacció",
+    empty: "Encara no s'ha mesurat cap interacció. Fes servir la pàgina: obre el menú principal, afegeix un passatger.",
+    lastLabel: "{label}, versió {version}",
+    phases: { delay: "Retard d'entrada", processing: "Processament", presentation: "Retard de presentació" },
+    detail: "Retard d'entrada {delay}, processament {processing}, retard de presentació {presentation}.",
+    scale: "Escala: de 0 a {max}. La línia vertical marca 200 ms.",
+    ratings: { good: "bo, 200 ms o menys", mid: "cal millorar, més de 200 ms", poor: "dolent, més de 500 ms" },
+    ratingFast: "bo",
+    under16: "menys de 16 ms",
+    tooFast: "Massa ràpida perquè se n'informi: Event Timing només informa de les interaccions de 16 ms o més.",
+    worstTitle: "La pitjor fins ara, com l'INP",
+    worstNone: "encara no hi ha cap interacció.",
+    interactions: { one: "{n} interacció", other: "{n} interaccions" },
+    thresholds: "Llindars de l'INP: bo fins a 200 ms, cal millorar fins a 500 ms, dolent per sobre de 500 ms. Event Timing només informa de les interaccions de 16 ms o més.",
+    historyCaption: "Interaccions recents",
+    columns: { version: "Versió", interaction: "Interacció", total: "Total", delay: "Retard d'entrada", processing: "Processament", presentation: "Presentació" },
+    historyNone: "Encara no n'hi ha cap.",
+    summaryTitle: "Resum",
+    summaryEmpty: "Encara no s'ha mesurat cap interacció.",
+    summary: "Última interacció, {label}, {version}: {result}. La pitjor fins ara: {worst}.",
+    summaryRated: "{value}, {rating}",
+    msLong: "{n} mil·lisegons",
+    under16Long: "menys de 16 mil·lisegons",
+    resetDone: "Mesures reiniciades. Comença una sessió nova.",
+    reset: "Reinicia les mesures",
+    events: {
+      key: "tecla {key}",
+      space: "Espai",
+      click: "clic",
+      named: "{name} ({how})",
+      closeEscape: "Tanca el menú (tecla Escape)",
+      backdrop: "Fons del menú (clic)",
+      menuClick: "El menú o el seu fons (clic)",
+      menuKey: "{key} al menú (tecla)",
+    },
+    loadLabel: "Què carrega la pàgina",
+    loadPlayers: "Reproductors de vídeo: {n}{hidden}.",
+    loadHidden: { one: ", {n} d'ells amagat", other: ", {n} d'ells amagats" },
+    loadElements: "Elements a dins: {n}.",
+    loadCost: "Temps de fil principal del seu script: {ms}.",
+    loadNone: "Reproductors de vídeo: cap fins que algú fa clic a Reprodueix.",
+    codeSummary: "El codi d'aquesta versió",
+    note: "Una pàgina inventada que reprodueix tres troballes de traces reals. Els costos se simulen amb temps, així que són els mateixos a qualsevol ordinador: un component que renderitza el menú (100 ms), tres píxels de seguiment (110 ms al primer clic d'una sessió i uns 20 ms a cada clic següent, com a les traces reals) i un reproductor de vídeo (60 ms de script per a cada còpia). El botó «Reinicia les mesures» també comença una sessió nova.",
+    ms: "{n} ms",
+  },
+  en: {
+    title: "A test page: the same homepage, original and improved",
+    versionsLabel: "Version of the page",
+    versions: { original: "Original", improved: "Improved" },
+    siteLabel: "The page: Harbour Lines, a fictional ferry company",
+    menuButton: "Main menu",
+    heroTitle: "Cross to the islands",
+    heroText: "Daily crossings between Northport and Bluecove, with your car or on foot.",
+    bookingTitle: "Book a crossing",
+    route: "Northport to Bluecove",
+    tripLabel: "Trip",
+    trips: { one: "One way", return: "Return" },
+    tripResult: { one: "one way", return: "return" },
+    paxLabel: "Passengers",
+    paxMinus: "Remove a passenger",
+    paxPlus: "Add a passenger",
+    passengers: { one: "{n} passenger", other: "{n} passengers" },
+    price: "From {price} EUR",
+    search: "Search crossings",
+    found: "3 crossings found for {passengers}, {trip}.",
+    perksTitle: "Why sail with us",
+    perks: ["Up to 12 crossings a day in summer.", "Pets travel with you on every route.", "Free changes until 24 hours before departure."],
+    videoTitle: "The crossing in two minutes",
+    facade: "Play video: the crossing in two minutes",
+    closeMenu: "Close menu",
+    navLabel: "Main",
+    menu: [
+      ["Routes", ["Northport to Bluecove", "Bluecove to Northport", "Island hopper", "All routes"]],
+      ["Timetables", ["Today", "This week", "Summer season", "Winter season"]],
+      ["Offers", ["Families", "Residents", "Groups", "Last minute"]],
+      ["Travel info", ["Check-in", "Luggage", "Pets on board", "Accessibility"]],
+      ["Your booking", ["Manage booking", "Change dates", "Invoices", "Refunds"]],
+      ["Help", ["Contact", "Questions", "Port maps", "Travel alerts"]],
+    ],
+    needHelp: "Need help?",
+    callUs: "Call us",
+    languageLabel: "Language:",
+    languages: ["English", "Catalan", "Spanish"],
+    player: {
+      title: "Video player (simulated)",
+      frameTitle: "Video player: the crossing in two minutes",
+      idle: "Simulated player",
+      playing: "Playing (simulated, no video is loaded)",
+      play: "Play",
+      pause: "Pause",
+      episode: "Crossing diary, episode {n}",
+      views: "{n} views",
+      chapter: "Chapter {n}",
+    },
+    stories: {
+      original: "<strong>Original, like the real site.</strong> The main menu is built by a JavaScript component on every click ({size} elements and about 100 ms of rendering) and removed when it closes. Three tracking pixels listen to every click on their own, inside the interaction. And the video player is created at load, twice: the copy for desktop stays hidden, but it loads and runs all the same.",
+      improved: "<strong>Improved, with the platform.</strong> The menu is a <code>&lt;dialog&gt;</code> in the HTML from the start, opened by its button with Invoker Commands (<code>commandfor</code> and <code>command=\"show-modal\"</code>): no script in the click. The browser handles the focus, Escape and the backdrop, and <code>html:has(#menu[open])</code> locks the scroll. The trackers no longer listen on their own: the click does what the user sees first, yields to the main thread and then sends the event. The video is a facade: the player loads when someone presses Play, and there is no hidden copy.",
+    },
+    code: {
+      original: {
+        menu: "The menu: a component builds it on every click",
+        size: "about 90 elements + 100 ms of rendering",
+        trap: "focus, Escape and scroll lock by hand",
+        pixels: "Each pixel listens to every click on its own",
+        video: "The video: two players at load, one of them hidden",
+      },
+      improved: {
+        fallback: "Only where commandfor is not supported",
+        listener: "One listener: what the user sees first, the trackers after",
+        video: "The video: a facade button; the player loads on Play",
+      },
+    },
+    measureLabel: "Interaction latency, measured with Event Timing",
+    lastTitle: "Last interaction",
+    empty: "No interaction measured yet. Use the page: open the main menu, add a passenger.",
+    lastLabel: "{label}, {version} version",
+    phases: { delay: "Input delay", processing: "Processing", presentation: "Presentation delay" },
+    detail: "Input delay {delay}, processing {processing}, presentation delay {presentation}.",
+    scale: "Scale: 0 to {max}. The vertical line marks 200 ms.",
+    ratings: { good: "good, 200 ms or less", mid: "needs improvement, over 200 ms", poor: "poor, over 500 ms" },
+    ratingFast: "good",
+    under16: "under 16 ms",
+    tooFast: "Too fast to be reported: Event Timing only reports interactions of 16 ms or more.",
+    worstTitle: "Worst so far, like INP",
+    worstNone: "no interactions yet.",
+    interactions: { one: "{n} interaction", other: "{n} interactions" },
+    thresholds: "INP thresholds: good up to 200 ms, needs improvement up to 500 ms, poor above 500 ms. Event Timing only reports interactions of 16 ms or more.",
+    historyCaption: "Recent interactions",
+    columns: { version: "Version", interaction: "Interaction", total: "Total", delay: "Input delay", processing: "Processing", presentation: "Presentation" },
+    historyNone: "None yet.",
+    summaryTitle: "Summary",
+    summaryEmpty: "No interaction measured yet.",
+    summary: "Last interaction, {label}, {version}: {result}. Worst so far: {worst}.",
+    summaryRated: "{value}, {rating}",
+    msLong: "{n} milliseconds",
+    under16Long: "under 16 milliseconds",
+    resetDone: "Measurements reset. A new session starts.",
+    reset: "Reset measurements",
+    events: {
+      key: "key {key}",
+      space: "Space",
+      click: "click",
+      named: "{name} ({how})",
+      closeEscape: "Close menu (key Escape)",
+      backdrop: "Backdrop of the menu (click)",
+      menuClick: "The menu or its backdrop (click)",
+      menuKey: "{key} in the menu (key)",
+    },
+    loadLabel: "What the page loads",
+    loadPlayers: "Video players: {n}{hidden}.",
+    loadHidden: { one: ", {n} of them hidden", other: ", {n} of them hidden" },
+    loadElements: "Elements inside them: {n}.",
+    loadCost: "Main thread time of their script: {ms}.",
+    loadNone: "Video players: none until someone presses Play.",
+    codeSummary: "The code of this version",
+    note: "A fictional page that reproduces three findings of real traces. The costs are simulated with time, so they are the same on any computer: a component that renders the menu (100 ms), three tracking pixels (110 ms on the first click of a session, about 20 ms on each one after it, as in the real traces) and a video player (60 ms of script for each copy). Reset measurements also starts a new session.",
+    ms: "{n} ms",
+  },
+};
+
+const requested = new URLSearchParams(location.search).get("lang");
+const lang = Object.hasOwn(T, requested ?? "") ? requested : "ca";
+const t = T[lang];
+document.documentElement.lang = lang;
+document.title = t.title;
+const number = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 });
+const plurals = new Intl.PluralRules(lang);
+// "Des de {price} EUR" with { price: 116 } gives "Des de 116 EUR"; numbers
+// are formatted for the language.
+const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) =>
+  typeof values[key] === "number" ? number.format(values[key]) : String(values[key]));
+const plural = (forms, n) => fill(forms[plurals.select(n)] ?? forms.other, { n });
+const ms = (value) => fill(t.ms, { n: Math.round(value) });
+const lookup = (path) => path.split(".").reduce((node, key) => node[key], t);
+
+// The static text of the page: data-t is the text, data-t-label the
+// accessible name.
+for (const node of document.querySelectorAll("[data-t]")) node.textContent = lookup(node.dataset.t);
+for (const node of document.querySelectorAll("[data-t-label]")) node.setAttribute("aria-label", lookup(node.dataset.tLabel));
 
 // Simulated work: it takes the same time on any machine.
 function busy(ms) {
@@ -471,8 +724,8 @@ async function reportClick() {
 let passengers = 2;
 let trip = "return";
 function renderBooking() {
-  $("pax").textContent = `${passengers} passenger${passengers === 1 ? "" : "s"}`;
-  $("price").textContent = `From ${passengers * (trip === "return" ? 58 : 32)} EUR`;
+  $("pax").textContent = plural(t.passengers, passengers);
+  $("price").textContent = fill(t.price, { price: passengers * (trip === "return" ? 58 : 32) });
 }
 $("pax-minus").addEventListener("click", () => { passengers = Math.max(1, passengers - 1); renderBooking(); });
 $("pax-plus").addEventListener("click", () => { passengers = Math.min(9, passengers + 1); renderBooking(); });
@@ -484,7 +737,7 @@ for (const button of document.querySelectorAll("[data-trip]")) {
   });
 }
 $("search").addEventListener("click", () => {
-  $("result").textContent = `3 crossings found for ${passengers} passenger${passengers === 1 ? "" : "s"}, ${trip === "return" ? "return" : "one way"}.`;
+  $("result").textContent = fill(t.found, { passengers: plural(t.passengers, passengers), trip: t.tripResult[trip] });
 });
 // The links of a fictional page go nowhere.
 SITE.addEventListener("click", (event) => {
@@ -492,14 +745,6 @@ SITE.addEventListener("click", (event) => {
 });
 
 // ------------------------------------------------------- Original: the menu
-const MENU = [
-  ["Routes", ["Northport to Bluecove", "Bluecove to Northport", "Island hopper", "All routes"]],
-  ["Timetables", ["Today", "This week", "Summer season", "Winter season"]],
-  ["Offers", ["Families", "Residents", "Groups", "Last minute"]],
-  ["Travel info", ["Check-in", "Luggage", "Pets on board", "Accessibility"]],
-  ["Your booking", ["Manage booking", "Change dates", "Invoices", "Refunds"]],
-  ["Help", ["Contact", "Questions", "Port maps", "Travel alerts"]],
-];
 function h(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
   for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
@@ -509,17 +754,17 @@ function h(tag, attrs = {}, ...children) {
 // The component: the whole menu, created element by element.
 function buildMenu() {
   const backdrop = h("div", { class: "menu-backdrop" });
-  const close = h("button", { class: "btn", type: "button" }, "Close menu");
+  const close = h("button", { class: "btn", type: "button" }, t.closeMenu);
   const panel = h("div", { class: "menu", role: "dialog", "aria-modal": "true", "aria-labelledby": "original-menu-title" },
-    h("div", { class: "menu-head" }, h("h2", { id: "original-menu-title" }, "Main menu"), close),
-    h("nav", { "aria-label": "Main" },
-      h("ul", { class: "menu-list" }, ...MENU.map(([title, links]) =>
+    h("div", { class: "menu-head" }, h("h2", { id: "original-menu-title" }, t.menuButton), close),
+    h("nav", { "aria-label": t.navLabel },
+      h("ul", { class: "menu-list" }, ...t.menu.map(([title, links]) =>
         h("li", {},
           h("h3", {}, h("span", { class: "menu-ico", "aria-hidden": "true" }), title),
           h("ul", {}, ...links.map((text) => h("li", {}, h("a", { href: "#" }, text)))))))),
     h("footer", { class: "menu-foot" },
-      h("p", {}, "Need help? ", h("a", { href: "#" }, "Call us")),
-      h("p", {}, "Language: ", h("a", { href: "#" }, "English"), h("a", { href: "#" }, "Catalan"), h("a", { href: "#" }, "Spanish"))));
+      h("p", {}, `${t.needHelp} `, h("a", { href: "#" }, t.callUs)),
+      h("p", {}, `${t.languageLabel} `, ...t.languages.map((name) => h("a", { href: "#" }, name)))));
   return { backdrop, panel, close };
 }
 const ORIGINAL_MENU_SIZE = (({ panel }) => 2 + panel.querySelectorAll("*").length)(buildMenu());
@@ -527,8 +772,8 @@ let originalMenu = null;
 function openOriginalMenu() {
   const button = $("menu-button-original");
   const { backdrop, panel, close } = buildMenu();
-  // The framework renders the component: about 80 ms of script.
-  busy(80);
+  // The framework renders the component: about 100 ms of script.
+  busy(100);
   const dismiss = () => closeOriginalMenu();
   backdrop.addEventListener("click", dismiss);
   close.addEventListener("click", dismiss);
@@ -576,23 +821,24 @@ if (!("commandForElement" in HTMLButtonElement.prototype)) {
 // --------------------------------------------------------- The video player
 // A stand-in for a video embed: a heavy document with its own script.
 function playerDocument(playing) {
+  const p = t.player;
   const related = Array.from({ length: 40 }, (_, i) =>
-    `<li><span class="thumb"></span><span class="meta"><span class="t">Crossing diary, episode ${i + 1}</span><span class="d">${2 + (i % 5)}:${String((i * 7) % 60).padStart(2, "0")}</span><span class="v">${(i + 3) * 120} views</span></span></li>`).join("");
-  const chapters = Array.from({ length: 24 }, (_, i) => `<li><span>${i}:00</span> <span>Chapter ${i + 1}</span></li>`).join("");
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Video player (simulated)</title><style>
+    `<li><span class="thumb"></span><span class="meta"><span class="t">${fill(p.episode, { n: i + 1 })}</span><span class="d">${2 + (i % 5)}:${String((i * 7) % 60).padStart(2, "0")}</span><span class="v">${fill(p.views, { n: (i + 3) * 120 })}</span></span></li>`).join("");
+  const chapters = Array.from({ length: 24 }, (_, i) => `<li><span>${i}:00</span> <span>${fill(p.chapter, { n: i + 1 })}</span></li>`).join("");
+  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><title>${p.title}</title><style>
 body{margin:0;background:#0d1117;color:#e6edf3;font:13px system-ui,sans-serif;overflow:hidden}
 .stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(170deg,#1c2a3f,#0d1117 70%)}
 .stage p{margin:0}.stage .s{color:#8b949e}
 button{font:inherit;color:#0d1117;background:#e6edf3;border:0;border-radius:6px;padding:6px 12px;cursor:pointer}
 button:focus-visible{outline:2px solid #58a6ff;outline-offset:2px}
 .hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-</style></head><body><div class="stage"><p><strong>The crossing in two minutes</strong></p><p class="s">${playing ? "Playing (simulated, no video is loaded)" : "Simulated player"}</p><button type="button">${playing ? "Pause" : "Play"}</button></div>
+</style></head><body><div class="stage"><p><strong>${t.videoTitle}</strong></p><p class="s">${playing ? p.playing : p.idle}</p><button type="button">${playing ? p.pause : p.play}</button></div>
 <div class="hidden"><ul>${chapters}</ul><ul>${related}</ul></div>
 <script>const t0=performance.now();const end=t0+60;while(performance.now()<end){}if(frameElement)frameElement.dataset.cost=Math.round(performance.now()-t0);<\/script></body></html>`;
 }
 function createPlayer(playing = false) {
   const frame = document.createElement("iframe");
-  frame.title = "Video player: the crossing in two minutes";
+  frame.title = t.player.frameTitle;
   frame.srcdoc = playerDocument(playing);
   frame.addEventListener("load", renderLoad);
   return frame;
@@ -609,26 +855,46 @@ function resetFacade() {
 const facadeButton = $("facade");
 
 // ------------------------------------------------------------- Versions
-const VERSIONS = {
-  original: {
-    name: "Original",
-    tone: "t-warn",
-    story: () => `<strong>Original, like the real site.</strong> The main menu is built by a JavaScript component on every click (${ORIGINAL_MENU_SIZE} elements and about 80 ms of rendering) and removed when it closes. Three tracking pixels listen to every click on their own, inside the interaction. And the video player is created at load, twice: the copy for desktop stays hidden, but it loads and runs all the same.`,
-    code: `// The menu: a component builds it on every click
+// The code of each version; the comments, in braces, come from t.code.
+const CODE = {
+  original: `// {menu}
 menuButton.addEventListener("click", () => {
-  const menu = buildMenu(); // about 90 elements + 80 ms of rendering
+  const menu = buildMenu(); // {size}
   page.append(menu);
-  trapFocus(menu); // focus, Escape and scroll lock by hand
+  trapFocus(menu); // {trap}
 });
 
-// Each pixel listens to every click on its own
+// {pixels}
 document.addEventListener("click", socialPixel);
 document.addEventListener("click", adsPixel);
 document.addEventListener("click", tagManager);
 
-// The video: two players at load, one of them hidden
+// {video}
 mobileSlot.append(createPlayer());
 desktopSlot.append(createPlayer()); // display: none`,
+  improved: `<button commandfor="menu" command="show-modal">{menuButton}</button>
+<dialog id="menu" closedby="any" aria-labelledby="menu-title">...</dialog>
+
+html:has(#menu[open]) { overflow: hidden; }
+
+// {fallback}
+menuButton.onclick = () => menu.showModal();
+
+// {listener}
+const yieldToMain = () =>
+  globalThis.scheduler?.yield?.() ?? new Promise((r) => setTimeout(r, 0));
+page.addEventListener("click", async () => {
+  await yieldToMain();
+  for (const tracker of trackers) tracker.send();
+});
+
+// {video}
+facade.onclick = () => facade.replaceWith(createPlayer());`,
+};
+
+const VERSIONS = {
+  original: {
+    tone: "t-warn",
     mount() {
       for (const tracker of TRACKERS) document.addEventListener("click", tracker.listener);
       $("video-original").replaceChildren(createPlayer());
@@ -642,27 +908,7 @@ desktopSlot.append(createPlayer()); // display: none`,
     },
   },
   improved: {
-    name: "Improved",
     tone: "t-ok",
-    story: () => `<strong>Improved, with the platform.</strong> The menu is a <code>&lt;dialog&gt;</code> in the HTML from the start, opened by its button with Invoker Commands (<code>commandfor</code> and <code>command="show-modal"</code>): no script in the click. The browser handles the focus, Escape and the backdrop, and <code>html:has(#menu[open])</code> locks the scroll. The trackers no longer listen on their own: the click does what the user sees first, yields to the main thread and then sends the event. The video is a facade: the player loads when someone presses Play, and there is no hidden copy.`,
-    code: `<button commandfor="menu" command="show-modal">Main menu</button>
-<dialog id="menu" closedby="any" aria-labelledby="menu-title">...</dialog>
-
-html:has(#menu[open]) { overflow: hidden; }
-
-// Only where commandfor is not supported
-menuButton.onclick = () => menu.showModal();
-
-// One listener: what the user sees first, the trackers after
-const yieldToMain = () =>
-  globalThis.scheduler?.yield?.() ?? new Promise((r) => setTimeout(r, 0));
-page.addEventListener("click", async () => {
-  await yieldToMain();
-  for (const tracker of trackers) tracker.send();
-});
-
-// The video: a facade button; the player loads on Play
-facade.onclick = () => facade.replaceWith(createPlayer());`,
     mount() {
       SITE.addEventListener("click", reportClick);
     },
@@ -673,6 +919,7 @@ facade.onclick = () => facade.replaceWith(createPlayer());`,
     },
   },
 };
+const versionName = (key) => t.versions[key];
 
 let version = null;
 function setVersion(next) {
@@ -683,10 +930,9 @@ function setVersion(next) {
   for (const node of SITE.querySelectorAll("[data-only]")) node.hidden = node.dataset.only !== version;
   for (const tab of $("tabs").children) tab.setAttribute("aria-pressed", String(tab.dataset.version === version));
   VERSIONS[version].mount();
-  const v = VERSIONS[version];
-  $("story").className = `expl ${v.tone}`;
-  $("story").innerHTML = v.story();
-  $("code").textContent = v.code;
+  $("story").className = `expl ${VERSIONS[version].tone}`;
+  $("story").innerHTML = fill(t.stories[version], { size: ORIGINAL_MENU_SIZE });
+  $("code").textContent = fill(CODE[version], { ...t.code[version], menuButton: t.menuButton });
   renderLoad();
 }
 $("tabs").addEventListener("click", (event) => {
@@ -702,11 +948,11 @@ function renderLoad() {
   const cost = frames.reduce((total, frame) => total + Number(frame.dataset.cost ?? 0), 0);
   const items = frames.length
     ? [
-      `Video players: ${frames.length}${hidden ? `, ${hidden} of them hidden` : ""}.`,
-      `Elements inside them: ${elements.toLocaleString("en")}.`,
-      `Main thread time of their script: ${cost} ms.`,
+      fill(t.loadPlayers, { n: frames.length, hidden: hidden ? plural(t.loadHidden, hidden) : "" }),
+      fill(t.loadElements, { n: elements }),
+      fill(t.loadCost, { ms: ms(cost) }),
     ]
-    : ["Video players: none until someone presses Play.", "Elements inside them: 0.", "Main thread time of their script: 0 ms."];
+    : [t.loadNone, fill(t.loadElements, { n: 0 }), fill(t.loadCost, { ms: ms(0) })];
   $("load").innerHTML = items.map((item) => `<li>${item}</li>`).join("");
 }
 
@@ -715,24 +961,29 @@ function renderLoad() {
 // record. Event Timing fills it in: the entries of an interaction share its
 // events, found by their timeStamp, which is the entry's startTime.
 const RATINGS = [
-  [200, "ic-ok", "good, 200 ms or less"],
-  [500, "ic-warn", "needs improvement, over 200 ms"],
-  [Infinity, "ic-bad", "poor, over 500 ms"],
+  [200, "ic-ok", "good"],
+  [500, "ic-warn", "mid"],
+  [Infinity, "ic-bad", "poor"],
 ];
-const rating = (ms) => RATINGS.find(([limit]) => ms <= limit);
+const rating = (value) => {
+  const [, icon, key] = RATINGS.find(([limit]) => value <= limit);
+  return [icon, t.ratings[key]];
+};
 let records = [];
 let current = null;
 const ACTIVATION_KEYS = new Set(["Enter", " ", "Escape"]);
 
 function describe(target, event) {
-  if (event.type === "keydown" && !ACTIVATION_KEYS.has(event.key)) return `key ${event.key}`;
-  if (event.type === "keydown" && event.key === "Escape") return target.closest(".menu") ? "Close menu (key Escape)" : "key Escape";
+  const e = t.events;
+  const keyName = event.key === " " ? e.space : event.key;
+  if (event.type === "keydown" && !ACTIVATION_KEYS.has(event.key)) return fill(e.key, { key: keyName });
+  if (event.type === "keydown" && event.key === "Escape") return target.closest(".menu") ? e.closeEscape : fill(e.key, { key: keyName });
   const node = target.closest?.("button, a, dialog, [role=dialog]") ?? target;
-  if (node.matches?.(".menu-backdrop")) return "Backdrop of the menu (click)";
-  if (node.matches?.("dialog, [role=dialog]")) return event.type === "keydown" ? `${event.key === " " ? "Space" : event.key} in the menu (key)` : "The menu or its backdrop (click)";
+  if (node.matches?.(".menu-backdrop")) return e.backdrop;
+  if (node.matches?.("dialog, [role=dialog]")) return event.type === "keydown" ? fill(e.menuKey, { key: keyName }) : e.menuClick;
   const name = (node.getAttribute?.("aria-label") || node.textContent || "").trim().replace(/\s+/g, " ");
-  const how = event.type === "keydown" ? `key ${event.key === " " ? "Space" : event.key}` : "click";
-  return `${name.slice(0, 40)} (${how})`;
+  const how = event.type === "keydown" ? fill(e.key, { key: keyName }) : e.click;
+  return fill(e.named, { name: name.slice(0, 40), how });
 }
 
 for (const type of ["pointerdown", "pointerup", "keydown", "keyup", "click"]) {
@@ -783,31 +1034,30 @@ new PerformanceObserver((list) => {
   if (changed) render(changed);
 }).observe({ type: "event", durationThreshold: 16, buffered: true });
 
-const ms = (value) => `${Math.round(value)} ms`;
 // Keys that only move the focus (Tab, arrows) are not shown: they are not
 // what this demo is about.
 const shown = () => records.filter((r) => !r.quiet && (r.entries.length || r.done));
+const scaleText = (max) => fill(t.scale, { max: ms(max) });
 
 function render(record) {
   if (record) {
-    const v = VERSIONS[record.version].name;
-    $("last-label").textContent = `${record.label}, ${v} version`;
+    $("last-label").textContent = fill(t.lastLabel, { label: record.label, version: versionName(record.version) });
     $("last-bar").replaceChildren();
     if (record.entries.length) {
       const m = measure(record);
-      const [, icon, text] = rating(m.total);
+      const [icon, text] = rating(m.total);
       const max = Math.max(250, m.total);
       $("last-total").textContent = ms(m.total);
       $("last-rating").innerHTML = `<span class="ic ${icon}" aria-hidden="true"></span>${text}`;
       $("last-bar").innerHTML = [["delay", m.delay], ["processing", m.processing], ["presentation", m.presentation]]
         .map(([phase, value]) => `<span class="seg" style="--seg: var(--p-${phase}); width: ${(value / max) * 100}%"></span>`).join("") +
         `<span class="tick" style="left: ${(200 / max) * 100}%"></span>`;
-      $("last-detail").textContent = `Input delay ${ms(m.delay)}, processing ${ms(m.processing)}, presentation delay ${ms(m.presentation)}.`;
-      $("scale").textContent = `Scale: 0 to ${Math.round(max)} ms. The vertical line marks 200 ms.`;
+      $("last-detail").textContent = fill(t.detail, { delay: ms(m.delay), processing: ms(m.processing), presentation: ms(m.presentation) });
+      $("scale").textContent = scaleText(max);
     } else {
-      $("last-total").textContent = "under 16 ms";
-      $("last-rating").innerHTML = `<span class="ic ic-ok" aria-hidden="true"></span>good`;
-      $("last-detail").textContent = "Too fast to be reported: Event Timing only reports interactions of 16 ms or more.";
+      $("last-total").textContent = t.under16;
+      $("last-rating").innerHTML = `<span class="ic ic-ok" aria-hidden="true"></span>${t.ratingFast}`;
+      $("last-detail").textContent = t.tooFast;
     }
   }
   renderWorst();
@@ -819,17 +1069,17 @@ function worstOf(name) {
   const list = shown().filter((r) => r.version === name);
   if (!list.length) return null;
   const measured = list.filter((r) => r.entries.length).map((r) => ({ r, m: measure(r) }));
-  if (!measured.length) return { text: "under 16 ms", ms: 0, count: list.length };
+  if (!measured.length) return { ms: 0, measured: false, count: list.length };
   const worst = measured.reduce((a, b) => (b.m.total > a.m.total ? b : a));
-  return { text: ms(worst.m.total), ms: worst.m.total, label: worst.r.label, count: list.length };
+  return { ms: worst.m.total, measured: true, label: worst.r.label, count: list.length };
 }
 
 function renderWorst() {
-  $("worst").innerHTML = Object.entries(VERSIONS).map(([key, v]) => {
+  $("worst").innerHTML = Object.keys(VERSIONS).map((key) => {
     const w = worstOf(key);
-    if (!w) return `<li><strong>${v.name}:</strong> no interactions yet.</li>`;
-    const [, icon, text] = rating(w.ms);
-    return `<li><strong>${v.name}:</strong> <span class="ic ${icon}" aria-hidden="true"></span>${w.text}, ${text}${w.label ? `, ${escapeHtml(w.label)}` : ""} (${w.count} interaction${w.count === 1 ? "" : "s"}).</li>`;
+    if (!w) return `<li><strong>${versionName(key)}:</strong> ${t.worstNone}</li>`;
+    const [icon, text] = rating(w.ms);
+    return `<li><strong>${versionName(key)}:</strong> <span class="ic ${icon}" aria-hidden="true"></span>${w.measured ? ms(w.ms) : t.under16}, ${text}${w.label ? `, ${escapeHtml(w.label)}` : ""} (${plural(t.interactions, w.count)}).</li>`;
   }).join("");
 }
 
@@ -837,28 +1087,29 @@ function renderHistory() {
   $("history").innerHTML = shown().slice(-6).reverse().map((r) => {
     const cells = r.entries.length
       ? (({ total, delay, processing, presentation }) => [total, delay, processing, presentation].map((x) => `<td class="num">${ms(x)}</td>`).join(""))(measure(r))
-      : `<td class="num">under 16 ms</td><td class="num">-</td><td class="num">-</td><td class="num">-</td>`;
-    return `<tr><td>${VERSIONS[r.version].name}</td><td>${escapeHtml(r.label)}</td>${cells}</tr>`;
-  }).join("") || `<tr><td colspan="6">None yet.</td></tr>`;
+      : `<td class="num">${t.under16}</td><td class="num">-</td><td class="num">-</td><td class="num">-</td>`;
+    return `<tr><td>${versionName(r.version)}</td><td>${escapeHtml(r.label)}</td>${cells}</tr>`;
+  }).join("") || `<tr><td colspan="6">${t.historyNone}</td></tr>`;
 }
 
 function escapeHtml(text) {
   return text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 }
 
-// Announcements: one short sentence, two seconds after the last
-// measurement, and on request with the "Read the result" button.
+// The summary: one short sentence, visible in the panel and announced, two
+// seconds after the last measurement and on reset.
 let announceTimer = null;
 function summary() {
   const last = shown().at(-1);
-  if (!last) return "No interaction measured yet.";
-  const total = last.entries.length ? measure(last).total : 0;
-  const lastText = last.entries.length ? `${Math.round(total)} milliseconds, ${rating(total)[2]}` : "under 16 milliseconds";
-  const worst = Object.entries(VERSIONS).map(([key, v]) => {
+  if (!last) return t.summaryEmpty;
+  const result = last.entries.length
+    ? fill(t.summaryRated, { value: fill(t.msLong, { n: Math.round(measure(last).total) }), rating: rating(measure(last).total)[1] })
+    : t.under16Long;
+  const worst = Object.keys(VERSIONS).map((key) => {
     const w = worstOf(key);
-    return w ? `${v.name} ${w.text.replace("ms", "milliseconds")}` : null;
+    return w ? `${versionName(key)} ${w.measured ? fill(t.msLong, { n: Math.round(w.ms) }) : t.under16Long}` : null;
   }).filter(Boolean).join(", ");
-  return `Last interaction, ${last.label}, ${VERSIONS[last.version].name}: ${lastText}. Worst so far: ${worst}.`;
+  return fill(t.summary, { label: last.label, version: versionName(last.version), result, worst });
 }
 function announce(text) {
   $("announce").textContent = "";
@@ -868,27 +1119,28 @@ function scheduleAnnouncement() {
   clearTimeout(announceTimer);
   announceTimer = setTimeout(() => announce(summary()), 2000);
 }
-$("read").addEventListener("click", () => {
-  clearTimeout(announceTimer);
-  announce(summary());
-});
+function showEmpty() {
+  $("last-label").textContent = t.empty;
+  $("last-total").textContent = "-";
+  $("last-rating").textContent = "";
+  $("last-bar").replaceChildren();
+  $("last-detail").textContent = "";
+  $("scale").textContent = scaleText(250);
+}
 $("reset").addEventListener("click", () => {
   records = [];
   current = null;
   newSession();
   clearTimeout(announceTimer);
-  $("last-label").textContent = "No interaction measured yet. Use the page: open the main menu, add a passenger.";
-  $("last-total").textContent = "-";
-  $("last-rating").textContent = "";
-  $("last-bar").replaceChildren();
-  $("last-detail").textContent = "";
-  $("scale").textContent = "Scale: 0 to 250 ms. The vertical line marks 200 ms.";
+  showEmpty();
   renderWorst();
   renderHistory();
-  announce("Measurements reset. A new session starts.");
+  announce(t.resetDone);
 });
 
 renderBooking();
+showEmpty();
+$("announce").textContent = t.summaryEmpty;
 setVersion("original");
 renderWorst();
 renderHistory();
