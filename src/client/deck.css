@@ -1079,3 +1079,19 @@ button:disabled { opacity: 0.5; cursor: default; }
   #method .closing-steps h3 { flex-direction: column; align-items: flex-start; gap: 0.3em; font-size: 0.95em; }
   #adoption .closing-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ------------------------------------------------- Modern Web Guidance */
+
+.mwg-install { font-size: 0.7em; }
+.papercuts-why { display: flex; flex-direction: column; gap: 0.8em; }
+.papercuts-why h3 { margin: 0; font-size: 1.1em; }
+.papercuts-quote {
+  margin: 0;
+  padding: 0.6em 1em;
+  border-left: 4px solid var(--pillar);
+  background: var(--surface);
+  border-radius: 0 6px 6px 0;
+  font-size: 1.05em;
+  font-style: italic;
+}
+.papercuts-quote p { max-width: none; }

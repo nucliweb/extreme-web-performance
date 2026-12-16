@@ -24,6 +24,8 @@ import baseline from './baseline.js';
 import menuDialog from './menu-dialog.js';
 import yieldMainThread from './yield-main-thread.js';
 import youtubeEmbed from './youtube-embed.js';
+import mwg from './mwg.js';
+import papercuts from './papercuts.js';
 import { method, adoption, thanks } from './closing.js';
 
 export const slides = [
@@ -57,6 +59,8 @@ export const slides = [
   menuDialog,
   yieldMainThread,
   youtubeEmbed,
+  mwg,
+  papercuts,
   // Closing
   method,
   adoption,

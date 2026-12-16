@@ -348,6 +348,23 @@ test('the YouTube embeds of Balearia as a case of the load: what we find, then t
   assert.match(slide, /<p class="takeaway">/);
 });
 
+test('Modern Web Guidance closes the Modern block: what it is in three steps, the install line for Antigravity, then the warning about agents that measure', async () => {
+  const at = (id) => order().indexOf(id);
+  assert.ok(at('mwg') > at('youtube-embed'), 'after the cases');
+  assert.equal(at('papercuts'), at('mwg') + 1);
+  assert.equal(at('method'), at('papercuts') + 1, 'right before the closing');
+  const slide = await slideHtml('mwg');
+  assert.match(slide, /data-section="modern"/);
+  const cards = slide.match(/<li class="source-card"[\s\S]*?<\/li>/g) ?? [];
+  assert.equal(cards.length, 3);
+  for (const card of cards) assert.match(card, /<h3[^>]*>[\s\S]*?<\/h3>\s*<p class="frame-summary">[^<]+<\/p>/);
+  assert.match(slide, /agy plugin install https:\/\/github\.com\/GoogleChrome\/modern-web-guidance/);
+  const papercuts = await slideHtml('papercuts');
+  assert.match(papercuts, /data-section="modern"/);
+  assert.match(papercuts, /<a href="https:\/\/calendar\.perfplanet\.com\/2026\/devtools-papercuts\/"/);
+  assert.match(papercuts, /<p class="takeaway">/);
+});
+
 test('the closing comes last, outside any pillar: the method, the adoption criteria and the thanks', async () => {
   const ids = ['method', 'adoption', 'thanks'];
   assert.deepEqual(order().slice(-ids.length), ids);
