@@ -227,6 +227,9 @@ html:has(#menu[open]) { overflow: hidden; }
 .seg { height: 100%; background: var(--seg); }
 .seg + .seg { box-shadow: inset 1px 0 var(--bg); }
 .tick { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--text); }
+/* The value of the line, above it: the bar clips what overflows it. */
+.bar-wrap { position: relative; padding-top: 18px; }
+.tick-label { position: absolute; top: 0; translate: -50% 0; font-size: 11px; font-weight: 600; line-height: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--text); }
 .row-detail { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 .legend { display: flex; gap: 6px; flex-wrap: wrap; }
 .lg { font-size: 11px; padding: 2px 8px; border-radius: 3px; border: 1px solid var(--lg); background: color-mix(in srgb, var(--lg) 14%, transparent); }
@@ -383,7 +386,7 @@ pre { margin: 0; padding: 10px 12px; border-top: 1px solid var(--border); overfl
         <h3 class="sub" data-t="lastTitle"></h3>
         <p class="last-label" id="last-label"></p>
         <p class="big"><span class="big-value" id="last-total">-</span><span class="rating" id="last-rating"></span></p>
-        <div class="bar" id="last-bar" aria-hidden="true"></div>
+        <div class="bar-wrap" aria-hidden="true"><span class="tick-label" id="tick-label" hidden></span><div class="bar" id="last-bar"></div></div>
         <p class="row-detail" id="last-detail"></p>
         <div class="legend" aria-hidden="true">
           <span class="lg" style="--lg: var(--p-delay)" data-t="phases.delay"></span>
@@ -440,7 +443,7 @@ const T = {
     title: "Una pàgina de prova: la mateixa portada, original i millorada",
     versionsLabel: "Versió de la pàgina",
     versions: { original: "Original", improved: "Millorada" },
-    siteLabel: "La pàgina: Harbour Lines, una companyia de ferris inventada",
+    siteLabel: "La pàgina: Harbour Lines, una companyia de ferris",
     menuButton: "Menú principal",
     heroTitle: "Creua a les illes",
     heroText: "Travessies diàries entre Northport i Bluecove, amb el cotxe o a peu.",
@@ -546,14 +549,14 @@ const T = {
     loadCost: "Temps de fil principal del seu script: {ms}.",
     loadNone: "Reproductors de vídeo: cap fins que algú fa clic a Reprodueix.",
     codeSummary: "El codi d'aquesta versió",
-    note: "Una pàgina inventada que reprodueix tres troballes de traces reals. Els costos se simulen amb temps, així que són els mateixos a qualsevol ordinador: un component que renderitza el menú (100 ms), tres píxels de seguiment (110 ms al primer clic d'una sessió i uns 20 ms a cada clic següent, com a les traces reals) i un reproductor de vídeo (60 ms de script per a cada còpia). El botó «Reinicia les mesures» també comença una sessió nova.",
+    note: "Una pàgina que reprodueix tres troballes de traces reals. Els costos se simulen amb temps, així que són els mateixos a qualsevol ordinador: un component que renderitza el menú (100 ms), tres píxels de seguiment (110 ms al primer clic d'una sessió i uns 20 ms a cada clic següent, com a les traces reals) i un reproductor de vídeo (60 ms de script per a cada còpia). El botó «Reinicia les mesures» també comença una sessió nova.",
     ms: "{n} ms",
   },
   en: {
     title: "A test page: the same homepage, original and improved",
     versionsLabel: "Version of the page",
     versions: { original: "Original", improved: "Improved" },
-    siteLabel: "The page: Harbour Lines, a fictional ferry company",
+    siteLabel: "The page: Harbour Lines, a ferry company",
     menuButton: "Main menu",
     heroTitle: "Cross to the islands",
     heroText: "Daily crossings between Northport and Bluecove, with your car or on foot.",
@@ -659,7 +662,7 @@ const T = {
     loadCost: "Main thread time of their script: {ms}.",
     loadNone: "Video players: none until someone presses Play.",
     codeSummary: "The code of this version",
-    note: "A fictional page that reproduces three findings of real traces. The costs are simulated with time, so they are the same on any computer: a component that renders the menu (100 ms), three tracking pixels (110 ms on the first click of a session, about 20 ms on each one after it, as in the real traces) and a video player (60 ms of script for each copy). Reset measurements also starts a new session.",
+    note: "A page that reproduces three findings of real traces. The costs are simulated with time, so they are the same on any computer: a component that renders the menu (100 ms), three tracking pixels (110 ms on the first click of a session, about 20 ms on each one after it, as in the real traces) and a video player (60 ms of script for each copy). Reset measurements also starts a new session.",
     ms: "{n} ms",
   },
 };
@@ -1043,6 +1046,7 @@ function render(record) {
   if (record) {
     $("last-label").textContent = fill(t.lastLabel, { label: record.label, version: versionName(record.version) });
     $("last-bar").replaceChildren();
+    $("tick-label").hidden = true;
     if (record.entries.length) {
       const m = measure(record);
       const [icon, text] = rating(m.total);
@@ -1052,6 +1056,9 @@ function render(record) {
       $("last-bar").innerHTML = [["delay", m.delay], ["processing", m.processing], ["presentation", m.presentation]]
         .map(([phase, value]) => `<span class="seg" style="--seg: var(--p-${phase}); width: ${(value / max) * 100}%"></span>`).join("") +
         `<span class="tick" style="left: ${(200 / max) * 100}%"></span>`;
+      $("tick-label").textContent = ms(200);
+      $("tick-label").style.left = `${(200 / max) * 100}%`;
+      $("tick-label").hidden = false;
       $("last-detail").textContent = fill(t.detail, { delay: ms(m.delay), processing: ms(m.processing), presentation: ms(m.presentation) });
       $("scale").textContent = scaleText(max);
     } else {
@@ -1124,6 +1131,7 @@ function showEmpty() {
   $("last-total").textContent = "-";
   $("last-rating").textContent = "";
   $("last-bar").replaceChildren();
+  $("tick-label").hidden = true;
   $("last-detail").textContent = "";
   $("scale").textContent = scaleText(250);
 }
