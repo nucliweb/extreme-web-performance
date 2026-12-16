@@ -960,8 +960,8 @@ button:disabled { opacity: 0.5; cursor: default; }
 :root:not(.js) :is(.query-open, .query-close) { display: none; }
 
 /* Syntax colors, GitHub's, AA on the code background in both themes. */
-.tok-keyword { color: light-dark(#cf222e, #ff7b72); }
-.tok-function { color: light-dark(#8250df, #d2a8ff); }
+.tok-keyword { color: light-dark(#a40e26, #ff7b72); }
+.tok-function { color: light-dark(#6639ba, #d2a8ff); }
 .tok-string { color: light-dark(#0a3069, #a5d6ff); }
 .tok-number { color: light-dark(#0550ae, #79c0ff); }
 .tok-comment { color: light-dark(#59636e, #9198a1); font-style: italic; }
@@ -1000,27 +1000,41 @@ button:disabled { opacity: 0.5; cursor: default; }
   white-space: pre-wrap;
 }
 .code-block code { font: inherit; }
+/* A line of code walked through step by step: while it is the current step,
+   it stands out with a tint and a bar of the pillar color. The rest keeps
+   its contrast. Each line spans the whole block, padding included. */
+.code-line {
+  display: inline-block;
+  width: calc(100% + 1.8em);
+  margin-inline: -0.9em;
+  padding-inline: 0.9em;
+}
+.code-line[data-step-current] {
+  background: color-mix(in srgb, var(--pillar) 14%, transparent);
+  box-shadow: inset 4px 0 var(--pillar);
+}
 
-/* ------------------------------------------------------- Menu as a dialog */
+/* -------------------------------------------------- Patients of the block */
 
 /* What we find, narrow, beside how it could improve. */
-.menu-layout {
+.patient-layout {
   display: grid;
   grid-template-columns: minmax(10em, 1fr) minmax(0, 2.4fr);
   gap: 1em 2.5em;
   align-items: start;
 }
 @container (max-width: 50rem) {
-  .menu-layout { grid-template-columns: minmax(0, 1fr); }
+  .patient-layout { grid-template-columns: minmax(0, 1fr); }
 }
-.menu-layout h3 { margin: 0 0 0.5em; font-size: 1.1em; }
-.menu-found { display: flex; flex-direction: column; gap: 0.8em; }
-.menu-found h3 { margin: 0; }
-.menu-found > p { font-size: 0.8em; }
-.menu-fix { display: flex; flex-direction: column; gap: 0.6em; }
-.menu-fix h3 { margin: 0; }
-.menu-fix .frame-summary { font-size: 0.85em; }
-.menu-fix[data-step-off] { visibility: hidden; }
+.patient-layout h3 { margin: 0 0 0.5em; font-size: 1.1em; }
+.patient-found { display: flex; flex-direction: column; gap: 0.8em; }
+.patient-found h3 { margin: 0; }
+.patient-found > p { font-size: 0.8em; }
+.patient-fix { display: flex; flex-direction: column; gap: 0.6em; }
+.patient-fix h3 { margin: 0; }
+.patient-fix .frame-summary { font-size: 0.85em; }
+.patient-fix[data-step-off] { visibility: hidden; }
+.patient-fix .patient-status { font-size: 0.75em; }
 .fix-table { border-collapse: collapse; font-size: 0.75em; }
 .fix-table :is(th, td) { padding: 0.3em 0.8em 0.3em 0; text-align: start; vertical-align: top; border-bottom: 1px solid var(--border); }
 .fix-table thead th { font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text); }

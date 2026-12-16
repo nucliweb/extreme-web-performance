@@ -1,7 +1,7 @@
 // Syntax highlighting of the code a slide shows.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { highlightSql, highlightHtml, highlightCss } from '../src/highlight.js';
+import { highlightSql, highlightHtml, highlightCss, highlightJs } from '../src/highlight.js';
 
 const text = (markup) =>
   String(markup)
@@ -88,4 +88,26 @@ test('CSS: keeps the code as it is and marks comments, at-rules, pseudo-classes 
   for (const property of ['overflow', 'opacity']) assert.match(html, new RegExp(`<span class="tok-attr">${property}</span>:`), property);
   // Values and selectors stay plain.
   for (const plain of ['hidden', 'html', 'open']) assert.doesNotMatch(html, new RegExp(`<span class="tok-\\w+">${plain}</span>`), plain);
+});
+
+const JS = `// Plan B where scheduler.yield() is missing.
+const yieldToMain = () =>
+  globalThis.scheduler?.yield?.() ??
+  new Promise((resolve) => setTimeout(resolve, 0));
+
+button.addEventListener('click', async () => {
+  await yieldToMain();
+});`;
+
+test('JavaScript: keeps the code as it is and marks comments, keywords, strings, numbers and calls', () => {
+  const html = String(highlightJs(JS));
+  assert.equal(text(html), JS);
+  assert.match(html, /<span class="tok-comment">\/\/ Plan B where scheduler\.yield\(\) is missing\.<\/span>/);
+  for (const keyword of ['const', 'new', 'async', 'await']) assert.match(html, new RegExp(`<span class="tok-keyword">${keyword}</span>`), keyword);
+  assert.match(html, /<span class="tok-string">&#39;click&#39;<\/span>/);
+  assert.match(html, /<span class="tok-number">0<\/span>/);
+  // A call, also an optional one, and a method.
+  for (const call of ['yield', 'setTimeout', 'addEventListener', 'yieldToMain']) assert.match(html, new RegExp(`<span class="tok-function">${call}</span>`), call);
+  // Names that are not called stay plain.
+  for (const plain of ['globalThis', 'scheduler', 'resolve', 'button']) assert.doesNotMatch(html, new RegExp(`<span class="tok-\\w+">${plain}</span>`), plain);
 });

@@ -31,8 +31,8 @@ export default {
     ];
     return html`
       <h2>${t.title}</h2>
-      <div class="menu-layout">
-        <div class="menu-found">
+      <div class="patient-layout">
+        <div class="patient-found">
           <h3>${t.foundTitle}</h3>
           <ul class="phases" aria-label="${t.factsLabel}">
             ${facts.map((fact) => html`
@@ -40,7 +40,7 @@ export default {
           </ul>
           <p>${t.alreadyAccessible}</p>
         </div>
-        <div class="menu-fix" data-step="1">
+        <div class="patient-fix" data-step="1">
           <h3>${t.fixTitle}</h3>
           <p class="frame-summary">${t.fixSummary}</p>
           <pre class="code-block"><code>${highlightHtml(t.code.html)}</code></pre>
@@ -104,7 +104,7 @@ export default {
         "I tot el que fa el component, la plataforma ja ho sap fer. showModal obre el diàleg com a modal: el focus hi entra, la resta de la pàgina queda inert, Esc el tanca i, en tancar-lo, el focus torna al botó. És Baseline Widely available. Si el menú no fos modal, per exemple un desplegable, l'equivalent seria l'atribut popover, que és Baseline Newly available.",
         "Per obrir-lo sense JavaScript hi ha els Invoker Commands: els atributs commandfor i command del botó. Són Baseline Newly available des del desembre de 2025, i el pla B és una línia de JavaScript que cridi showModal. Aquesta mateixa presentació els fa servir per obrir la consulta SQL de Perfetto.",
         "Per no deixar fer scroll a la pàgina del darrere n'hi ha prou amb una regla de CSS amb :has(). I per animar l'entrada, @starting-style, sense cap llibreria.",
-        "No us donaré una xifra de millora d'aquest menú, perquè no és el nostre codi. Però a la pàgina pacient, al final del bloc, farem aquest canvi i el mesurarem.",
+        "No us donaré una xifra de millora d'aquest menú, perquè no és el nostre codi. Però a la pàgina de prova que hem preparat, al final del bloc, farem aquest canvi i el mesurarem.",
       ],
     },
   },

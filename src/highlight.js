@@ -86,3 +86,28 @@ export const highlightCss = (code) => {
   }
   return raw(out + escape(code.slice(last)));
 };
+
+// JavaScript: comments, strings, numbers, keywords and the names that are
+// called, also through optional chaining (name?.()). Other names stay plain.
+const JS_KEYWORDS = new Set([
+  'const', 'let', 'var', 'function', 'return', 'if', 'else', 'for', 'of', 'in', 'while',
+  'new', 'async', 'await', 'true', 'false', 'null', 'undefined', 'typeof', 'import', 'export', 'from',
+]);
+const JS_TOKENS = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_$][\w$]*)(?=\s*(?:\?\.)?\()|([A-Za-z_$][\w$]*)/g;
+
+export const highlightJs = (code) => {
+  let out = '';
+  let last = 0;
+  for (const match of code.matchAll(JS_TOKENS)) {
+    const [token, comment, string, number, call, word] = match;
+    out += escape(code.slice(last, match.index));
+    last = match.index + token.length;
+    if (comment) out += span('comment', comment);
+    else if (string) out += span('string', string);
+    else if (number) out += span('number', number);
+    else if (JS_KEYWORDS.has(call ?? word)) out += span('keyword', call ?? word);
+    else if (call) out += span('function', call);
+    else out += escape(token);
+  }
+  return raw(out + escape(code.slice(last)));
+};

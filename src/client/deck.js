@@ -112,6 +112,8 @@
       steps.items.forEach((item, i) => {
         const off = live && (steps.mode === 'replace' ? i !== step - 1 : i >= step);
         item.toggleAttribute('data-step-off', off);
+        // The step just reached, so a slide can single it out (a line of code).
+        item.toggleAttribute('data-step-current', live && i === step - 1);
       });
     }
   };

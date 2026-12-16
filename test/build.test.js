@@ -294,7 +294,7 @@ test('the Trasmed menu as a patient of INP: what we find, then how it could impr
   const found = slide.match(/<ul class="phases"[\s\S]*?<\/ul>/)?.[0];
   for (const value of ['171 ms', '80 ms', '92']) assert.ok(found?.includes(`<span class="phase-value">${value}</span>`), value);
   // How it could improve: one step, announced by its heading and summary.
-  const fix = slide.match(/<div class="menu-fix" data-step="1">[\s\S]*?<\/table>/)?.[0];
+  const fix = slide.match(/<div class="patient-fix" data-step="1">[\s\S]*?<\/table>/)?.[0];
   assert.ok(fix, 'the improvement is a step');
   assert.match(fix, /<h3>[^<]+<\/h3>\s*<p class="frame-summary">/);
   assert.match(fix, /<span class="tok-tag">dialog<\/span>/, 'highlighted HTML');
@@ -302,6 +302,33 @@ test('the Trasmed menu as a patient of INP: what we find, then how it could impr
   assert.match(fix, /<span class="tok-function">:has<\/span>/, 'highlighted CSS');
   const statuses = [...fix.matchAll(/<td class="baseline-status" data-status="(\w+)"/g)].map((match) => match[1]);
   assert.deepEqual(statuses, ['newly', 'widely', 'widely', 'newly']);
+  assert.match(slide, /<p class="takeaway">/);
+});
+
+test('the trackers inside every click as a patient of INP: what we find, then how yielding could improve it, with a plan B where scheduler.yield() is missing', async () => {
+  const slide = await slideHtml('yield-main-thread');
+  assert.ok(slide, 'the slide exists');
+  assert.equal(order().indexOf('yield-main-thread'), order().indexOf('menu-dialog') + 1);
+  assert.match(slide, /data-section="modern"/);
+  const found = slide.match(/<ul class="phases"[\s\S]*?<\/ul>/)?.[0];
+  for (const value of ['20 ms', '123 ms', '7 ms']) assert.ok(found?.includes(value), value);
+  const fix = slide.match(/<div class="patient-fix" data-step="1">[\s\S]*?<\/div>/)?.[0];
+  assert.ok(fix, 'the improvement is a step');
+  assert.match(fix, /<h3>[^<]+<\/h3>\s*<p class="frame-summary">/);
+  assert.match(fix, /<span class="tok-function">yield<\/span>/, 'highlighted JavaScript');
+  assert.match(fix, /<span class="tok-keyword">await<\/span>/);
+  assert.match(fix, /<span class="tok-function">setTimeout<\/span>/, 'the plan B');
+  assert.match(fix, /<span class="baseline-status" data-status="limited"/);
+  // The code is walked through line by line, one step each, in the order of
+  // the explanation: what the user sees, the yield, how it yields, the rest.
+  const lines = [...slide.matchAll(/<span class="code-line" data-step="(\d+)">([\s\S]*?)<\/span>(?=\n<span class="code-line"|<\/code>)/g)]
+    .map(([, step, code]) => ({ step: Number(step), code: code.replace(/<[^>]+>/g, '') }))
+    .toSorted((a, b) => a.step - b.step);
+  assert.deepEqual(lines.map((line) => line.step), [2, 3, 4, 5]);
+  assert.match(lines[0].code, /menu\.showModal\(\)/);
+  assert.match(lines[1].code, /await yieldToMain\(\)/);
+  assert.match(lines[2].code, /const yieldToMain = [\s\S]*setTimeout/);
+  assert.match(lines[3].code, /dataLayer\.push/);
   assert.match(slide, /<p class="takeaway">/);
 });
 
