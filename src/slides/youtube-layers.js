@@ -39,7 +39,7 @@ export default {
       notes: [
         "El panell Layers ensenya les capes que compon el navegador. Després d'acceptar les galetes, l'iframe de YouTube del mòbil hi apareix com a iframe accelerat, de 693 per 440, però el comptador de pintats és zero: no s'ha pintat mai.",
         "El motiu és la posició: és a 5.170 píxels del principi de la pàgina, unes sis pantalles per sota en un iPhone. I l'iframe d'escriptori, al mòbil, està amagat amb display none, però també es carrega sencer.",
-        "Com es podria millorar? L'iframe d'escriptori no cal crear-lo al mòbil. El del mòbil pot portar loading lazy, que és Baseline, perquè el navegador l'esperi fins que s'acosti al viewport. O una façana: una imatge amb un botó que només carrega el reproductor quan es toca. En parlarem al bloc Modern.",
+        "Com es podria millorar? L'iframe d'escriptori no cal crear-lo al mòbil. El del mòbil pot portar loading lazy, que és Baseline, perquè el navegador l'esperi fins que s'acosti al viewport. O una façana: una imatge amb un botó que només carrega el reproductor quan s'hi fa clic. En parlarem al bloc Modern.",
       ],
     },
   },

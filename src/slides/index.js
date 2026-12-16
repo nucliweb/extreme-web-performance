@@ -23,6 +23,7 @@ import youtubeLayers from './youtube-layers.js';
 import baseline from './baseline.js';
 import menuDialog from './menu-dialog.js';
 import yieldMainThread from './yield-main-thread.js';
+import youtubeEmbed from './youtube-embed.js';
 
 export const slides = [
   // Opening
@@ -54,4 +55,5 @@ export const slides = [
   baseline,
   menuDialog,
   yieldMainThread,
+  youtubeEmbed,
 ];

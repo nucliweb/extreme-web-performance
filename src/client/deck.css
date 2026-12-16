@@ -1035,6 +1035,8 @@ button:disabled { opacity: 0.5; cursor: default; }
 .patient-fix .frame-summary { font-size: 0.85em; }
 .patient-fix[data-step-off] { visibility: hidden; }
 .patient-fix .patient-status { font-size: 0.75em; }
+.patient-options { margin: 0; padding-inline-start: 1.4em; font-size: 0.8em; }
+.patient-options li + li { margin-top: 0.4em; }
 .fix-table { border-collapse: collapse; font-size: 0.75em; }
 .fix-table :is(th, td) { padding: 0.3em 0.8em 0.3em 0; text-align: start; vertical-align: top; border-bottom: 1px solid var(--border); }
 .fix-table thead th { font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text); }

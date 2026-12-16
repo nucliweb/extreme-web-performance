@@ -332,6 +332,22 @@ test('the trackers inside every click as a patient of INP: what we find, then ho
   assert.match(slide, /<p class="takeaway">/);
 });
 
+test('the YouTube embeds of Balearia as a case of the load: what we find, then three ways to wait, one of them Baseline', async () => {
+  const slide = await slideHtml('youtube-embed');
+  assert.ok(slide, 'the slide exists');
+  assert.equal(order().indexOf('youtube-embed'), order().indexOf('yield-main-thread') + 1);
+  assert.match(slide, /data-section="modern"/);
+  const found = slide.match(/<ul class="phases"[\s\S]*?<\/ul>/)?.[0];
+  for (const value of ['797 ms', '2,3 MB', '2']) assert.ok(found?.includes(`<span class="phase-value">${value}</span>`), value);
+  const fix = slide.match(/<div class="patient-fix" data-step="1">[\s\S]*?<\/ol>/)?.[0];
+  assert.ok(fix, 'the improvement is a step');
+  assert.match(fix, /<h3>[^<]+<\/h3>\s*<p class="frame-summary">/);
+  assert.match(fix, /<span class="tok-attr">loading<\/span>=<span class="tok-string">&quot;lazy&quot;<\/span>/);
+  assert.equal([...fix.matchAll(/<li>/g)].length, 3, 'three options');
+  assert.match(fix, /<span class="baseline-status" data-status="widely"/);
+  assert.match(slide, /<p class="takeaway">/);
+});
+
 test('each language gets its traces annotated in its language, zoomed in, and the source traces are not published', async () => {
   const published = await readdir(join(out, 'traces'));
   for (const slide of slides.filter((slide) => slide.trace?.annotations)) {
