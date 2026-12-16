@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Harbour Lines: ferries between Northport and Bluecove</title>
+<style>
+:root {
+  --navy: #0b2545;
+  --blue: #0b5cad;
+  --sky: #e8f1fb;
+  --text: #1b1f24;
+  --muted: #59636e;
+  --line: #d3dbe4;
+  --white: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.5;
+}
+
+a { color: var(--blue); }
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--navy);
+  color: var(--white);
+}
+.logo { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 18px; font-weight: 700; }
+.logo svg { width: 28px; height: 28px; }
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--white);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--white);
+  cursor: pointer;
+}
+.menu-toggle:focus-visible { outline-color: var(--white); }
+
+main { max-width: 960px; margin: 0 auto; }
+section { padding: 24px 16px; }
+h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.2; }
+h2 { margin: 0 0 12px; font-size: 20px; }
+.hero { background: var(--sky); }
+.hero p { margin: 0; color: var(--muted); }
+
+.booking { border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 14px; max-width: 480px; }
+.field-label { display: block; font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+.choice { display: flex; gap: 8px; }
+.choice button, .stepper button {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--text);
+  cursor: pointer;
+}
+.choice button[aria-pressed="true"] { border-color: var(--blue); background: var(--sky); font-weight: 600; }
+.stepper { display: flex; align-items: center; gap: 12px; }
+.stepper button { width: 40px; height: 40px; padding: 0; font-size: 20px; }
+.stepper output { min-width: 8em; font-weight: 600; }
+.price { margin: 0; font-size: 20px; font-weight: 700; }
+.cta { padding: 12px; border: 0; border-radius: 6px; background: var(--blue); color: var(--white); font-weight: 600; cursor: pointer; }
+.result { margin: 0; min-height: 1.5em; }
+
+.perks { margin: 0; padding-left: 20px; color: var(--muted); }
+
+.video-slot { aspect-ratio: 16 / 9; width: 100%; max-width: 720px; background: #0d1117; border-radius: 8px; overflow: hidden; }
+.video-slot iframe { width: 100%; height: 100%; border: 0; display: block; }
+.video-desktop { display: none; }
+@media (min-width: 900px) {
+  .video-mobile { display: none; }
+  .video-desktop { display: block; }
+}
+
+/* Main menu */
+.overlay { position: fixed; inset: 0; z-index: 20; background: rgb(11 37 69 / .5); }
+.drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 21;
+  width: min(340px, 88vw);
+  overflow-y: auto;
+  background: var(--white);
+  box-shadow: 4px 0 24px rgb(0 0 0 / .2);
+}
+.drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.drawer-head h2 { margin: 0; font-size: 18px; }
+.drawer-close { padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--white); color: var(--text); cursor: pointer; }
+.drawer-nav > ul { list-style: none; margin: 0; padding: 8px 16px 16px; }
+.drawer-nav h3 { margin: 12px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.drawer-nav .dot { width: 8px; height: 8px; border-radius: 2px; background: var(--blue); display: inline-block; }
+.drawer-nav ul ul { list-style: none; margin: 0; padding: 0; }
+.drawer-nav a { display: block; padding: 4px 0; }
+.drawer-foot { border-top: 1px solid var(--line); padding: 12px 16px; color: var(--muted); }
+.drawer-foot p { margin: 4px 0; }
+.drawer-foot a { display: inline; margin-right: 6px; }
+
+/* Development overlay: interaction latency of this page */
+.latency {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 30;
+  max-width: 240px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #1b1f24;
+  color: #f0f3f6;
+  font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.latency h2 { margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #c9d1d9; }
+.latency p { margin: 0; }
+.latency button { margin-top: 6px; padding: 2px 8px; border: 1px solid #8b949e; border-radius: 4px; background: transparent; color: #f0f3f6; cursor: pointer; }
+.latency button:focus-visible { outline-color: #f0f3f6; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <p class="logo">
+    <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19h22l-3 6H8z"/><path d="M10 19v-6h10l3 6"/><path d="M14 13V8h4v5"/><path d="M3 28c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5"/></svg>
+    Harbour Lines
+  </p>
+  <button class="menu-toggle" type="button" id="menu-toggle" aria-haspopup="dialog" aria-expanded="false">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    Main menu
+  </button>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Cross to the islands</h1>
+    <p>Daily crossings between Northport and Bluecove, with your car or on foot.</p>
+  </section>
+
+  <section aria-labelledby="booking-title">
+    <div class="booking">
+      <h2 id="booking-title">Book a crossing</h2>
+      <p class="field-label">Northport to Bluecove</p>
+      <div>
+        <span class="field-label" id="trip-label">Trip</span>
+        <div class="choice" role="group" aria-labelledby="trip-label">
+          <button type="button" data-trip="one" aria-pressed="false">One way</button>
+          <button type="button" data-trip="return" aria-pressed="true">Return</button>
+        </div>
+      </div>
+      <div>
+        <span class="field-label" id="pax-label">Passengers</span>
+        <div class="stepper" role="group" aria-labelledby="pax-label">
+          <button type="button" id="pax-minus" aria-label="Remove a passenger">-</button>
+          <output id="pax">2 passengers</output>
+          <button type="button" id="pax-plus" aria-label="Add a passenger">+</button>
+        </div>
+      </div>
+      <p class="price" id="price">From 116 EUR</p>
+      <button class="cta" type="button" id="search">Search crossings</button>
+      <p class="result" id="result" role="status"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="perks-title">
+    <h2 id="perks-title">Why sail with us</h2>
+    <ul class="perks">
+      <li>Up to 12 crossings a day in summer.</li>
+      <li>Pets travel with you on every route.</li>
+      <li>Free changes until 24 hours before departure.</li>
+      <li>Cabins and reclining seats on night crossings.</li>
+      <li>Car, motorbike and bicycle spaces on every ferry.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="video-title">
+    <h2 id="video-title">The crossing in two minutes</h2>
+    <div class="video-slot video-mobile" id="video-mobile"></div>
+    <div class="video-slot video-desktop" id="video-desktop"></div>
+  </section>
+</main>
+
+<aside class="latency" aria-labelledby="latency-title">
+  <h2 id="latency-title">Interaction latency</h2>
+  <p id="latency-last">Last: no interaction yet</p>
+  <p id="latency-worst">Worst: no interaction yet</p>
+  <button type="button" id="latency-reset">Reset</button>
+</aside>
+
+<!-- Third-party: social ads pixel -->
+<script>
+(function () {
+  // Simulated vendor cost: the first event sets up the pixel.
+  var ready = false;
+  function work(ms) { var end = performance.now() + ms; while (performance.now() < end) {} }
+  document.addEventListener("click", function (event) {
+    work(ready ? 14 : 60);
+    ready = true;
+    window.socialPixelQueue = window.socialPixelQueue || [];
+    window.socialPixelQueue.push({ event: "click", target: event.target.tagName, time: Date.now() });
+  });
+})();
+</script>
+
+<!-- Third-party: ads conversion pixel -->
+<script>
+(function () {
+  var ready = false;
+  function work(ms) { var end = performance.now() + ms; while (performance.now() < end) {} }
+  document.addEventListener("click", function (event) {
+    work(ready ? 1 : 40);
+    ready = true;
+    window.adsQueue = window.adsQueue || [];
+    window.adsQueue.push(["track", "Click", { path: location.pathname }]);
+  });
+})();
+</script>
+
+<!-- Third-party: tag manager -->
+<script>
+(function () {
+  var ready = false;
+  function work(ms) { var end = performance.now() + ms; while (performance.now() < end) {} }
+  window.dataLayer = window.dataLayer || [];
+  document.addEventListener("click", function (event) {
+    work(ready ? 6 : 10);
+    ready = true;
+    window.dataLayer.push({ event: "click", element: event.target.id || event.target.tagName });
+  });
+})();
+</script>
+
+<!-- Site scripts -->
+<script>
+// ---------------------------------------------------------------- Helpers
+function el(tag, attrs, children) {
+  var node = document.createElement(tag);
+  Object.keys(attrs || {}).forEach(function (name) { node.setAttribute(name, attrs[name]); });
+  (children || []).forEach(function (child) { node.append(child); });
+  return node;
+}
+
+// Simulates the time our UI framework takes to render a component on a
+// mid-range phone.
+function renderCost(ms) {
+  var end = performance.now() + ms;
+  while (performance.now() < end) {}
+}
+
+// -------------------------------------------------------------- Main menu
+var MENU = [
+  ["Routes", ["Northport to Bluecove", "Bluecove to Northport", "Island hopper", "All routes"]],
+  ["Timetables", ["Today", "This week", "Summer season", "Winter season"]],
+  ["Offers", ["Families", "Residents", "Groups", "Last minute"]],
+  ["Travel info", ["Check-in", "Luggage", "Pets on board", "Accessibility"]],
+  ["Your booking", ["Manage booking", "Change dates", "Invoices", "Refunds"]],
+  ["Help", ["Contact", "Questions", "Port maps", "Travel alerts"]]
+];
+
+var MainMenu = {
+  isOpen: false,
+  overlay: null,
+  drawer: null,
+  toggle: document.getElementById("menu-toggle"),
+
+  render: function () {
+    var close = el("button", { class: "drawer-close", type: "button" }, ["Close menu"]);
+    close.addEventListener("click", MainMenu.close);
+
+    var sections = MENU.map(function (section) {
+      return el("li", {}, [
+        el("h3", {}, [el("span", { class: "dot", "aria-hidden": "true" }), section[0]]),
+        el("ul", {}, section[1].map(function (label) {
+          return el("li", {}, [el("a", { href: "#" }, [label])]);
+        }))
+      ]);
+    });
+
+    var drawer = el("div", { class: "drawer", role: "dialog", "aria-modal": "true", "aria-labelledby": "drawer-title" }, [
+      el("div", { class: "drawer-head" }, [el("h2", { id: "drawer-title" }, ["Main menu"]), close]),
+      el("nav", { class: "drawer-nav", "aria-label": "Main" }, [el("ul", {}, sections)]),
+      el("footer", { class: "drawer-foot" }, [
+        el("p", {}, ["Need help? ", el("a", { href: "#" }, ["Call us"])]),
+        el("p", {}, ["Language: ", el("a", { href: "#" }, ["English"]), el("a", { href: "#" }, ["Catalan"]), el("a", { href: "#" }, ["Spanish"])])
+      ])
+    ]);
+    drawer.addEventListener("keydown", MainMenu.onKeydown);
+
+    var overlay = el("div", { class: "overlay" });
+    overlay.addEventListener("click", MainMenu.close);
+
+    renderCost(80);
+    return { overlay: overlay, drawer: drawer, close: close };
+  },
+
+  open: function () {
+    if (MainMenu.isOpen) return;
+    var parts = MainMenu.render();
+    MainMenu.overlay = parts.overlay;
+    MainMenu.drawer = parts.drawer;
+    document.body.append(parts.overlay, parts.drawer);
+    document.body.style.overflow = "hidden";
+    MainMenu.toggle.setAttribute("aria-expanded", "true");
+    MainMenu.isOpen = true;
+    parts.close.focus();
+  },
+
+  close: function () {
+    if (!MainMenu.isOpen) return;
+    MainMenu.overlay.remove();
+    MainMenu.drawer.remove();
+    MainMenu.overlay = null;
+    MainMenu.drawer = null;
+    document.body.style.overflow = "";
+    MainMenu.toggle.setAttribute("aria-expanded", "false");
+    MainMenu.isOpen = false;
+    MainMenu.toggle.focus();
+  },
+
+  // Escape closes the menu; Tab and Shift+Tab stay inside it.
+  onKeydown: function (event) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      MainMenu.close();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    var focusable = MainMenu.drawer.querySelectorAll("a, button");
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+};
+MainMenu.toggle.addEventListener("click", MainMenu.open);
+
+// Links of this sample page go nowhere.
+document.addEventListener("click", function (event) {
+  if (event.target.closest('a[href="#"]')) event.preventDefault();
+});
+
+// ----------------------------------------------------------- Booking card
+var booking = { passengers: 2, trip: "return" };
+function renderBooking() {
+  var n = booking.passengers;
+  document.getElementById("pax").textContent = n + (n === 1 ? " passenger" : " passengers");
+  document.getElementById("price").textContent = "From " + n * (booking.trip === "return" ? 58 : 32) + " EUR";
+}
+document.getElementById("pax-minus").addEventListener("click", function () {
+  booking.passengers = Math.max(1, booking.passengers - 1);
+  renderBooking();
+});
+document.getElementById("pax-plus").addEventListener("click", function () {
+  booking.passengers = Math.min(9, booking.passengers + 1);
+  renderBooking();
+});
+document.querySelectorAll("[data-trip]").forEach(function (button) {
+  button.addEventListener("click", function () {
+    booking.trip = button.dataset.trip;
+    document.querySelectorAll("[data-trip]").forEach(function (other) {
+      other.setAttribute("aria-pressed", String(other === button));
+    });
+    renderBooking();
+  });
+});
+document.getElementById("search").addEventListener("click", function () {
+  var n = booking.passengers;
+  document.getElementById("result").textContent = "3 crossings found for " + n + (n === 1 ? " passenger" : " passengers") + ", " + (booking.trip === "return" ? "return" : "one way") + ".";
+});
+
+// ------------------------------------------------------------ Video embed
+// Stand-in for the video provider's embed: a full player document with its
+// own script. One player for the mobile layout and one for the desktop
+// layout; CSS shows the right one.
+function playerDocument() {
+  var related = "";
+  for (var i = 0; i < 40; i++) {
+    related += "<li><span class='thumb'></span><span class='meta'><span>Crossing diary, episode " + (i + 1) + "</span><span>" + (2 + (i % 5)) + ":" + String((i * 7) % 60).padStart(2, "0") + "</span><span>" + (i + 3) * 120 + " views</span></span></li>";
+  }
+  var chapters = "";
+  for (var j = 0; j < 24; j++) chapters += "<li><span>" + j + ":00</span> <span>Chapter " + (j + 1) + "</span></li>";
+  return "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>Video player</title><style>" +
+    "body{margin:0;background:#0d1117;color:#e6edf3;font:14px system-ui,sans-serif;overflow:hidden}" +
+    ".stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(170deg,#1c2a3f,#0d1117 70%)}" +
+    ".stage p{margin:0}button{font:inherit;color:#0d1117;background:#e6edf3;border:0;border-radius:6px;padding:8px 14px;cursor:pointer}" +
+    "button:focus-visible{outline:2px solid #58a6ff;outline-offset:2px}.offscreen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}" +
+    "</style></head><body><div class='stage'><p><strong>The crossing in two minutes</strong></p><button type='button'>Play</button></div>" +
+    "<div class='offscreen'><ul>" + chapters + "</ul><ul>" + related + "</ul></div>" +
+    "<script>var end=performance.now()+60;while(performance.now()<end){}<\/script></body></html>";
+}
+function createPlayer() {
+  var frame = document.createElement("iframe");
+  frame.title = "Video: the crossing in two minutes";
+  frame.srcdoc = playerDocument();
+  return frame;
+}
+document.getElementById("video-mobile").append(createPlayer());
+document.getElementById("video-desktop").append(createPlayer());
+</script>
+
+<!-- Development overlay: measures the latency of every interaction with
+     the Event Timing API. It is a measuring aid, not part of the page. -->
+<script>
+(function () {
+  var interactions = {};
+  var worst = 0;
+  var last = document.getElementById("latency-last");
+  var worstOut = document.getElementById("latency-worst");
+  var reset = document.getElementById("latency-reset");
+
+  // The events of one interaction (pointerdown, pointerup, click or
+  // keydown, keyup) share an interactionId: they are measured together.
+  new PerformanceObserver(function (list) {
+    list.getEntries().forEach(function (entry) {
+      if (!entry.interactionId || reset.contains(entry.target)) return;
+      var item = interactions[entry.interactionId] || {
+        start: entry.startTime, duration: 0, processingStart: Infinity, processingEnd: 0
+      };
+      item.start = Math.min(item.start, entry.startTime);
+      item.duration = Math.max(item.duration, entry.duration);
+      item.processingStart = Math.min(item.processingStart, entry.processingStart);
+      item.processingEnd = Math.max(item.processingEnd, entry.processingEnd);
+      interactions[entry.interactionId] = item;
+
+      var delay = Math.max(0, item.processingStart - item.start);
+      var processing = Math.max(0, item.processingEnd - item.processingStart);
+      var presentation = Math.max(0, item.duration - delay - processing);
+      last.textContent = "Last: " + Math.round(item.duration) + " ms (input delay " + Math.round(delay) + ", processing " + Math.round(processing) + ", presentation " + Math.round(presentation) + ")";
+      worst = Math.max(worst, item.duration);
+      worstOut.textContent = "Worst: " + Math.round(worst) + " ms (good up to 200 ms, poor above 500 ms)";
+    });
+  }).observe({ type: "event", durationThreshold: 16, buffered: true });
+
+  reset.addEventListener("click", function () {
+    interactions = {};
+    worst = 0;
+    last.textContent = "Last: no interaction yet";
+    worstOut.textContent = "Worst: no interaction yet";
+  });
+})();
+</script>
+</body>
+</html>

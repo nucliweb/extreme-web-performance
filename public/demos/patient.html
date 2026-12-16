@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A test page: the same homepage, original and improved</title>
+<style>
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface2: #21262d;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --label: #8b949e;
+  --tab-active-bg: #1c2a3f;
+  --accent: #58a6ff;
+  --on-accent: #0d1117;
+  --c-good: #3fb950;
+  --c-mid: #e3b341;
+  --c-poor: #f85149;
+  /* One color per Event Timing phase, as in the other demos */
+  --p-delay: #39c5cf;
+  --p-processing: #f0883e;
+  --p-presentation: #d2a8ff;
+  --backdrop: rgb(1 4 9 / .55);
+}
+
+[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f6f8fa;
+  --surface2: #eaeef2;
+  --border: #d0d7de;
+  --text: #1f2328;
+  --muted: #656d76;
+  --label: #57606a;
+  --tab-active-bg: #dbeafe;
+  --accent: #0969da;
+  --on-accent: #ffffff;
+  --c-good: #1a7f37;
+  --c-mid: #9a6700;
+  --c-poor: #cf222e;
+  --p-delay: #1b7c83;
+  --p-processing: #bc4c00;
+  --p-presentation: #8250df;
+  --backdrop: rgb(31 35 40 / .4);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 16px;
+}
+
+button { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Version toggle */
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab {
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.tab:hover { color: var(--text); border-color: var(--accent); }
+.tab[aria-pressed="true"] { color: var(--text); background: var(--tab-active-bg); border-color: var(--accent); }
+
+/* Frame with a title bar */
+.frame { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.frame-label {
+  padding: 5px 12px;
+  background: var(--surface2);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--label);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.frame-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; }
+
+main { display: flex; flex-direction: column; gap: 14px; }
+.layout { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 14px; align-items: start; }
+.side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+@media (max-width: 760px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+/* Explanation box: the accent follows the version */
+.expl {
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  border-left-width: 3px;
+  background: var(--surface);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+  transition: border-color .3s;
+}
+.expl.t-ok { border-left-color: var(--c-good); }
+.expl.t-warn { border-left-color: var(--c-mid); }
+.expl strong, .expl code { color: var(--text); }
+code { font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+.note { color: var(--muted); font-size: 12px; padding: 0 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Buttons of the demo and of the page */
+.btn {
+  padding: 7px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  font-weight: 500;
+}
+.btn:hover { border-color: var(--accent); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ------------------------------------------------------------- The page */
+.site { background: var(--bg); display: flex; flex-direction: column; }
+.site-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
+.logo svg { width: 26px; height: 26px; color: var(--accent); }
+.menu-button { display: inline-flex; align-items: center; gap: 6px; }
+.menu-button svg { width: 16px; height: 16px; }
+.site-section { padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; }
+.site h3 { font-size: 15px; }
+.site p { color: var(--muted); }
+.hero { background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 18%, var(--bg)), var(--bg)); }
+.hero h3 { font-size: 19px; }
+.card { border: 1px solid var(--border); border-radius: 8px; background: var(--surface); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+.route { font-weight: 600; }
+.seg-toggle { display: flex; gap: 6px; }
+.seg-toggle .btn[aria-pressed="true"] { background: var(--tab-active-bg); border-color: var(--accent); }
+.seg-toggle .btn[aria-pressed="true"]::before { content: "\2713\00a0"; }
+.stepper { display: flex; align-items: center; gap: 10px; }
+.stepper .btn { width: 36px; height: 36px; padding: 0; font-size: 18px; line-height: 1; }
+.stepper output { min-width: 7em; font-weight: 600; font-variant-numeric: tabular-nums; }
+.price { font-size: 15px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.site .result { color: var(--text); min-height: 1.4em; }
+.perks { padding-left: 18px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+.video { aspect-ratio: 16 / 9; width: 100%; border-radius: 6px; overflow: hidden; background: #0d1117; }
+.video iframe { width: 100%; height: 100%; border: 0; display: block; }
+.facade {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 30% 70%, rgb(88 166 255 / .35), transparent 55%),
+    linear-gradient(170deg, #1c2a3f, #0d1117 70%);
+  font-weight: 600;
+  text-shadow: 0 1px 2px #000;
+}
+.facade svg { width: 54px; height: 54px; }
+.facade:focus-visible { outline-offset: -4px; outline-color: #ffffff; }
+.desktop-only { display: none; }
+
+/* The menu: the same look in both versions */
+.menu {
+  position: fixed;
+  inset: 0 auto 0 0;
+  margin: 0;
+  width: min(340px, 88vw);
+  height: 100%;
+  max-height: none;
+  max-width: none;
+  overflow-y: auto;
+  border: 0;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 0;
+  z-index: 20;
+}
+.menu-backdrop { position: fixed; inset: 0; background: var(--backdrop); z-index: 19; }
+dialog.menu::backdrop { background: var(--backdrop); }
+.menu-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+.menu-head h2 { font-size: 15px; }
+.menu-list { list-style: none; padding: 6px 12px 12px; display: flex; flex-direction: column; gap: 10px; }
+.menu-list h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--label); display: flex; align-items: center; gap: 6px; padding-top: 6px; }
+.menu-ico { width: 8px; height: 8px; border-radius: 2px; background: var(--accent); display: inline-block; }
+.menu-list ul { list-style: none; display: flex; flex-direction: column; }
+.menu a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; display: block; padding: 4px 0; }
+.menu-foot { border-top: 1px solid var(--border); padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; color: var(--muted); }
+.menu-foot a { display: inline; padding: 0 4px 0 0; }
+/* The scroll lock of the improved version: no JavaScript */
+html:has(#menu[open]) { overflow: hidden; }
+
+/* ----------------------------------------------------- The measurements */
+.sub { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.last-label { font-weight: 500; }
+.big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.big-value { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.rating { font-weight: 600; }
+.bar { position: relative; display: flex; height: 16px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+.seg { height: 100%; background: var(--seg); }
+.seg + .seg { box-shadow: inset 1px 0 var(--bg); }
+.tick { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--text); }
+.row-detail { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.legend { display: flex; gap: 6px; flex-wrap: wrap; }
+.lg { font-size: 11px; padding: 2px 8px; border-radius: 3px; border: 1px solid var(--lg); background: color-mix(in srgb, var(--lg) 14%, transparent); }
+.scale { color: var(--muted); font-size: 12px; }
+.worst { list-style: none; display: flex; flex-direction: column; gap: 4px; font-variant-numeric: tabular-nums; }
+.worst strong { font-weight: 600; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 12px; }
+caption { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; padding-bottom: 4px; }
+th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; }
+.load { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+
+details { border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+summary { cursor: pointer; padding: 7px 12px; font-weight: 500; }
+pre { margin: 0; padding: 10px 12px; border-top: 1px solid var(--border); overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Icons: a mask draws the shape, the color is the status tone */
+:root { --ic-good: #3fb950; --ic-mid: #e3b341; --ic-poor: #f85149; }
+[data-theme="light"] { --ic-good: #1a7f37; --ic-mid: #9a6700; --ic-poor: #cf222e; }
+.ic {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  margin-inline-end: .3em;
+  vertical-align: -.2em;
+  background: currentColor;
+  -webkit-mask: var(--ic-shape) center / contain no-repeat;
+  mask: var(--ic-shape) center / contain no-repeat;
+}
+.ic-ok { --ic-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='m8 12.5 3 3 5-6'/%3E%3C/svg%3E"); color: var(--ic-good); }
+.ic-bad { --ic-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='m9 9 6 6M15 9l-6 6'/%3E%3C/svg%3E"); color: var(--ic-poor); }
+.ic-warn { --ic-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z'/%3E%3Cpath d='M12 9.5v4.2M12 17h.01'/%3E%3C/svg%3E"); color: var(--ic-mid); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1 class="visually-hidden" id="title">A test page: the same homepage, original and improved</h1>
+
+<div class="tabs" id="tabs" role="group" aria-label="Version of the page">
+  <button class="tab" type="button" data-version="original" aria-pressed="true">Original</button>
+  <button class="tab" type="button" data-version="improved" aria-pressed="false">Improved</button>
+</div>
+
+<div class="layout">
+  <section class="frame" aria-labelledby="site-label">
+    <h2 class="frame-label" id="site-label">The page: Harbour Lines, a fictional ferry company</h2>
+    <div class="site" id="site">
+      <header class="site-head">
+        <p class="logo">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19h22l-3 6H8z"/><path d="M10 19v-6h10l3 6"/><path d="M14 13V8h4v5"/><path d="M3 28c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5"/></svg>
+          Harbour Lines
+        </p>
+        <!-- Original: a component builds the menu on every click -->
+        <button class="btn menu-button" type="button" id="menu-button-original" data-only="original" aria-haspopup="dialog" aria-expanded="false">
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+          Main menu
+        </button>
+        <!-- Improved: the button opens the dialog that is already in the HTML -->
+        <button class="btn menu-button" type="button" id="menu-button-improved" data-only="improved" hidden commandfor="menu" command="show-modal" aria-haspopup="dialog">
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+          Main menu
+        </button>
+      </header>
+
+      <div class="site-section hero">
+        <h3>Cross to the islands</h3>
+        <p>Daily crossings between Northport and Bluecove, with your car or on foot.</p>
+      </div>
+
+      <div class="site-section">
+        <div class="card" id="booking">
+          <h3>Book a crossing</h3>
+          <p class="route">Northport to Bluecove</p>
+          <div class="field">
+            <span class="field-label" id="trip-label">Trip</span>
+            <div class="seg-toggle" role="group" aria-labelledby="trip-label">
+              <button class="btn" type="button" data-trip="one" aria-pressed="false">One way</button>
+              <button class="btn" type="button" data-trip="return" aria-pressed="true">Return</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label" id="pax-label">Passengers</span>
+            <div class="stepper" role="group" aria-labelledby="pax-label">
+              <button class="btn" type="button" id="pax-minus" aria-label="Remove a passenger">-</button>
+              <output id="pax" aria-live="polite">2 passengers</output>
+              <button class="btn" type="button" id="pax-plus" aria-label="Add a passenger">+</button>
+            </div>
+          </div>
+          <p class="price" id="price">From 116 EUR</p>
+          <button class="btn btn-primary" type="button" id="search">Search crossings</button>
+          <p class="result" id="result" role="status"></p>
+        </div>
+      </div>
+
+      <div class="site-section">
+        <h3>Why sail with us</h3>
+        <ul class="perks">
+          <li>Up to 12 crossings a day in summer.</li>
+          <li>Pets travel with you on every route.</li>
+          <li>Free changes until 24 hours before departure.</li>
+        </ul>
+      </div>
+
+      <div class="site-section">
+        <h3 id="video-title">The crossing in two minutes</h3>
+        <!-- Original: the player is created at load; a hidden copy for desktop too -->
+        <div class="video" id="video-original" data-only="original"></div>
+        <div class="desktop-only" id="video-original-desktop" data-only="original"></div>
+        <!-- Improved: a facade; the player loads when someone asks for it -->
+        <div class="video" id="video-improved" data-only="improved" hidden>
+          <button class="facade" type="button" id="facade">
+            <svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="rgb(0 0 0 / .55)" stroke="#fff" stroke-width="2"/><path d="M22 17v20l16-10z" fill="#fff"/></svg>
+            Play video: the crossing in two minutes
+          </button>
+        </div>
+      </div>
+
+      <!-- The menu of the improved version, in the HTML from the start -->
+      <dialog id="menu" class="menu" closedby="any" aria-labelledby="menu-title">
+        <div class="menu-head">
+          <h2 id="menu-title">Main menu</h2>
+          <button class="btn" type="button" commandfor="menu" command="close" autofocus>Close menu</button>
+        </div>
+        <nav aria-label="Main">
+          <ul class="menu-list">
+            <li><h3><span class="menu-ico" aria-hidden="true"></span>Routes</h3><ul><li><a href="#">Northport to Bluecove</a></li><li><a href="#">Bluecove to Northport</a></li><li><a href="#">Island hopper</a></li><li><a href="#">All routes</a></li></ul></li>
+            <li><h3><span class="menu-ico" aria-hidden="true"></span>Timetables</h3><ul><li><a href="#">Today</a></li><li><a href="#">This week</a></li><li><a href="#">Summer season</a></li><li><a href="#">Winter season</a></li></ul></li>
+            <li><h3><span class="menu-ico" aria-hidden="true"></span>Offers</h3><ul><li><a href="#">Families</a></li><li><a href="#">Residents</a></li><li><a href="#">Groups</a></li><li><a href="#">Last minute</a></li></ul></li>
+            <li><h3><span class="menu-ico" aria-hidden="true"></span>Travel info</h3><ul><li><a href="#">Check-in</a></li><li><a href="#">Luggage</a></li><li><a href="#">Pets on board</a></li><li><a href="#">Accessibility</a></li></ul></li>
+            <li><h3><span class="menu-ico" aria-hidden="true"></span>Your booking</h3><ul><li><a href="#">Manage booking</a></li><li><a href="#">Change dates</a></li><li><a href="#">Invoices</a></li><li><a href="#">Refunds</a></li></ul></li>
+            <li><h3><span class="menu-ico" aria-hidden="true"></span>Help</h3><ul><li><a href="#">Contact</a></li><li><a href="#">Questions</a></li><li><a href="#">Port maps</a></li><li><a href="#">Travel alerts</a></li></ul></li>
+          </ul>
+        </nav>
+        <footer class="menu-foot">
+          <p>Need help? <a href="#">Call us</a></p>
+          <p>Language: <a href="#">English</a><a href="#">Catalan</a><a href="#">Spanish</a></p>
+        </footer>
+      </dialog>
+    </div>
+  </section>
+
+  <div class="side">
+    <div class="expl" id="story" aria-live="polite"></div>
+
+    <section class="frame" aria-labelledby="measure-label">
+      <h2 class="frame-label" id="measure-label">Interaction latency, measured with Event Timing</h2>
+      <div class="frame-body">
+        <h3 class="sub">Last interaction</h3>
+        <p class="last-label" id="last-label">No interaction measured yet. Use the page: open the main menu, add a passenger.</p>
+        <p class="big"><span class="big-value" id="last-total">-</span><span class="rating" id="last-rating"></span></p>
+        <div class="bar" id="last-bar" aria-hidden="true"></div>
+        <p class="row-detail" id="last-detail"></p>
+        <div class="legend" aria-hidden="true">
+          <span class="lg" style="--lg: var(--p-delay)">Input delay</span>
+          <span class="lg" style="--lg: var(--p-processing)">Processing</span>
+          <span class="lg" style="--lg: var(--p-presentation)">Presentation delay</span>
+        </div>
+        <p class="scale" id="scale">Scale: 0 to 250 ms. The vertical line marks 200 ms.</p>
+
+        <h3 class="sub">Worst so far, like INP</h3>
+        <ul class="worst" id="worst"></ul>
+        <p class="scale">INP thresholds: good up to 200 ms, needs improvement up to 500 ms, poor above 500 ms. Event Timing only reports interactions of 16 ms or more.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>Recent interactions</caption>
+            <thead><tr><th scope="col">Version</th><th scope="col">Interaction</th><th scope="col" class="num">Total</th><th scope="col" class="num">Input delay</th><th scope="col" class="num">Processing</th><th scope="col" class="num">Presentation</th></tr></thead>
+            <tbody id="history"></tbody>
+          </table>
+        </div>
+
+        <div class="actions">
+          <button class="btn" type="button" id="reset">Reset measurements</button>
+          <button class="btn" type="button" id="read">Read the result</button>
+        </div>
+        <p class="visually-hidden" id="announce" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="frame" aria-labelledby="load-label">
+      <h2 class="frame-label" id="load-label">What the page loads</h2>
+      <div class="frame-body"><ul class="load" id="load"></ul></div>
+    </section>
+
+    <details>
+      <summary>The code of this version</summary>
+      <pre><code id="code"></code></pre>
+    </details>
+  </div>
+</div>
+
+<p class="note">A fictional page that reproduces three findings of real traces. The costs are simulated with time, so they are the same on any computer: a component that renders the menu (80 ms), three tracking pixels (110 ms on the first click of a session, about 20 ms on each one after it, as in the real traces) and a video player (60 ms of script for each copy). Reset measurements also starts a new session.</p>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const SITE = $("site");
+
+// Simulated work: it takes the same time on any machine.
+function busy(ms) {
+  const end = performance.now() + ms;
+  while (performance.now() < end) {}
+}
+
+// ------------------------------------------------------------ The trackers
+// Three fictional pixels. The first event of a session is the expensive one:
+// that is when each pixel sets itself up.
+const TRACKERS = [
+  { name: "Social ads pixel", first: 60, each: 14 },
+  { name: "Ads conversion pixel", first: 40, each: 1 },
+  { name: "Tag manager", first: 10, each: 6 },
+].map((tracker) => ({
+  ...tracker,
+  ready: false,
+  send() {
+    busy(this.ready ? this.each : this.first);
+    this.ready = true;
+  },
+}));
+// Like real pixels, they listen to every click of the document; the
+// controls of this demo are not part of the page, so they skip those.
+TRACKERS.forEach((tracker) => {
+  tracker.listener = (event) => { if (event.composedPath().includes(SITE)) tracker.send(); };
+});
+const newSession = () => TRACKERS.forEach((tracker) => { tracker.ready = false; });
+
+// Improved: the page decides when the trackers get the event.
+const yieldToMain = () => globalThis.scheduler?.yield?.() ?? new Promise((resolve) => setTimeout(resolve, 0));
+async function reportClick() {
+  await yieldToMain();
+  for (const tracker of TRACKERS) tracker.send();
+}
+
+// --------------------------------------------------------- The booking card
+// The same visible work in both versions.
+let passengers = 2;
+let trip = "return";
+function renderBooking() {
+  $("pax").textContent = `${passengers} passenger${passengers === 1 ? "" : "s"}`;
+  $("price").textContent = `From ${passengers * (trip === "return" ? 58 : 32)} EUR`;
+}
+$("pax-minus").addEventListener("click", () => { passengers = Math.max(1, passengers - 1); renderBooking(); });
+$("pax-plus").addEventListener("click", () => { passengers = Math.min(9, passengers + 1); renderBooking(); });
+for (const button of document.querySelectorAll("[data-trip]")) {
+  button.addEventListener("click", () => {
+    trip = button.dataset.trip;
+    for (const other of document.querySelectorAll("[data-trip]")) other.setAttribute("aria-pressed", String(other === button));
+    renderBooking();
+  });
+}
+$("search").addEventListener("click", () => {
+  $("result").textContent = `3 crossings found for ${passengers} passenger${passengers === 1 ? "" : "s"}, ${trip === "return" ? "return" : "one way"}.`;
+});
+// The links of a fictional page go nowhere.
+SITE.addEventListener("click", (event) => {
+  if (event.target.closest('a[href="#"]')) event.preventDefault();
+});
+
+// ------------------------------------------------------- Original: the menu
+const MENU = [
+  ["Routes", ["Northport to Bluecove", "Bluecove to Northport", "Island hopper", "All routes"]],
+  ["Timetables", ["Today", "This week", "Summer season", "Winter season"]],
+  ["Offers", ["Families", "Residents", "Groups", "Last minute"]],
+  ["Travel info", ["Check-in", "Luggage", "Pets on board", "Accessibility"]],
+  ["Your booking", ["Manage booking", "Change dates", "Invoices", "Refunds"]],
+  ["Help", ["Contact", "Questions", "Port maps", "Travel alerts"]],
+];
+function h(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
+  node.append(...children);
+  return node;
+}
+// The component: the whole menu, created element by element.
+function buildMenu() {
+  const backdrop = h("div", { class: "menu-backdrop" });
+  const close = h("button", { class: "btn", type: "button" }, "Close menu");
+  const panel = h("div", { class: "menu", role: "dialog", "aria-modal": "true", "aria-labelledby": "original-menu-title" },
+    h("div", { class: "menu-head" }, h("h2", { id: "original-menu-title" }, "Main menu"), close),
+    h("nav", { "aria-label": "Main" },
+      h("ul", { class: "menu-list" }, ...MENU.map(([title, links]) =>
+        h("li", {},
+          h("h3", {}, h("span", { class: "menu-ico", "aria-hidden": "true" }), title),
+          h("ul", {}, ...links.map((text) => h("li", {}, h("a", { href: "#" }, text)))))))),
+    h("footer", { class: "menu-foot" },
+      h("p", {}, "Need help? ", h("a", { href: "#" }, "Call us")),
+      h("p", {}, "Language: ", h("a", { href: "#" }, "English"), h("a", { href: "#" }, "Catalan"), h("a", { href: "#" }, "Spanish"))));
+  return { backdrop, panel, close };
+}
+const ORIGINAL_MENU_SIZE = (({ panel }) => 2 + panel.querySelectorAll("*").length)(buildMenu());
+let originalMenu = null;
+function openOriginalMenu() {
+  const button = $("menu-button-original");
+  const { backdrop, panel, close } = buildMenu();
+  // The framework renders the component: about 80 ms of script.
+  busy(80);
+  const dismiss = () => closeOriginalMenu();
+  backdrop.addEventListener("click", dismiss);
+  close.addEventListener("click", dismiss);
+  panel.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      dismiss();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    // Keep the focus inside the menu
+    const focusable = [...panel.querySelectorAll("a, button")];
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  });
+  SITE.append(backdrop, panel);
+  document.documentElement.style.overflow = "hidden";
+  button.setAttribute("aria-expanded", "true");
+  originalMenu = { backdrop, panel };
+  close.focus();
+}
+function closeOriginalMenu({ restoreFocus = true } = {}) {
+  if (!originalMenu) return;
+  originalMenu.backdrop.remove();
+  originalMenu.panel.remove();
+  originalMenu = null;
+  document.documentElement.style.overflow = "";
+  const button = $("menu-button-original");
+  button.setAttribute("aria-expanded", "false");
+  if (restoreFocus) button.focus();
+}
+$("menu-button-original").addEventListener("click", openOriginalMenu);
+
+// -------------------------------------------------- Improved: the menu
+// Invoker Commands open and close the dialog. Where they are not supported,
+// one line of script does it.
+const menu = $("menu");
+if (!("commandForElement" in HTMLButtonElement.prototype)) {
+  $("menu-button-improved").addEventListener("click", () => menu.showModal());
+  menu.querySelector('[command="close"]').addEventListener("click", () => menu.close());
+}
+
+// --------------------------------------------------------- The video player
+// A stand-in for a video embed: a heavy document with its own script.
+function playerDocument(playing) {
+  const related = Array.from({ length: 40 }, (_, i) =>
+    `<li><span class="thumb"></span><span class="meta"><span class="t">Crossing diary, episode ${i + 1}</span><span class="d">${2 + (i % 5)}:${String((i * 7) % 60).padStart(2, "0")}</span><span class="v">${(i + 3) * 120} views</span></span></li>`).join("");
+  const chapters = Array.from({ length: 24 }, (_, i) => `<li><span>${i}:00</span> <span>Chapter ${i + 1}</span></li>`).join("");
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Video player (simulated)</title><style>
+body{margin:0;background:#0d1117;color:#e6edf3;font:13px system-ui,sans-serif;overflow:hidden}
+.stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(170deg,#1c2a3f,#0d1117 70%)}
+.stage p{margin:0}.stage .s{color:#8b949e}
+button{font:inherit;color:#0d1117;background:#e6edf3;border:0;border-radius:6px;padding:6px 12px;cursor:pointer}
+button:focus-visible{outline:2px solid #58a6ff;outline-offset:2px}
+.hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style></head><body><div class="stage"><p><strong>The crossing in two minutes</strong></p><p class="s">${playing ? "Playing (simulated, no video is loaded)" : "Simulated player"}</p><button type="button">${playing ? "Pause" : "Play"}</button></div>
+<div class="hidden"><ul>${chapters}</ul><ul>${related}</ul></div>
+<script>const t0=performance.now();const end=t0+60;while(performance.now()<end){}if(frameElement)frameElement.dataset.cost=Math.round(performance.now()-t0);<\/script></body></html>`;
+}
+function createPlayer(playing = false) {
+  const frame = document.createElement("iframe");
+  frame.title = "Video player: the crossing in two minutes";
+  frame.srcdoc = playerDocument(playing);
+  frame.addEventListener("load", renderLoad);
+  return frame;
+}
+$("facade").addEventListener("click", () => {
+  const frame = createPlayer(true);
+  frame.loading = "lazy";
+  $("video-improved").replaceChildren(frame);
+  frame.focus();
+});
+function resetFacade() {
+  $("video-improved").replaceChildren(facadeButton);
+}
+const facadeButton = $("facade");
+
+// ------------------------------------------------------------- Versions
+const VERSIONS = {
+  original: {
+    name: "Original",
+    tone: "t-warn",
+    story: () => `<strong>Original, like the real site.</strong> The main menu is built by a JavaScript component on every click (${ORIGINAL_MENU_SIZE} elements and about 80 ms of rendering) and removed when it closes. Three tracking pixels listen to every click on their own, inside the interaction. And the video player is created at load, twice: the copy for desktop stays hidden, but it loads and runs all the same.`,
+    code: `// The menu: a component builds it on every click
+menuButton.addEventListener("click", () => {
+  const menu = buildMenu(); // about 90 elements + 80 ms of rendering
+  page.append(menu);
+  trapFocus(menu); // focus, Escape and scroll lock by hand
+});
+
+// Each pixel listens to every click on its own
+document.addEventListener("click", socialPixel);
+document.addEventListener("click", adsPixel);
+document.addEventListener("click", tagManager);
+
+// The video: two players at load, one of them hidden
+mobileSlot.append(createPlayer());
+desktopSlot.append(createPlayer()); // display: none`,
+    mount() {
+      for (const tracker of TRACKERS) document.addEventListener("click", tracker.listener);
+      $("video-original").replaceChildren(createPlayer());
+      $("video-original-desktop").replaceChildren(createPlayer());
+    },
+    unmount() {
+      closeOriginalMenu({ restoreFocus: false });
+      for (const tracker of TRACKERS) document.removeEventListener("click", tracker.listener);
+      $("video-original").replaceChildren();
+      $("video-original-desktop").replaceChildren();
+    },
+  },
+  improved: {
+    name: "Improved",
+    tone: "t-ok",
+    story: () => `<strong>Improved, with the platform.</strong> The menu is a <code>&lt;dialog&gt;</code> in the HTML from the start, opened by its button with Invoker Commands (<code>commandfor</code> and <code>command="show-modal"</code>): no script in the click. The browser handles the focus, Escape and the backdrop, and <code>html:has(#menu[open])</code> locks the scroll. The trackers no longer listen on their own: the click does what the user sees first, yields to the main thread and then sends the event. The video is a facade: the player loads when someone presses Play, and there is no hidden copy.`,
+    code: `<button commandfor="menu" command="show-modal">Main menu</button>
+<dialog id="menu" closedby="any" aria-labelledby="menu-title">...</dialog>
+
+html:has(#menu[open]) { overflow: hidden; }
+
+// Only where commandfor is not supported
+menuButton.onclick = () => menu.showModal();
+
+// One listener: what the user sees first, the trackers after
+const yieldToMain = () =>
+  globalThis.scheduler?.yield?.() ?? new Promise((r) => setTimeout(r, 0));
+page.addEventListener("click", async () => {
+  await yieldToMain();
+  for (const tracker of trackers) tracker.send();
+});
+
+// The video: a facade button; the player loads on Play
+facade.onclick = () => facade.replaceWith(createPlayer());`,
+    mount() {
+      SITE.addEventListener("click", reportClick);
+    },
+    unmount() {
+      if (menu.open) menu.close();
+      SITE.removeEventListener("click", reportClick);
+      resetFacade();
+    },
+  },
+};
+
+let version = null;
+function setVersion(next) {
+  if (next === version) return;
+  if (version) VERSIONS[version].unmount();
+  version = next;
+  newSession();
+  for (const node of SITE.querySelectorAll("[data-only]")) node.hidden = node.dataset.only !== version;
+  for (const tab of $("tabs").children) tab.setAttribute("aria-pressed", String(tab.dataset.version === version));
+  VERSIONS[version].mount();
+  const v = VERSIONS[version];
+  $("story").className = `expl ${v.tone}`;
+  $("story").innerHTML = v.story();
+  $("code").textContent = v.code;
+  renderLoad();
+}
+$("tabs").addEventListener("click", (event) => {
+  const tab = event.target.closest(".tab");
+  if (tab) setVersion(tab.dataset.version);
+});
+
+// What the page loads: players, their elements and their script time.
+function renderLoad() {
+  const frames = [...SITE.querySelectorAll("iframe")];
+  const hidden = frames.filter((frame) => !frame.checkVisibility()).length;
+  const elements = frames.reduce((total, frame) => total + (frame.contentDocument?.querySelectorAll("*").length ?? 0), 0);
+  const cost = frames.reduce((total, frame) => total + Number(frame.dataset.cost ?? 0), 0);
+  const items = frames.length
+    ? [
+      `Video players: ${frames.length}${hidden ? `, ${hidden} of them hidden` : ""}.`,
+      `Elements inside them: ${elements.toLocaleString("en")}.`,
+      `Main thread time of their script: ${cost} ms.`,
+    ]
+    : ["Video players: none until someone presses Play.", "Elements inside them: 0.", "Main thread time of their script: 0 ms."];
+  $("load").innerHTML = items.map((item) => `<li>${item}</li>`).join("");
+}
+
+// ----------------------------------------------------- The measurements
+// Every interaction with the page (not with the controls of the demo) gets a
+// record. Event Timing fills it in: the entries of an interaction share its
+// events, found by their timeStamp, which is the entry's startTime.
+const RATINGS = [
+  [200, "ic-ok", "good, 200 ms or less"],
+  [500, "ic-warn", "needs improvement, over 200 ms"],
+  [Infinity, "ic-bad", "poor, over 500 ms"],
+];
+const rating = (ms) => RATINGS.find(([limit]) => ms <= limit);
+let records = [];
+let current = null;
+const ACTIVATION_KEYS = new Set(["Enter", " ", "Escape"]);
+
+function describe(target, event) {
+  if (event.type === "keydown" && !ACTIVATION_KEYS.has(event.key)) return `key ${event.key}`;
+  if (event.type === "keydown" && event.key === "Escape") return target.closest(".menu") ? "Close menu (key Escape)" : "key Escape";
+  const node = target.closest?.("button, a, dialog, [role=dialog]") ?? target;
+  if (node.matches?.(".menu-backdrop")) return "Backdrop of the menu (click)";
+  if (node.matches?.("dialog, [role=dialog]")) return event.type === "keydown" ? `${event.key === " " ? "Space" : event.key} in the menu (key)` : "The menu or its backdrop (click)";
+  const name = (node.getAttribute?.("aria-label") || node.textContent || "").trim().replace(/\s+/g, " ");
+  const how = event.type === "keydown" ? `key ${event.key === " " ? "Space" : event.key}` : "click";
+  return `${name.slice(0, 40)} (${how})`;
+}
+
+for (const type of ["pointerdown", "pointerup", "keydown", "keyup", "click"]) {
+  SITE.addEventListener(type, (event) => {
+    const starts = type === "pointerdown" || type === "keydown" || !current || event.timeStamp - current.start > 1000;
+    if (starts) {
+      if (type === "keydown" && event.repeat) return;
+      current = {
+        n: records.length + 1,
+        version,
+        label: describe(event.target, event),
+        quiet: type === "keydown" && !ACTIVATION_KEYS.has(event.key),
+        start: event.timeStamp,
+        stamps: [],
+        entries: [],
+        done: false,
+      };
+      const record = current;
+      records.push(record);
+      setTimeout(() => {
+        record.done = true;
+        if (!record.entries.length && !record.quiet) render(record);
+      }, 1000);
+    }
+    current.stamps.push(event.timeStamp);
+  }, true);
+}
+
+function measure(record) {
+  const start = Math.min(...record.entries.map((e) => e.startTime));
+  const total = Math.max(...record.entries.map((e) => e.duration));
+  const processingStart = Math.min(...record.entries.map((e) => e.processingStart));
+  const processingEnd = Math.max(...record.entries.map((e) => e.processingEnd));
+  const delay = Math.max(0, processingStart - start);
+  const processing = Math.max(0, processingEnd - processingStart);
+  return { total, delay, processing, presentation: Math.max(0, total - delay - processing) };
+}
+
+new PerformanceObserver((list) => {
+  let changed = null;
+  for (const entry of list.getEntries()) {
+    if (!entry.interactionId) continue;
+    const record = records.findLast((r) => r.stamps.some((stamp) => Math.abs(stamp - entry.startTime) < 1));
+    if (!record) continue;
+    record.entries.push(entry);
+    changed = record;
+  }
+  if (changed) render(changed);
+}).observe({ type: "event", durationThreshold: 16, buffered: true });
+
+const ms = (value) => `${Math.round(value)} ms`;
+// Keys that only move the focus (Tab, arrows) are not shown: they are not
+// what this demo is about.
+const shown = () => records.filter((r) => !r.quiet && (r.entries.length || r.done));
+
+function render(record) {
+  if (record) {
+    const v = VERSIONS[record.version].name;
+    $("last-label").textContent = `${record.label}, ${v} version`;
+    $("last-bar").replaceChildren();
+    if (record.entries.length) {
+      const m = measure(record);
+      const [, icon, text] = rating(m.total);
+      const max = Math.max(250, m.total);
+      $("last-total").textContent = ms(m.total);
+      $("last-rating").innerHTML = `<span class="ic ${icon}" aria-hidden="true"></span>${text}`;
+      $("last-bar").innerHTML = [["delay", m.delay], ["processing", m.processing], ["presentation", m.presentation]]
+        .map(([phase, value]) => `<span class="seg" style="--seg: var(--p-${phase}); width: ${(value / max) * 100}%"></span>`).join("") +
+        `<span class="tick" style="left: ${(200 / max) * 100}%"></span>`;
+      $("last-detail").textContent = `Input delay ${ms(m.delay)}, processing ${ms(m.processing)}, presentation delay ${ms(m.presentation)}.`;
+      $("scale").textContent = `Scale: 0 to ${Math.round(max)} ms. The vertical line marks 200 ms.`;
+    } else {
+      $("last-total").textContent = "under 16 ms";
+      $("last-rating").innerHTML = `<span class="ic ic-ok" aria-hidden="true"></span>good`;
+      $("last-detail").textContent = "Too fast to be reported: Event Timing only reports interactions of 16 ms or more.";
+    }
+  }
+  renderWorst();
+  renderHistory();
+  scheduleAnnouncement();
+}
+
+function worstOf(name) {
+  const list = shown().filter((r) => r.version === name);
+  if (!list.length) return null;
+  const measured = list.filter((r) => r.entries.length).map((r) => ({ r, m: measure(r) }));
+  if (!measured.length) return { text: "under 16 ms", ms: 0, count: list.length };
+  const worst = measured.reduce((a, b) => (b.m.total > a.m.total ? b : a));
+  return { text: ms(worst.m.total), ms: worst.m.total, label: worst.r.label, count: list.length };
+}
+
+function renderWorst() {
+  $("worst").innerHTML = Object.entries(VERSIONS).map(([key, v]) => {
+    const w = worstOf(key);
+    if (!w) return `<li><strong>${v.name}:</strong> no interactions yet.</li>`;
+    const [, icon, text] = rating(w.ms);
+    return `<li><strong>${v.name}:</strong> <span class="ic ${icon}" aria-hidden="true"></span>${w.text}, ${text}${w.label ? `, ${escapeHtml(w.label)}` : ""} (${w.count} interaction${w.count === 1 ? "" : "s"}).</li>`;
+  }).join("");
+}
+
+function renderHistory() {
+  $("history").innerHTML = shown().slice(-6).reverse().map((r) => {
+    const cells = r.entries.length
+      ? (({ total, delay, processing, presentation }) => [total, delay, processing, presentation].map((x) => `<td class="num">${ms(x)}</td>`).join(""))(measure(r))
+      : `<td class="num">under 16 ms</td><td class="num">-</td><td class="num">-</td><td class="num">-</td>`;
+    return `<tr><td>${VERSIONS[r.version].name}</td><td>${escapeHtml(r.label)}</td>${cells}</tr>`;
+  }).join("") || `<tr><td colspan="6">None yet.</td></tr>`;
+}
+
+function escapeHtml(text) {
+  return text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+}
+
+// Announcements: one short sentence, two seconds after the last
+// measurement, and on request with the "Read the result" button.
+let announceTimer = null;
+function summary() {
+  const last = shown().at(-1);
+  if (!last) return "No interaction measured yet.";
+  const total = last.entries.length ? measure(last).total : 0;
+  const lastText = last.entries.length ? `${Math.round(total)} milliseconds, ${rating(total)[2]}` : "under 16 milliseconds";
+  const worst = Object.entries(VERSIONS).map(([key, v]) => {
+    const w = worstOf(key);
+    return w ? `${v.name} ${w.text.replace("ms", "milliseconds")}` : null;
+  }).filter(Boolean).join(", ");
+  return `Last interaction, ${last.label}, ${VERSIONS[last.version].name}: ${lastText}. Worst so far: ${worst}.`;
+}
+function announce(text) {
+  $("announce").textContent = "";
+  requestAnimationFrame(() => { $("announce").textContent = text; });
+}
+function scheduleAnnouncement() {
+  clearTimeout(announceTimer);
+  announceTimer = setTimeout(() => announce(summary()), 2000);
+}
+$("read").addEventListener("click", () => {
+  clearTimeout(announceTimer);
+  announce(summary());
+});
+$("reset").addEventListener("click", () => {
+  records = [];
+  current = null;
+  newSession();
+  clearTimeout(announceTimer);
+  $("last-label").textContent = "No interaction measured yet. Use the page: open the main menu, add a passenger.";
+  $("last-total").textContent = "-";
+  $("last-rating").textContent = "";
+  $("last-bar").replaceChildren();
+  $("last-detail").textContent = "";
+  $("scale").textContent = "Scale: 0 to 250 ms. The vertical line marks 200 ms.";
+  renderWorst();
+  renderHistory();
+  announce("Measurements reset. A new session starts.");
+});
+
+renderBooking();
+setVersion("original");
+renderWorst();
+renderHistory();
+
+// Theme
+// The page that embeds the demo (the deck) sets its theme: ?theme= when it
+// opens it, and a message when it changes. Otherwise, the site's stored one.
+let pageTheme = new URLSearchParams(location.search).get("theme");
+function applyTheme() {
+  // The site stores "light", "dark" or "system"; anything but light or dark follows the OS
+  let stored = pageTheme;
+  if (!stored) try { stored = localStorage.getItem("theme"); } catch {}
+  const os = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", stored === "light" || stored === "dark" ? stored : os);
+}
+applyTheme();
+addEventListener("storage", (e) => { if (e.key === "theme") applyTheme(); });
+addEventListener("message", (e) => {
+  if (e.source !== window.parent || typeof e.data?.theme !== "string") return;
+  pageTheme = e.data.theme;
+  applyTheme();
+});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
+
+// Height
+function notifyHeight() { window.parent.postMessage({ demoHeight: document.body.offsetHeight }, "*"); }
+new ResizeObserver(notifyHeight).observe(document.body);
+</script>
+</body>
+</html>

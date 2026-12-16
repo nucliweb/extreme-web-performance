@@ -376,7 +376,15 @@ test('the cases of the Modern block go by metric: INP, then LCP and the load, th
 test('Modern Web Guidance closes the Modern block: what it is in three steps, the install line for Antigravity, then the warning about agents that measure', async () => {
   const at = (id) => order().indexOf(id);
   assert.ok(at('mwg') > at('youtube-embed'), 'after the cases');
-  assert.equal(at('papercuts'), at('mwg') + 1);
+  assert.equal(at('mwg-demo'), at('mwg') + 1);
+  assert.equal(at('papercuts'), at('mwg-demo') + 1);
+  // The live demo: three steps, the prompt, and the test page as plan B.
+  const demo = await slideHtml('mwg-demo');
+  assert.match(demo, /data-section="modern"/);
+  assert.equal((demo.match(/<li class="source-card"/g) ?? []).length, 3);
+  assert.match(demo, /<pre class="code-block mwg-prompt"><code lang="en">Improve the INP/);
+  assert.match(demo, /<div class="demo" data-demo-url="\.\.\/demos\/patient\.html" data-demo-interactive>/);
+  assert.match(demo, /<a class="demo-link" href="\.\.\/demos\/patient\.html">/);
   assert.equal(at('method'), at('papercuts') + 1, 'right before the closing');
   const slide = await slideHtml('mwg');
   assert.match(slide, /data-section="modern"/);

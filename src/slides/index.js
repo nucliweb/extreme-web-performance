@@ -28,6 +28,7 @@ import lcpImage from './lcp-image.js';
 import youtubeEmbed from './youtube-embed.js';
 import clsReserve from './cls-reserve.js';
 import mwg from './mwg.js';
+import mwgDemo from './mwg-demo.js';
 import papercuts from './papercuts.js';
 import { method, adoption, thanks } from './closing.js';
 
@@ -66,6 +67,7 @@ export const slides = [
   youtubeEmbed,
   clsReserve,
   mwg,
+  mwgDemo,
   papercuts,
   // Closing
   method,

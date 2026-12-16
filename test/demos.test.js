@@ -48,3 +48,27 @@ test('demo choices are toggle buttons in labelled groups, and changes are announ
 test('demos have no em dash and no emoji', async () => {
   for (const name of demos) assert.doesNotMatch(await read(name), FORBIDDEN, name);
 });
+
+test('the patient demo shows the same page in an original and an improved version', async () => {
+  assert.ok(demos.includes('patient.html'));
+  const html = await read('patient.html');
+  assert.match(html, /data-version="original"/);
+  assert.match(html, /data-version="improved"/);
+  assert.match(html, /<dialog id="menu"/, 'improved: the menu is in the HTML');
+  assert.match(html, /commandfor="menu" command="show-modal"/, 'improved: Invoker Commands open it');
+  assert.match(html, /html:has\(#menu\[open\]\) \{ overflow: hidden; \}/, 'improved: scroll lock without script');
+  assert.match(html, /scheduler\?\.yield/, 'improved: the trackers wait for a yield');
+  assert.match(html, /type: "event", durationThreshold: 16/, 'measures interactions with Event Timing');
+});
+
+// The page a coding agent fixes on stage: the original version only, with
+// no hint of the fix and no forbidden characters.
+test('the patient page has the problems and no hint of the fix', async () => {
+  const html = await readFile(new URL('../patient/index.html', import.meta.url), 'utf8');
+  assert.doesNotMatch(html, FORBIDDEN);
+  assert.doesNotMatch(html, /<script[^>]+\bsrc=|\b(fetch|XMLHttpRequest|import)\s*\(/, 'loads nothing');
+  assert.match(html, /document\.addEventListener\("click"/, 'trackers listen to every click');
+  for (const hint of ['<dialog', 'showModal', 'commandfor', 'popover', 'scheduler', 'yield', 'requestIdleCallback', 'loading="lazy"', 'facade', 'IntersectionObserver', ':has(']) {
+    assert.ok(!html.includes(hint), `no hint of the fix: ${hint}`);
+  }
+});

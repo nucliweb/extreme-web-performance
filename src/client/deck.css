@@ -1088,6 +1088,7 @@ button:disabled { opacity: 0.5; cursor: default; }
 /* ------------------------------------------------- Modern Web Guidance */
 
 .mwg-install { font-size: 0.7em; }
+.mwg-prompt { font-size: 0.8em; }
 .papercuts-why { display: flex; flex-direction: column; gap: 0.8em; }
 .papercuts-why h3 { margin: 0; font-size: 1.1em; }
 .papercuts-quote {
