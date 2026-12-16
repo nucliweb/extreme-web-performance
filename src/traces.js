@@ -53,10 +53,16 @@ export const finder = ({ traceEvents: events }) => {
     return found('r', match.index, match.event.ts);
   };
 
+  // A request lasts until its resource finishes (finishTime, on the clock of
+  // the trace in seconds), as DevTools draws it; without a finish, it is the
+  // moment it was sent.
   const request = (url) => {
     const match = named('ResourceSendRequest').find(({ event }) => url.test(event.args?.data?.url ?? ''));
     if (!match) throw new Error(`No request matches ${url}`);
-    return found('s', match.index, match.event.ts);
+    const id = match.event.args.data.requestId;
+    const finish = named('ResourceFinish').find(({ event }) => event.args?.data?.requestId === id)?.event;
+    const end = finish ? (finish.args.data.finishTime ? Math.round(finish.args.data.finishTime * 1e6) : finish.ts) : match.event.ts;
+    return found('s', match.index, match.event.ts, end);
   };
 
   // An interaction is the events that share an interactionId; it lasts as

@@ -51,6 +51,12 @@ test('finds the navigation, the first byte of the document and the last LCP cand
   assert.deepEqual(find.lcp(), { key: 'r-7', start: 1_200_000, end: 1_200_000 });
 });
 
+test('a request ends when its resource finishes, as DevTools draws it, and at its start when the trace has no finish', () => {
+  const finish = { name: 'ResourceFinish', ph: 'I', ts: 700_000, args: { data: { requestId: 'CSS', finishTime: 0.65 } } };
+  const find = finder({ traceEvents: [...loadEvents(), finish] });
+  assert.deepEqual(find.request(/fonts\.example\/css/), { key: 's-5', start: 320_000, end: 650_000 });
+});
+
 test('finds a request by its URL, keyed as DevTools keys a network request', () => {
   const find = finder({ traceEvents: loadEvents() });
   assert.deepEqual(find.request(/fonts\.example\/css/), { key: 's-5', start: 320_000, end: 320_000 });

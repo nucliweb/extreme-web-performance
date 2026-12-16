@@ -171,7 +171,7 @@ test('the CrUX slide sits between lab and field and Why Trasmed, and links every
 
 test('the Extrem block starts with DevTools: how to record, the load and one interaction, right after its section slide, then Perfetto: what it is, the same trace, when to use each tool, and who blocks the main thread of Balearia, then back to DevTools for the evidence on YouTube', async () => {
   const extrem = order().indexOf('extrem');
-  const ids = ['record-trace', 'trace-load', 'trace-interaction', 'what-is-perfetto', 'trace-perfetto', 'devtools-vs-perfetto', 'third-party-blocking', 'back-to-devtools', 'youtube-network', 'youtube-layers'];
+  const ids = ['record-trace', 'trace-load', 'trace-cls', 'trace-interaction', 'what-is-perfetto', 'trace-perfetto', 'devtools-vs-perfetto', 'third-party-blocking', 'back-to-devtools', 'youtube-network', 'youtube-layers'];
   assert.deepEqual(order().slice(extrem + 1, extrem + 1 + ids.length), ids);
   for (const id of ids) {
     assert.match(await slideHtml(id), /data-section="extrem"/, id);
@@ -184,7 +184,7 @@ test('every trace demo has a screenshot with a text alternative, an open button 
   const ids = [...html.matchAll(/<section class="slide[^"]*" id="([^"]+)"[\s\S]*?<\/section>/g)]
     .filter(([section]) => section.includes('class="demo" data-trace='))
     .map(([, id]) => id);
-  assert.deepEqual(ids, ['trace-load', 'trace-interaction', 'trace-perfetto', 'third-party-blocking']);
+  assert.deepEqual(ids, ['trace-load', 'trace-cls', 'trace-interaction', 'trace-perfetto', 'third-party-blocking']);
   for (const [, trace, body] of demos) {
     // Annotated traces are one per language; a trace that only Perfetto opens is the same in every language.
     assert.match(trace, /^\.\.\/traces\/[\w-]+(\.ca)?\.json\.gz$/, `the trace of the language: ${trace}`);
@@ -390,11 +390,20 @@ test('the closing comes last, outside any pillar: the method, the adoption crite
   assert.match(thanks, /github\.com\/nucliweb\/extreme-web-performance/);
 });
 
+test('the layout shift of Trasmed is the same trace as its load, published under its own name, with the score and the script before it', async () => {
+  const slide = await slideHtml('trace-cls');
+  assert.match(slide, /data-trace="\.\.\/traces\/trasmed-cls\.ca\.json\.gz"/);
+  assert.ok(await exists('ca/../traces/trasmed-cls.ca.json.gz'), 'the annotated trace of the shift');
+  assert.ok(await exists('ca/../traces/trasmed-home.ca.json.gz'), 'and the one of the load, apart');
+  const facts = slide.match(/<ul class="phases"[\s\S]*?<\/ul>/)?.[0];
+  for (const value of ['0,24', '94 px', '229 ms']) assert.ok(facts?.includes(value), value);
+});
+
 test('each language gets its traces annotated in its language, zoomed in, and the source traces are not published', async () => {
   const published = await readdir(join(out, 'traces'));
   for (const slide of slides.filter((slide) => slide.trace?.annotations)) {
     for (const lang of built.languages) {
-      const name = slide.trace.source.replace(/\.json\.gz$/, `.${lang}.json.gz`);
+      const name = (slide.trace.name ?? slide.trace.source).replace(/\.json\.gz$/, `.${lang}.json.gz`);
       assert.ok(published.includes(name), name);
       const { modifications } = readTrace(await readFile(join(out, 'traces', name))).metadata;
       const labels = [...modifications.annotations.entryLabels, ...modifications.annotations.labelledTimeRanges].map((a) => a.label);

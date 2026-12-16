@@ -42,7 +42,7 @@ const writeTraces = async (outDir, languages) => {
         ranges: ranges.map((range) => ({ start: range.start, end: range.end, label: label(range) })),
         links,
       });
-      await writeFile(join(outDir, 'traces', annotatedTraceName(slide.trace.source, lang)), writeTrace(annotated));
+      await writeFile(join(outDir, 'traces', annotatedTraceName(slide.trace.name ?? slide.trace.source, lang)), writeTrace(annotated));
     }
   }
 };

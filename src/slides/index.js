@@ -12,6 +12,7 @@ import cruxInPractice from './crux-in-practice.js';
 import whyTrasmed from './why-trasmed.js';
 import recordTrace from './record-trace.js';
 import traceLoad from './trace-load.js';
+import traceCls from './trace-cls.js';
 import traceInteraction from './trace-interaction.js';
 import whatIsPerfetto from './what-is-perfetto.js';
 import tracePerfetto from './trace-perfetto.js';
@@ -45,6 +46,7 @@ export const slides = [
   extrem,
   recordTrace,
   traceLoad,
+  traceCls,
   traceInteraction,
   whatIsPerfetto,
   tracePerfetto,
