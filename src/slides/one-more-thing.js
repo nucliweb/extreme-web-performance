@@ -83,14 +83,14 @@ export const androidWhy = {
     ca: {
       title: 'Per què un mòbil de veritat',
       reasons: {
-        cpu: { title: 'La CPU de veritat', summary: 'Sense multiplicar per quatre: el processador, la memòria i la temperatura del mòbil.' },
+        cpu: { title: 'La CPU de veritat', summary: "No la del portàtil alentida quatre vegades: el processador, la memòria i la temperatura del mòbil." },
         processes: { title: "Els processos d'Android", summary: 'Els iframes d\'altres llocs poden compartir procés amb la pàgina, com a Baleària.' },
         input: { title: 'Les interaccions i la xarxa', summary: 'Clics, scroll i teclat del mòbil, amb la seva ràdio i la seva xarxa.' },
         tools: { title: 'Les mateixes eines', summary: 'El panell Performance per a una traça, i Perfetto per gravar tot el sistema.' },
       },
       takeaway: "L'emulació és per anar de pressa; el mòbil, per confirmar-ho.",
       notes: [
-        "Per què val la pena? Perquè l'emulació és una aproximació. Multiplicar per quatre la CPU del portàtil no és el processador d'un mòbil, que té menys memòria, s'escalfa i comparteix la CPU amb altres aplicacions.",
+        "Per què val la pena? Perquè l'emulació és una aproximació. Alentir quatre vegades la CPU del portàtil no la converteix en el processador d'un mòbil, que té menys memòria, s'escalfa i comparteix la CPU amb altres aplicacions.",
         "Perquè Android aïlla els llocs d'una altra manera: en un mòbil, els iframes d'altres llocs sovint comparteixen procés amb la pàgina, com hem vist a la traça de Baleària amb YouTube. A Chrome d'escriptori, cada un aniria al seu procés.",
         "Perquè les interaccions i la xarxa són les reals: els clics, el scroll i el teclat del mòbil, i la seva ràdio.",
         "I perquè no cal aprendre res de nou: és el mateix panell Performance, i si volem anar més avall, Perfetto pot gravar tot el sistema del mòbil des del navegador, per WebUSB. Un consell: feu-ho amb un mòbil semblant al dels vostres usuaris; un Pixel 8a és més ràpid que molts dels mòbils que surten a les dades de camp.",
