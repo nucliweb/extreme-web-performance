@@ -5,7 +5,7 @@ import { DEFAULT_SITE_URL } from '../config.js';
 // the questions to ask before adopting a platform feature, and the thanks.
 
 // Cards one per step, each announced by its heading and summary.
-const stepCards = (ids, items) => html`
+export const stepCards = (ids, items) => html`
   <ol class="source-cards closing-steps" data-build="cumulative">
     ${ids.map((id, i) => html`
     <li class="source-card" data-step-id="${id}">

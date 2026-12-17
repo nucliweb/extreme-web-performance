@@ -31,6 +31,7 @@ import mwg from './mwg.js';
 import mwgDemo from './mwg-demo.js';
 import papercuts from './papercuts.js';
 import { method, adoption, thanks } from './closing.js';
+import { oneMoreThing, androidUsb, androidWhy } from './one-more-thing.js';
 
 export const slides = [
   // Opening
@@ -72,5 +73,8 @@ export const slides = [
   // Closing
   method,
   adoption,
+  oneMoreThing,
+  androidUsb,
+  androidWhy,
   thanks,
 ];

@@ -1,0 +1,101 @@
+import { html } from '../html.js';
+import { stepCards } from './closing.js';
+
+// One more thing, before the thanks: how to debug a real Android phone over
+// USB, after a whole talk of emulated phones. The steps and the screenshot
+// were checked on a Pixel 8a with Android 17 and Chrome 159 (17 December
+// 2026), whose system is in English, so the menus keep their English names.
+// The adb server and chrome://inspect compete for the USB connection.
+
+export const oneMoreThing = {
+  id: 'one-more-thing',
+  section: 'closing',
+  kind: 'statement',
+  render: ({ t }) => html`
+    <h2 class="statement-title" lang="en">${t.title}</h2>
+  `,
+  text: {
+    ca: {
+      title: 'One more thing…',
+      notes: [
+        "Una cosa més abans d'acabar. Durant tota la xerrada hem mesurat amb un mòbil emulat: la CPU quatre vegades més lenta i una xarxa 4G lenta, des del portàtil. És ràpid i reproduïble, però és una aproximació. Les dades de camp surten de mòbils de veritat, i connectar-ne un al portàtil per depurar-lo és més fàcil del que sembla.",
+      ],
+    },
+  },
+};
+
+const USB_STEPS = ['options', 'usb', 'allow', 'inspect'];
+
+export const androidUsb = {
+  id: 'android-usb',
+  section: 'closing',
+  render: ({ t }) => html`
+    <h2>${t.title}</h2>
+    <div class="phone-layout">
+      <figure class="phone-figure">
+        <picture>
+          <source type="image/avif" srcset="../assets/android-usb-debugging.avif">
+          <img class="phone-shot" src="../assets/android-usb-debugging.webp" width="1080" height="1170" loading="lazy" decoding="async" alt="${t.alt}">
+        </picture>
+        <figcaption>${t.caption}</figcaption>
+      </figure>
+      <div class="phone-steps">
+        ${stepCards(USB_STEPS, t.steps)}
+        <p class="patient-status">${t.tipBefore} <code>adb kill-server</code> ${t.tipAfter}</p>
+      </div>
+    </div>
+  `,
+  text: {
+    ca: {
+      title: 'Un Android de veritat, per USB',
+      alt: "Pantalla Developer options d'un Pixel 8a amb Android 17, en mode fosc. L'interruptor «Use developer options» està activat. A l'apartat Debugging, «USB debugging», amb el text «Debug mode when USB is connected», està activat; a sota, «Wireless debugging» està desactivat, i després hi ha «Revoke adb debugging authorisations».",
+      caption: 'Pixel 8a amb Android 17: Settings › System › Developer options.',
+      steps: {
+        options: { title: 'Opcions per a desenvolupadors', summary: 'Settings › About phone: prem set vegades «Build number».' },
+        usb: { title: 'Depuració per USB', summary: 'Settings › System › Developer options: activa «USB debugging».' },
+        allow: { title: 'Connecta i autoritza', summary: 'Amb el cable, el mòbil pregunta «Allow USB debugging?» per a aquest ordinador.' },
+        inspect: { title: 'chrome://inspect', summary: "Al Chrome de l'ordinador surt el mòbil amb les seves pestanyes; «inspect» obre les DevTools." },
+      },
+      tipBefore: "Si l'eina adb és en marxa, pot ocupar l'USB:",
+      tipAfter: "abans d'obrir chrome://inspect. I sense cable, «Wireless debugging», al mateix menú.",
+      notes: [
+        "Quatre passos, comprovats amb el Pixel 8a que porto, amb Android 17; el sistema està en anglès, i per això els menús surten en anglès. Primer, activar les opcions per a desenvolupadors: a la informació del telèfon, es prem set vegades el número de compilació. Sembla un truc, però fa anys que és així.",
+        "Segon, a les opcions per a desenvolupadors, activar la depuració per USB. Al mateix menú hi ha la depuració sense fil, per si no tenim cable.",
+        "Tercer, connectar el cable. El primer cop, el mòbil pregunta si permetem la depuració des d'aquest ordinador, amb l'empremta de la seva clau. Acceptem, i si volem, que ho recordi.",
+        "I quart, al Chrome de l'ordinador, chrome://inspect. Hi surt el mòbil, amb les pestanyes obertes del seu Chrome. El botó inspect obre unes DevTools connectades a aquella pestanya: el panell Performance grava amb la CPU i la xarxa del mòbil, sense emular res. Ho veiem en directe.",
+        "Un detall que fa perdre temps: si teniu l'eina adb en marxa, per exemple la d'Android Studio, pot ocupar la connexió USB, i Chrome no veu el mòbil. Amb adb kill-server es resol.",
+      ],
+    },
+  },
+};
+
+const REASONS = ['cpu', 'processes', 'input', 'tools'];
+
+export const androidWhy = {
+  id: 'android-why',
+  section: 'closing',
+  render: ({ t }) => html`
+    <h2>${t.title}</h2>
+    ${stepCards(REASONS, t.reasons)}
+    <p class="takeaway">${t.takeaway}</p>
+  `,
+  text: {
+    ca: {
+      title: 'Per què un mòbil de veritat',
+      reasons: {
+        cpu: { title: 'La CPU de veritat', summary: 'Sense multiplicar per quatre: el processador, la memòria i la temperatura del mòbil.' },
+        processes: { title: "Els processos d'Android", summary: 'Els iframes d\'altres llocs poden compartir procés amb la pàgina, com a Baleària.' },
+        input: { title: 'Les interaccions i la xarxa', summary: 'Clics, scroll i teclat del mòbil, amb la seva ràdio i la seva xarxa.' },
+        tools: { title: 'Les mateixes eines', summary: 'El panell Performance per a una traça, i Perfetto per gravar tot el sistema.' },
+      },
+      takeaway: "L'emulació és per anar de pressa; el mòbil, per confirmar-ho.",
+      notes: [
+        "Per què val la pena? Perquè l'emulació és una aproximació. Multiplicar per quatre la CPU del portàtil no és el processador d'un mòbil, que té menys memòria, s'escalfa i comparteix la CPU amb altres aplicacions.",
+        "Perquè Android aïlla els llocs d'una altra manera: en un mòbil, els iframes d'altres llocs sovint comparteixen procés amb la pàgina, com hem vist a la traça de Baleària amb YouTube. A Chrome d'escriptori, cada un aniria al seu procés.",
+        "Perquè les interaccions i la xarxa són les reals: els clics, el scroll i el teclat del mòbil, i la seva ràdio.",
+        "I perquè no cal aprendre res de nou: és el mateix panell Performance, i si volem anar més avall, Perfetto pot gravar tot el sistema del mòbil des del navegador, per WebUSB. Un consell: feu-ho amb un mòbil semblant al dels vostres usuaris; un Pixel 8a és més ràpid que molts dels mòbils que surten a les dades de camp.",
+        "L'emulació és per anar de pressa; el mòbil, per confirmar-ho. I, al final, qui decideix són les dades de camp.",
+      ],
+    },
+  },
+};

@@ -398,8 +398,8 @@ test('Modern Web Guidance closes the Modern block: what it is in three steps, th
   assert.match(papercuts, /<p class="takeaway">/);
 });
 
-test('the closing comes last, outside any pillar: the method, the adoption criteria and the thanks', async () => {
-  const ids = ['method', 'adoption', 'thanks'];
+test('the closing comes last, outside any pillar: the method, the adoption criteria, one more thing and the thanks', async () => {
+  const ids = ['method', 'adoption', 'one-more-thing', 'android-usb', 'android-why', 'thanks'];
   assert.deepEqual(order().slice(-ids.length), ids);
   for (const id of ids) {
     const slide = await slideHtml(id);
@@ -430,6 +430,23 @@ test('the layout shift of Trasmed is the same trace as its load, published under
   assert.ok(await exists('ca/../traces/trasmed-home.ca.json.gz'), 'and the one of the load, apart');
   const facts = slide.match(/<ul class="phases"[\s\S]*?<\/ul>/)?.[0];
   for (const value of ['0,24', '94 px', '229 ms']) assert.ok(facts?.includes(value), value);
+});
+
+test('one more thing: a pause, then how to debug a real Android phone over USB, one step each, and why it is worth it', async () => {
+  const pause = await slideHtml('one-more-thing');
+  assert.match(pause, /class="slide slide-statement"/);
+  assert.match(pause, /<h2 class="statement-title" lang="en">One more thing…<\/h2>/);
+  const usb = await slideHtml('android-usb');
+  assert.match(usb, /<ol class="source-cards closing-steps" data-build="cumulative">/);
+  const steps = usb.match(/<li class="source-card"[\s\S]*?<\/li>/g) ?? [];
+  assert.equal(steps.length, 4);
+  for (const step of steps) assert.match(step, /<h3[^>]*>[\s\S]*?<\/h3>\s*<p class="frame-summary">[\s\S]+?<\/p>/);
+  assert.match(usb, /<img class="phone-shot" src="\.\.\/assets\/android-usb-debugging\.webp" width="1080" height="1170"[^>]*alt="[^"]{80,}"/);
+  assert.ok(usb.includes('chrome://inspect'), 'where the phone shows up');
+  assert.ok(usb.includes('adb kill-server'), 'the server that takes the USB');
+  const why = await slideHtml('android-why');
+  assert.equal((why.match(/<li class="source-card"/g) ?? []).length, 4);
+  assert.match(why, /<p class="takeaway">/);
 });
 
 test('each language gets its traces annotated in its language, zoomed in, and the source traces are not published', async () => {
