@@ -85,14 +85,14 @@ export const androidWhy = {
       reasons: {
         cpu: { title: 'La CPU de veritat', summary: "No la del portàtil alentida quatre vegades: el processador i la memòria del mòbil, que va més lent quan s'escalfa." },
         processes: { title: "Els processos d'Android", summary: 'Els iframes d\'altres llocs poden compartir procés amb la pàgina, com a Baleària.' },
-        input: { title: 'Les interaccions i la xarxa', summary: 'Clics, scroll i teclat del mòbil, amb la seva ràdio i la seva xarxa.' },
+        input: { title: 'Les interaccions i la xarxa', summary: 'Clics, scroll i teclat del mòbil, i la seva connexió real, wifi o dades mòbils.' },
         tools: { title: 'Les mateixes eines', summary: 'El panell Performance per a una traça, i Perfetto per gravar tot el sistema.' },
       },
       takeaway: "L'emulació és per anar de pressa; el mòbil, per confirmar-ho.",
       notes: [
         "Per què val la pena? Perquè l'emulació és una aproximació. Alentir quatre vegades la CPU del portàtil no la converteix en el processador d'un mòbil, que té menys memòria, va més lent quan s'escalfa i comparteix la CPU amb altres aplicacions.",
         "Perquè Android aïlla els llocs d'una altra manera: en un mòbil, els iframes d'altres llocs sovint comparteixen procés amb la pàgina, com hem vist a la traça de Baleària amb YouTube. A Chrome d'escriptori, cada un aniria al seu procés.",
-        "Perquè les interaccions i la xarxa són les reals: els clics, el scroll i el teclat del mòbil, i la seva ràdio.",
+        "Perquè les interaccions i la xarxa són les reals: els clics, el scroll i el teclat del mòbil, i la seva connexió, la wifi o les dades mòbils, amb una latència que varia amb la cobertura. La xarxa emulada de DevTools només afegeix un retard i un límit d'amplada de banda; com explicava Jacob Groß, ni tan sols respecta les prioritats d'HTTP/2.",
         "I perquè no cal aprendre res de nou: és el mateix panell Performance, i si volem anar més avall, Perfetto pot gravar tot el sistema del mòbil des del navegador, per WebUSB. Un consell: feu-ho amb un mòbil semblant al dels vostres usuaris; un Pixel 8a és més ràpid que molts dels mòbils que surten a les dades de camp.",
         "L'emulació és per anar de pressa; el mòbil, per confirmar-ho. I, al final, qui decideix són les dades de camp.",
       ],
