@@ -57,13 +57,13 @@ export const androidUsb = {
         inspect: { title: 'chrome://inspect', summary: "Al Chrome de l'ordinador surt el mòbil amb les seves pestanyes; «inspect» obre les DevTools." },
       },
       tipBefore: "Si l'eina adb és en marxa, pot ocupar l'USB:",
-      tipAfter: "abans d'obrir chrome://inspect. I sense cable, «Wireless debugging», al mateix menú.",
+      tipAfter: "abans d'obrir chrome://inspect. Sense cable també es pot, amb «Wireless debugging», però per a una demo, millor el cable.",
       notes: [
         "Quatre passos, comprovats amb el Pixel 8a que porto, amb Android 17; el sistema està en anglès, i per això els menús surten en anglès. Primer, activar les opcions per a desenvolupadors: a la informació del telèfon, es prem set vegades el número de compilació. Sembla un truc, però fa anys que és així.",
         "Segon, a les opcions per a desenvolupadors, activar la depuració per USB. Al mateix menú hi ha la depuració sense fil, per si no tenim cable.",
         "Tercer, connectar el cable. El primer cop, el mòbil pregunta si permetem la depuració des d'aquest ordinador, amb l'empremta de la seva clau. Acceptem, i si volem, que ho recordi.",
         "I quart, al Chrome de l'ordinador, chrome://inspect. Hi surt el mòbil, amb les pestanyes obertes del seu Chrome. El botó inspect obre unes DevTools connectades a aquella pestanya: el panell Performance grava amb la CPU i la xarxa del mòbil, sense emular res. Ho veiem en directe.",
-        "Un detall que fa perdre temps: si teniu l'eina adb en marxa, per exemple la d'Android Studio, pot ocupar la connexió USB, i Chrome no veu el mòbil. Amb adb kill-server es resol.",
+        "Un detall que fa perdre temps: si teniu l'eina adb en marxa, per exemple la d'Android Studio, pot ocupar la connexió USB, i Chrome no veu el mòbil. Amb adb kill-server es resol. I un consell: per a una demo, el cable. La depuració sense fil necessita que el mòbil i l'ordinador es vegin a la mateixa xarxa, i a la wifi d'un congrés sovint no és així.",
       ],
     },
   },
@@ -83,14 +83,14 @@ export const androidWhy = {
     ca: {
       title: 'Per què un mòbil de veritat',
       reasons: {
-        cpu: { title: 'La CPU de veritat', summary: "No la del portàtil alentida quatre vegades: el processador, la memòria i la temperatura del mòbil." },
+        cpu: { title: 'La CPU de veritat', summary: "No la del portàtil alentida quatre vegades: el processador i la memòria del mòbil, que va més lent quan s'escalfa." },
         processes: { title: "Els processos d'Android", summary: 'Els iframes d\'altres llocs poden compartir procés amb la pàgina, com a Baleària.' },
         input: { title: 'Les interaccions i la xarxa', summary: 'Clics, scroll i teclat del mòbil, amb la seva ràdio i la seva xarxa.' },
         tools: { title: 'Les mateixes eines', summary: 'El panell Performance per a una traça, i Perfetto per gravar tot el sistema.' },
       },
       takeaway: "L'emulació és per anar de pressa; el mòbil, per confirmar-ho.",
       notes: [
-        "Per què val la pena? Perquè l'emulació és una aproximació. Alentir quatre vegades la CPU del portàtil no la converteix en el processador d'un mòbil, que té menys memòria, s'escalfa i comparteix la CPU amb altres aplicacions.",
+        "Per què val la pena? Perquè l'emulació és una aproximació. Alentir quatre vegades la CPU del portàtil no la converteix en el processador d'un mòbil, que té menys memòria, va més lent quan s'escalfa i comparteix la CPU amb altres aplicacions.",
         "Perquè Android aïlla els llocs d'una altra manera: en un mòbil, els iframes d'altres llocs sovint comparteixen procés amb la pàgina, com hem vist a la traça de Baleària amb YouTube. A Chrome d'escriptori, cada un aniria al seu procés.",
         "Perquè les interaccions i la xarxa són les reals: els clics, el scroll i el teclat del mòbil, i la seva ràdio.",
         "I perquè no cal aprendre res de nou: és el mateix panell Performance, i si volem anar més avall, Perfetto pot gravar tot el sistema del mòbil des del navegador, per WebUSB. Un consell: feu-ho amb un mòbil semblant al dels vostres usuaris; un Pixel 8a és més ràpid que molts dels mòbils que surten a les dades de camp.",
