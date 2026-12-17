@@ -62,7 +62,7 @@ export default {
       takeaway: 'DevTools per entendre una interacció; Perfetto quan la pregunta és sobre moltes.',
       frameTitle: 'Demo: DevTools o Perfetto, cinc preguntes sobre els clics de Trasmed',
       notes: [
-        "Com triem l'eina? DevTools respon per què és lenta aquesta interacció, i hi arriba més avall que Perfetto: fins a la funció i el script, amb el desglossament de l'INP i els insights. És la primera eina, gairebé sempre.",
+        "Com triem l'eina? DevTools respon per què és lenta aquesta interacció, i hi arriba més avall que Perfetto: fins a la funció i l'script, amb el desglossament de l'INP i els insights. És la primera eina, gairebé sempre.",
         "Perfetto entra quan la pregunta canvia: si passa a tots els clics, quant costa cada proveïdor en tota la sessió, si hem millorat entre dues traces. També quan cal mirar fora del fil principal de la pàgina: el procés del navegador, la GPU o el compositor.",
         "La demo repassa les cinc preguntes del cas de Trasmed, una per pestanya, i en cada una diu quina eina respon i què en queda fora. A l'última, la de fora del fil principal, la resposta és que aquí no cal: la presentació dura entre 0 i 11 mil·lisegons. Saber quan no cal obrir una eina també és fer-la servir bé.",
         'En resum: DevTools per entendre una interacció; Perfetto quan la pregunta és sobre moltes.',

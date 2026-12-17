@@ -67,9 +67,9 @@ export default {
       notes: [
         "Les Core Web Vitals són el nucli de Web Vitals, la iniciativa de Google per unificar els senyals de qualitat de l'experiència d'usuari. S'apliquen a totes les pàgines, es poden mesurar amb usuaris reals i cadascuna mira un aspecte diferent de l'experiència: la càrrega, la interactivitat i l'estabilitat visual.",
         "LCP, Largest Contentful Paint, mesura la càrrega: el moment en què es pinta l'element de contingut més gran de la pantalla, normalment una imatge o un bloc de text. És bo fins a 2,5 segons i dolent per sobre de 4.",
-        'INP, Interaction to Next Paint, mesura la interactivitat: quant triga la pàgina a mostrar la resposta a un clic, un toc o una tecla, mirant totes les interaccions de la visita. És bo fins a 200 mil·lisegons i dolent per sobre de 500. Va substituir FID el 2024.',
-        "CLS, Cumulative Layout Shift, mesura l'estabilitat visual: quant es mou el contingut sense que l'usuari ho demani. No té unitats; és bo fins a 0,1 i dolent per sobre de 0,25.",
-        "Per decidir si una pàgina aprova mirem el percentil 75 de les visites, separant mòbil i escriptori: com a mínim tres de cada quatre visites han de tenir una experiència bona, i en les tres mètriques. Aquestes mètriques són estables: canvien com a molt un cop l'any i sempre amb avís previ.",
+        'INP, Interaction to Next Paint, mesura la interactivitat: quant triga la pàgina a mostrar la resposta a un clic, un toc o una tecla. Observa totes les interaccions de la visita i es queda amb la més lenta, o gairebé: en visites amb moltes interaccions en descarta alguna d\'extrema. És bo fins a 200 mil·lisegons i dolent per sobre de 500. Va substituir FID el 2024.',
+        "CLS, Cumulative Layout Shift, mesura l'estabilitat visual: quant es mou el contingut sense que qui navega ho demani. No té unitats; és bo fins a 0,1 i dolent per sobre de 0,25.",
+        "Per decidir si una pàgina aprova mirem el percentil 75 de cada mètrica, separant mòbil i escriptori: com a mínim tres de cada quatre visites han de ser bones en cada una, i la pàgina aprova si ho aconsegueix en totes tres. Aquestes mètriques són estables: canvien com a molt un cop l'any i sempre amb avís previ.",
       ],
     },
   },

@@ -39,7 +39,7 @@ export default {
       notes: [
         "La traça no és l'única evidència. Al panell Network, abans d'acceptar les galetes i filtrant per «youtube», ja hi ha 27 peticions: 2,3 MB transferits, una cinquena part de tota la càrrega, i 9,4 MB de recursos un cop descomprimits.",
         "Agrupant les peticions per frame es veu d'on surten: quatre frames de www.youtube.com. A la pàgina hi ha dos iframes amb el mateix vídeo, un per al mòbil i un per a l'escriptori, i tots dos es carreguen.",
-        "Incrustar un vídeo és habitual, i no és cap error. La pregunta és una altra: cal carregar-lo tan aviat, abans que l'usuari l'hagi vist i abans que hagi decidit res sobre les galetes?",
+        "Incrustar un vídeo és habitual, i no és cap error. La pregunta és una altra: cal carregar-lo tan aviat, abans que qui navega l'hagi vist i abans que hagi decidit res sobre les galetes?",
       ],
     },
   },

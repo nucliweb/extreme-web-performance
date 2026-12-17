@@ -76,8 +76,8 @@ export default {
       notes: [
         "Tornem a la càrrega de Trasmed. L'LCP és una imatge, i el temps que s'hi perd és el de la imatge esperant: 280 mil·lisegons després del primer byte, i demanada amb prioritat baixa.",
         "La causa és un atribut: loading lazy. És una bona pràctica per a les imatges de sota la pantalla, però a la imatge de l'LCP fa que el navegador no la demani fins que ha calculat el layout, i amb prioritat baixa. Molts components d'imatge el posen per defecte.",
-        "Com podria millorar? A la imatge de l'LCP, cap loading lazy, i fetchpriority high perquè el navegador la demani de les primeres. fetchpriority és Baseline Newly available des de l'octubre de 2024; on no hi és, el navegador ignora l'atribut i no es trenca res: és millora progressiva per si sola.",
-        "I ja que hi som: les imatges de les targetes d'ofertes són de 1920 per 1080, unes 200 kB cadascuna, per mostrar-les a uns 116 píxels d'amplada. Amb srcset i sizes, que són Baseline Widely available des de fa anys, el navegador tria la mida que necessita.",
+        "Com podria millorar? A la imatge de l'LCP, cap loading lazy, i fetchpriority high perquè el navegador la demani entre les primeres. fetchpriority és Baseline Newly available des de l'octubre de 2024; on no hi és, el navegador ignora l'atribut i no es trenca res: és millora progressiva per si sola.",
+        "I ja que hi som: les imatges de les targetes d'ofertes són de 1920 per 1080, unes 200 kB cadascuna, per mostrar-les a uns 116 píxels CSS d'amplada, uns 350 píxels reals en un mòbil de densitat 3. Amb srcset i sizes, que són Baseline Widely available des de fa anys, el navegador tria la mida que necessita.",
         "Un matís: aquesta traça es va gravar amb la memòria cau plena, i la imatge va trigar 2 mil·lisegons a carregar. Sense memòria cau, el retard seria el mateix, i a més s'hi sumaria la descàrrega.",
       ],
     },

@@ -66,7 +66,7 @@ export default {
       },
       notes: [
         "A la mateixa traça hi ha el CLS que veiem a les dades de camp: un sol desplaçament de 0,24, molt per sobre del 0,1 que es considera bo. Però no passa durant la càrrega que hem vist, sinó als 19 segons i mig.",
-        "Què passa just abans? Un fragment de JavaScript de 364 kB, que es va demanar als 0,6 segons, no acaba d'arribar fins als 19,2: és un dels pocs que no venien de la memòria cau, i amb 4G lenta competeix amb tota la resta. Quan arriba, el codi del web s'executa durant 229 mil·lisegons, i en acabar insereix el widget de reserva a sobre del contingut.",
+        "Què passa just abans? Un fragment de JavaScript de 364 kB comprimits, 1,1 MB un cop descomprimit, que es va demanar als 0,6 segons, no acaba de descarregar-se fins als 19,2 segons: és un dels pocs que no venien de la memòria cau, i amb 4G lenta competeix amb tota la resta. Quan arriba, el codi del web s'executa durant 229 mil·lisegons, i en acabar insereix el widget de reserva a sobre del contingut. Amb una connexió real arribaria abans; el desplaçament seria el mateix, perquè depèn de quan arriba el codi, no del segon exacte.",
         "El contingut principal baixa 94 píxels, i les ofertes, que fins aleshores eren dues targetes una al costat de l'altra, es converteixen en un carrusel. Per a qui ja estava llegint o anava a fer clic en una oferta, la pàgina es mou just en aquell moment.",
         "És un bon exemple de per què el CLS no és només de la càrrega: compta tota la visita. I de per què val la pena gravar traces llargues: en una de cinc segons no hi seria. Com evitar-ho, ho veurem al bloc Modern.",
       ],

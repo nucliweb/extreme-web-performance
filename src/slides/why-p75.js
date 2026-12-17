@@ -92,7 +92,7 @@ export default {
         "Si ens quedem amb la visita més ràpida, 1,1 segons, sembla que tot va bé. Però aquesta és la que veiem quan provem la pàgina amb el nostre portàtil i la nostra connexió, i no representa ningú més.",
         "La mediana, el percentil 50, és la visita del mig: 2,1 segons. Aprova, però vol dir que la meitat de les visites van més lentes que això.",
         "El percentil 75 és la visita que deixa tres quartes parts per sota: si ordenem les vint, és la quinzena. Aquí és 2,6 segons, i per tant aquesta pàgina no aprova l'LCP, encara que la mediana sí.",
-        "Per això Google fa servir el percentil 75: obliga que la gran majoria de visites siguin bones, sense que unes poques visites extremes, com la de 6,2 segons, ho decideixin tot. CrUX el calcula amb totes les visites dels últims 28 dies, separant mòbil i escriptori.",
+        "Per això Google fa servir el percentil 75: obliga que la gran majoria de visites siguin bones, sense que unes poques visites extremes, com la de 6,2 segons, ho decideixin tot. CrUX el calcula amb les visites de les persones que fan servir Chrome i en comparteixen les estadístiques d'ús, dels últims 28 dies, separant mòbil i escriptori.",
       ],
     },
   },

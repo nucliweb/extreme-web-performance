@@ -32,7 +32,7 @@ export default {
         },
         screenshots: {
           label: 'Captures de pantalla',
-          text: "Activades: lliguen cada moment de la traça amb el que veu l'usuari.",
+          text: "Activades: lliguen cada moment de la traça amb el que veu qui navega.",
         },
         record: {
           label: 'Què gravem',
@@ -46,8 +46,8 @@ export default {
       takeaway: "El mateix fitxer s'obre a DevTools, a trace.cafe i a Perfetto.",
       notes: [
         "Una traça és tan bona com les condicions en què la gravem. Faig servir el panell Performance de Chrome DevTools en una finestra de convidat, sense extensions ni altres pestanyes obertes. Si no, la traça recull feina que no és de la pàgina: extensions, altres pestanyes i, de vegades, dades que no volem compartir.",
-        "Després, les condicions: emulo un mòbil, alenteixo la CPU quatre vegades i poso la xarxa en 4G lenta. No reprodueix cap usuari concret, però fa visibles els problemes que un portàtil potent amaga. I sobretot són sempre les mateixes, de manera que puc comparar una traça amb una altra.",
-        "Activo les captures de pantalla, que lliguen cada moment de la traça amb el que veu l'usuari. Per a la càrrega faig servir «Record and reload», que recarrega la pàgina i grava des del primer byte. Per a l'INP gravo mentre faig servir la pàgina, com ho faria una persona: sense interaccions no hi ha INP.",
+        "Després, les condicions: emulo un mòbil, alenteixo la CPU quatre vegades i poso la xarxa en 4G lenta. No reprodueix cap persona concreta, però fa visibles els problemes que un portàtil potent amaga. I sobretot són sempre les mateixes, de manera que puc comparar una traça amb una altra.",
+        "Activo les captures de pantalla, que lliguen cada moment de la traça amb el que veu qui navega. Per a la càrrega faig servir «Record and reload», que recarrega la pàgina i grava des de l'inici de la navegació. Per a l'INP gravo mentre faig servir la pàgina, com ho faria una persona: sense interaccions no hi ha INP.",
         "I la deso amb «Save trace». És un fitxer que puc compartir, comparar amb una altra traça i obrir en altres eines. El mateix fitxer s'obre al panell Performance, a trace.cafe, que és aquest mateix panell al navegador sense instal·lar res, i a Perfetto, que és on acabarem aquest bloc.",
       ],
     },

@@ -48,9 +48,9 @@ export default {
       takeaway: 'El camp diu què passa; el laboratori ens ajuda a entendre per què.',
       notes: [
         "Hi ha dues maneres de mesurar el rendiment, i les necessitem totes dues. Les dades de laboratori surten d'una càrrega en condicions controlades: un dispositiu, una xarxa i una ubicació que triem nosaltres. És el que fan Lighthouse, el panell Performance de Chrome DevTools o WebPageTest.",
-        "El laboratori és reproduïble: podem repetir la mateixa càrrega, mirar-la amb tot el detall i provar un canvi abans de publicar-lo. Però no és l'experiència real dels usuaris, i com que normalment no hi ha interaccions, tampoc no hi ha INP. Per això Lighthouse fa servir el Total Blocking Time com a aproximació.",
+        "El laboratori és reproduïble: podem repetir la mateixa càrrega, mirar-la amb tot el detall i provar un canvi abans de publicar-lo. Però no és l'experiència real de qui navega, i com que normalment no hi ha interaccions, tampoc no hi ha INP. Per això Lighthouse fa servir el Total Blocking Time com a aproximació.",
         "Les dades de camp són les visites d'usuaris reals, amb els seus dispositius, les seves xarxes i les seves interaccions. També en diem RUM, Real User Monitoring. La font pública és CrUX, el Chrome UX Report: dades d'usuaris de Chrome agregades durant 28 dies. I si volem més detall, per pàgina, per segment o amb atribució, podem mesurar-ho nosaltres amb una solució de RUM pròpia.",
-        "Les Core Web Vitals es valoren amb dades de camp: és el que viuen els usuaris. Però el camp és agregat, arriba amb retard i no diu gaire de la causa. Per això treballem amb tots dos: el camp ens diu què passa, i el laboratori ens ajuda a entendre per què. És exactament el que farem amb Trasmed.",
+        "Les Core Web Vitals es valoren amb dades de camp: és el que viuen usuaris i usuàries. Però el camp és agregat, arriba amb retard i no diu gaire de la causa. Per això treballem amb tots dos: el camp ens diu què passa, i el laboratori ens ajuda a entendre per què. És exactament el que farem amb Trasmed.",
       ],
     },
   },

@@ -41,7 +41,7 @@ export const modern = sectionSlide('modern', {
     title: 'Modern',
     lead: 'APIs i patrons de la plataforma que substitueixen llibreries i workarounds',
     notes: [
-      'A l\'última part mirem cap on evoluciona la plataforma: APIs i patrons que resolen problemes de rendiment que abans necessitaven llibreries o workarounds, i com Modern Web Guidance porta aquestes bones pràctiques als agents de codi.',
+      'A l\'última part mirem cap on evoluciona la plataforma: APIs i patrons que resolen problemes de rendiment que abans necessitaven llibreries o pedaços, i com Modern Web Guidance porta aquestes bones pràctiques als agents de codi.',
     ],
   },
 });

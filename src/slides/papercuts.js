@@ -56,10 +56,10 @@ export default {
       sourceAfter: ', PerfPlanet, 4 de desembre de 2026. Mesurat amb Chrome 158.',
       takeaway: "Que l'agent proposi; que les dades de camp decideixin.",
       notes: [
-        "Un avís abans de deixar que un agent mesuri per nosaltres. Fa dues setmanes, Jacob Groß va publicar al calendari de PerfPlanet una llista del que la instrumentació de DevTools i del protocol CDP encareix quan mesura.",
+        "Un avís abans de deixar que un agent mesuri per nosaltres. El 4 de desembre de 2026, Jacob Groß va publicar al calendari de PerfPlanet una llista del que la instrumentació de DevTools i del protocol CDP encareix quan mesura.",
         "Alguns exemples: amb les piles de crides que recull DevTools, un setTimeout sembla entre 6 i 26 vegades més car. Amb l'invalidation tracking activat, inserir nodes al DOM, entre 11 i 21 vegades. El primer clic d'una traça gravada per CDP, sense res que escalfi el profiler de V8, 89 vegades. I amb la latència de xarxa emulada per CDP, treure 55 mil·lisegons de feina del servidor només n'estalviava 0,2.",
         "Per a una persona són detalls; per a un agent que mesura, apaga una opció, torna a mesurar i celebra la diferència, són millores fantasma. Ho diu el mateix article: els agents també hi cauen, i celebren millores que només són el cost de mesurar.",
-        "Ho vam comprovar a la nostra traça de la sessió de Trasmed: l'arrencada del profiler acaba uns 220 mil·lisegons abans del primer clic, així que el primer clic lent no és el cost de mesurar. Però és una comprovació que cal fer.",
+        "Ho vam comprovar a la nostra traça de la sessió de Trasmed: l'arrencada del profiler acaba uns 220 mil·lisegons abans del primer clic, així que el clic lent no s'explica per aquí. La instrumentació encara el pot inflar una mica, però la comparació aguanta: si bloquegem els scripts de seguiment, el mateix clic baixa a uns 7 mil·lisegons. És una comprovació que cal fer.",
         "Per això, el mètode és el mateix amb agent o sense: que l'agent proposi i ens ajudi a entendre, però que siguin les dades de camp les que decideixin.",
       ],
     },

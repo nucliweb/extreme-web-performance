@@ -58,9 +58,9 @@ export default {
       notes: [
         "On trobem aquestes dades de camp? CrUX és públic, i el podem consultar de diverses maneres segons el que necessitem.",
         "PageSpeed Insights és la consulta ràpida: posem una adreça i, a sobre de l'informe de Lighthouse, ens mostra les dades de camp d'aquella URL i del seu origen, per a mòbil i per a escriptori. És la part de dalt, la que val la pena mirar primer.",
-        "CrUX Vis mostra l'evolució setmana a setmana. És el que farem servir per saber si un canvi ha millorat les coses per als usuaris reals, o si una mètrica empitjora.",
+        "CrUX Vis mostra l'evolució setmana a setmana. És el que farem servir per saber si un canvi ha millorat les coses per a qui hi navega, o si una mètrica empitjora.",
         "La CrUX API dona les mateixes dades per a scripts, actualitzades cada dia amb els últims 28 dies. D'aquí surt la comparativa de llocs de Menorca que veurem a continuació.",
-        "I Chrome DevTools, al panell Performance, pot posar les dades de CrUX al costat de les mesures que fem en local. És el pont entre el camp i el laboratori, i el farem servir al bloc Extrem.",
+        "I Chrome DevTools, al panell Performance, pot posar les dades de CrUX al costat de les mesures que fem en local. És el pont entre el camp i el laboratori.",
         "Una distinció important: l'origen agrupa totes les pàgines d'un lloc, i la URL és una sola pàgina. Per tenir dades d'una URL cal prou trànsit; si no n'hi ha, PageSpeed Insights ens mostra les de l'origen. I si el lloc sencer no té prou visites, no hi ha dades: és el que passa amb la majoria de llocs de Menorca.",
       ],
     },
