@@ -28,9 +28,9 @@ export const extrem = sectionSlide('extrem', {
   ca: {
     kicker: 'Bloc 2',
     title: 'Extrem',
-    lead: 'Traces reals amb Chrome DevTools i Perfetto: main thread, xarxa i renderitzat',
+    lead: 'Traces reals amb Chrome DevTools i Perfetto: fil principal, xarxa i renderitzat',
     notes: [
-      'Ara baixem un nivell. Gravarem traces reals i les llegirem per veure què passa al main thread, a la xarxa i al renderitzat, i com tot això acaba afectant LCP, INP i CLS.',
+      'Ara baixem un nivell. Gravarem traces reals i les llegirem per veure què passa al fil principal, a la xarxa i al renderitzat, i com tot això acaba afectant LCP, INP i CLS.',
     ],
   },
 });

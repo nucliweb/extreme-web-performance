@@ -64,7 +64,7 @@ export default {
       notes: [
         "Per triar el lloc que analitzarem he consultat les dades de camp de CrUX, el Chrome UX Report: mètriques d'usuaris reals de Chrome, agregades durant 28 dies. Faig servir el mòbil i el percentil 75, que és el valor amb què Google decideix si una pàgina ofereix una bona experiència.",
         'He consultat una seixantena de llocs vinculats a Menorca. La majoria no tenen prou trànsit per aparèixer a CrUX. Els llocs institucionals i la premsa que hi apareixen aproven les tres mètriques. A la taula hi ha els que en suspenen alguna.',
-        "Trasmed és l'únic que suspèn LCP, INP i CLS, tant a l'origen com a la portada, i fa sis setmanes que els valors no es mouen. Baleària també les suspèn totes tres, però el seu LCP millora setmana a setmana. Per això Trasmed és un bon cas: el que veurem a la traça és el que viuen els seus usuaris cada dia.",
+        "Trasmed és l'únic que suspèn LCP, INP i CLS, tant a l'origen com a la portada, i fa setmanes que els valors no es mouen. Baleària també les suspèn totes tres, però el seu LCP millora setmana a setmana. Per això Trasmed és un bon cas: les dades de camp diuen que el problema hi és cada dia, i la traça ens ajudarà a entendre per què.",
         'I una cosa important: això no és una crítica. Quan analitzo un lloc real, la pregunta sempre és què hi trobem i com es podria millorar.',
       ],
     },

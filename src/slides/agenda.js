@@ -30,7 +30,7 @@ export default {
         },
         extrem: {
           title: 'Extrem',
-          summary: 'Traces reals amb Chrome DevTools i Perfetto: main thread, xarxa i renderitzat.',
+          summary: 'Traces reals amb Chrome DevTools i Perfetto: fil principal, xarxa i renderitzat.',
         },
         modern: {
           title: 'Modern',
@@ -41,7 +41,7 @@ export default {
       notes: [
         "La xerrada té tres blocs, i cadascun té el seu color, que veureu a la part de baix de cada diapositiva per saber on som.",
         "Primer, les Core Web Vitals, uns set minuts: què mesuren LCP, INP i CLS, per què ens fixem en el percentil 75 i on trobem les dades d'usuaris reals. És la base per a tota la resta.",
-        "Després, la part extrema, que és la més llarga, uns quinze minuts: gravarem i llegirem traces reals amb el panell Performance de Chrome DevTools i amb Perfetto, per veure què passa al main thread, a la xarxa i al renderitzat.",
+        "Després, la part extrema, que és la més llarga, uns quinze minuts: gravarem i llegirem traces reals amb el panell Performance de Chrome DevTools i amb Perfetto, per veure què passa al fil principal, el main thread, a la xarxa i al renderitzat.",
         "Tot seguit, la part moderna, uns dotze minuts: APIs i patrons de la plataforma que resolen aquests problemes sense llibreries, Baseline per decidir quan les podem fer servir i Modern Web Guidance per portar-les als agents de codi.",
         "I per acabar, un mètode per investigar problemes de rendiment i uns criteris per decidir què adoptar.",
       ],

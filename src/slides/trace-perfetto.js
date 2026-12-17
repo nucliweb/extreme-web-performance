@@ -98,7 +98,7 @@ export default {
       queryTitle: 'Scripts per clic',
       partsLabel: 'El que diu la consulta, en temps dels gestors de clic',
       parts: {
-        first: "Primer clic: els rastrejadors s'inicialitzen",
+        first: "Primer clic: els scripts de seguiment s'inicialitzen",
         toll: 'Clics 2 a 4, cadascun: TikTok i GTM',
         menu: 'Menú: 81 ms són codi del web',
       },
@@ -117,9 +117,9 @@ export default {
       queryLabel: 'La consulta SQL, per executar-la a Perfetto UI amb la mateixa traça.',
       notes: [
         "Aquesta és la traça dels cinc clics, oberta a Perfetto. A dalt, les pistes de tots els processos. A baix, el resultat d'una consulta SQL que posa tots els clics de la sessió en una taula, amb el temps de cada script dins de cada clic. No l'hem d'escriure en directe: el botó obre la traça amb la consulta ja executada, i l'altre botó ensenya la consulta sencera.",
-        "La taula mostra tres patrons que no es veuen mirant un sol clic. Primer, un peatge fix: cada clic paga uns 20 mil·lisegons, gairebé tot de TikTok i Google Tag Manager, mentre que el codi del carrusel no arriba a 1. Segon, el primer clic és molt més car, 123 mil·lisegons, perquè és quan Facebook i TikTok s'inicialitzen. I tercer, el menú és lent sobretot pel codi del web: 81 mil·lisegons construint el menú.",
+        "La taula mostra tres patrons que no es veuen mirant un sol clic. Primer, un peatge fix: cada clic paga uns 20 mil·lisegons, gairebé tot de TikTok i Google Tag Manager, mentre que el codi del carrusel no arriba a 1. Segon, el primer clic és molt més car, 123 mil·lisegons, perquè és quan Facebook i TikTok s'inicialitzen. I tercer, el menú és lent sobretot pel codi del web: uns 80 mil·lisegons construint el menú.",
         "La consulta compta les crides de cada script. El que no penja de cap crida, com les microtasques, queda sense autor: al primer clic, 43 mil·lisegons que DevTools sí atribueix a TikTok. Per entendre un clic, DevTools arriba més avall. Per preguntar per tots, Perfetto.",
-        "I la mateixa consulta es pot repetir a cada traça: abans i després d'un canvi, o en moltes sessions. Si bloquegem els tres rastrejadors, els gestors del primer clic passen de 123 a uns 7 mil·lisegons. No és una recomanació de treure'ls: és el límit del que es guanyaria si no treballessin dins del clic. Com aconseguir-ho, cedint el fil principal o diferint la feina, ho veurem al bloc Modern.",
+        "I la mateixa consulta es pot repetir a cada traça: abans i després d'un canvi, o en moltes sessions. Si bloquegem els tres scripts de seguiment, els gestors del primer clic passen de 123 a uns 7 mil·lisegons. No és una recomanació de treure'ls: és el límit del que es guanyaria si no treballessin dins del clic. Com aconseguir-ho, cedint el fil principal o diferint la feina, ho veurem al bloc Modern.",
       ],
     },
   },

@@ -99,7 +99,7 @@ export default {
       outcome: "Un títol d'exemple i un repte acceptat: d'aquí surten els tres blocs de la xerrada.",
       notes: [
         "Abans de començar, una confessió: el títol d'aquesta xerrada no el vaig proposar jo. El 22 de novembre vaig veure a l'agenda del DevFest una xerrada meva que es deia «Web Performance extrem i noves fronteres del Frontend», i li vaig preguntar a l'Alex Alemany si me l'havia passat ell.",
-        "La resposta va ser que no: en Sergi i en Guillem l'havien posat d'exemple mentre feien la web, i es podia canviar. Però m'agradava massa per canviar-lo, i li vaig dir que intentaria que la xerrada fos extrema de debò. Repte acceptat.",
+        "La resposta va ser que no: en Sergi i en Guillem l'havien posat d'exemple mentre feien el web, i es podia canviar. Però m'agradava massa per canviar-lo, i li vaig dir que intentaria que la xerrada fos extrema de debò. Repte acceptat.",
         "D'aquell títol d'exemple surten els tres blocs: les Core Web Vitals de la descripció, la part extrema, i les noves fronteres del frontend, que són els estàndards moderns de la plataforma. El títol oficial ho diu amb altres paraules, però la idea és la mateixa.",
       ],
     },

@@ -49,10 +49,10 @@ export default {
     ca: {
       title: 'INP: primer el que es veu',
       foundTitle: 'Què hi trobem',
-      factsLabel: 'Els rastrejadors dins dels clics de trasmed.com, al mòbil',
+      factsLabel: 'Els scripts de seguiment dins dels clics de trasmed.com, al mòbil',
       facts: {
         toll: 'Peatge de cada clic, gairebé tot TikTok i GTM',
-        first: 'Primer clic de la visita, el 90 % de tres rastrejadors',
+        first: 'Primer clic de la visita, el 90 % de tres scripts de seguiment',
         blocked: 'El mateix clic, bloquejant-los',
       },
       why: 'Escolten el clic ells mateixos: tots els gestors van abans del pintat.',
@@ -77,11 +77,11 @@ const yieldToMain = () =>
       pixels: "I els píxels, sense escoltar el clic pel seu compte: els avisem nosaltres, després de cedir.",
       takeaway: 'Cedir no fa la feina més curta: la posa després del pintat.',
       notes: [
-        "L'altre cas que frena l'INP de Trasmed són els rastrejadors. A la sessió de Trasmed, cada clic paga un peatge d'uns 20 mil·lisegons, gairebé tot de TikTok i Google Tag Manager. I el primer clic de la visita, quan s'inicialitzen, en paga 123, el 90 % de tres rastrejadors. Si els bloquegem, aquest mateix clic baixa a uns 7 mil·lisegons. No és una recomanació de treure'ls: és el límit del que podríem guanyar si no treballessin dins del clic.",
+        "L'altre cas que frena l'INP de Trasmed són els scripts de seguiment. A la sessió de Trasmed, cada clic paga un peatge d'uns 20 mil·lisegons, gairebé tot de TikTok i Google Tag Manager. I el primer clic de la visita, quan s'inicialitzen, en paga 123, el 90 % de tres scripts de seguiment. Si els bloquegem, aquest mateix clic baixa a uns 7 mil·lisegons. No és una recomanació de treure'ls: és el límit del que podríem guanyar si no treballessin dins del clic.",
         "Per què compten per a l'INP? Perquè escolten el clic ells mateixos, i tots els gestors d'un clic s'executen en la mateixa tasca, abans que el navegador pugui pintar la resposta. L'usuari espera que acabin tots.",
         "La idea és cedir el fil principal: fer primer el que es veu, deixar que el navegador pinti i fer la resta després. scheduler.yield() fa exactament això: retorna una promesa, i el codi que ve després de l'await continua en una tasca nova, que passa per davant de la feina pendent. L'INP s'acaba al pintat, així que la feina que queda darrere ja no hi compta.",
         "scheduler.yield() és el cas de disponibilitat limitada que hem vist: Chrome i Firefox el tenen, Safari encara no. El pla B són tres línies: si no existeix, una promesa amb setTimeout. També cedeix, però la continuació fa cua amb la resta de tasques, sense passar per davant.",
-        "Cedir dins del nostre gestor no mou els gestors dels altres. Per als píxels, la millora és que no escoltin el clic pel seu compte: Meta i TikTok tenen una configuració automàtica que ho fa i que es pot desactivar. Llavors som nosaltres qui els avisem, després de cedir, com aquest dataLayer.push de l'exemple.",
+        "Cedir dins del nostre gestor no mou els gestors dels altres. Per als píxels, la millora és que no escoltin el clic pel seu compte: Meta, el de Facebook, i TikTok tenen una configuració automàtica que ho fa i que es pot desactivar. Llavors som nosaltres qui els avisem, després de cedir, com aquest dataLayer.push de l'exemple.",
         "I un avís: cedir no fa la feina més curta, la posa després del pintat. Si l'usuari fa un altre clic just després, aquesta feina encara hi pot ser. Per això la feina llarga també s'ha de trossejar, cedint entre tros i tros.",
       ],
     },
