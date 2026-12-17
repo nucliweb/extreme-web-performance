@@ -443,7 +443,8 @@ test('one more thing: a pause, then how to debug a real Android phone over USB, 
   for (const step of steps) assert.match(step, /<h3[^>]*>[\s\S]*?<\/h3>\s*<p class="frame-summary">[\s\S]+?<\/p>/);
   assert.match(usb, /<img class="phone-shot" src="\.\.\/assets\/android-usb-debugging\.webp" width="1080" height="1170"[^>]*alt="[^"]{80,}"/);
   assert.ok(usb.includes('chrome://inspect'), 'where the phone shows up');
-  assert.ok(usb.includes('adb kill-server'), 'the server that takes the USB');
+  assert.match(usb, /<p class="patient-status">[^<]*Pending authentication[^<]*<code>adb devices<\/code>/, 'the way out when Chrome waits for an authorization');
+  assert.ok(usb.includes('adb kill-server'), 'the server that takes the USB, in the notes');
   const why = await slideHtml('android-why');
   assert.equal((why.match(/<li class="source-card"/g) ?? []).length, 4);
   assert.match(why, /<p class="takeaway">/);

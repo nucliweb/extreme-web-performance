@@ -41,7 +41,7 @@ export const androidUsb = {
       </figure>
       <div class="phone-steps">
         ${stepCards(USB_STEPS, t.steps)}
-        <p class="patient-status">${t.tipBefore} <code>adb kill-server</code> ${t.tipAfter}</p>
+        <p class="patient-status">${t.tipBefore} <code>adb devices</code> ${t.tipAfter}</p>
       </div>
     </div>
   `,
@@ -56,8 +56,8 @@ export const androidUsb = {
         allow: { title: 'Connecta i autoritza', summary: 'Amb el cable, el mòbil pregunta «Allow USB debugging?» per a aquest ordinador.' },
         inspect: { title: 'chrome://inspect', summary: "Al Chrome de l'ordinador surt el mòbil amb les seves pestanyes; «inspect» obre les DevTools." },
       },
-      tipBefore: "Si l'eina adb és en marxa, pot ocupar l'USB:",
-      tipAfter: "abans d'obrir chrome://inspect. Sense cable també es pot, amb «Wireless debugging», però per a una demo, millor el cable.",
+      tipBefore: "Si Chrome es queda a «Pending authentication», desmarqueu «Discover USB devices» i executeu",
+      tipAfter: "amb el mòbil connectat: el telèfon demana permís, i Chrome el veu a través d'adb. Sense cable també es pot, amb «Wireless debugging», però per a una demo, millor el cable.",
       notes: [
         "Quatre passos, comprovats amb el Pixel 8a que porto, amb Android 17; el sistema està en anglès, i per això els menús surten en anglès. Primer, activar les opcions per a desenvolupadors: a la informació del telèfon, es prem set vegades el número de compilació. Sembla un truc, però fa anys que és així.",
         "Segon, a les opcions per a desenvolupadors, activar la depuració per USB. Al mateix menú hi ha la depuració sense fil, per si no tenim cable.",
