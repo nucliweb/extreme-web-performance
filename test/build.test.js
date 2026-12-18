@@ -378,7 +378,7 @@ test('Modern Web Guidance closes the Modern block: what it is in three steps, th
   assert.ok(at('mwg') > at('youtube-embed'), 'after the cases');
   assert.equal(at('mwg-demo'), at('mwg') + 1);
   assert.equal(at('papercuts'), at('mwg-demo') + 1);
-  // The live demo: three steps, the prompt, and the test page as plan B.
+  // The demo: three steps, the prompt, and the test page with both versions.
   const demo = await slideHtml('mwg-demo');
   assert.match(demo, /data-section="modern"/);
   assert.equal((demo.match(/<li class="source-card"/g) ?? []).length, 3);

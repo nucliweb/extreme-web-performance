@@ -50,7 +50,7 @@ export default {
       title: 'Un sol desplaçament, als 19 segons',
       alt: "Panell Performance de Chrome DevTools amb la mateixa càrrega de trasmed.com, ampliada al voltant dels 19,5 s. Al fil principal, una crida llarga marcada: «Codi del web: 229 ms». A la pista de desplaçaments, just després, un sol desplaçament marcat: «Desplaçament de 0,24». La pestanya Annotations també marca la petició de JavaScript que acaba just abans: «JavaScript de 364 kB, sense memòria cau».",
       caption: 'La mateixa traça de la càrrega, quan arriba el JavaScript que faltava.',
-      frameTitle: 'Demo en directe: el desplaçament de la portada de trasmed.com a trace.cafe',
+      frameTitle: 'Demo: el desplaçament de la portada de trasmed.com a trace.cafe',
       partsLabel: 'El desplaçament de la portada de trasmed.com',
       parts: {
         score: 'Puntuació del desplaçament: el CLS de les dades de camp',
@@ -75,7 +75,7 @@ export default {
       title: 'Un solo desplazamiento, a los 19 segundos',
       alt: 'Panel Performance de Chrome DevTools con la misma carga de trasmed.com, ampliada alrededor de los 19,5 s. En el hilo principal, una llamada larga marcada: «Código de la web: 229 ms». En la pista de desplazamientos, justo después, un solo desplazamiento marcado: «Desplazamiento de 0,24». La pestaña Annotations también marca la petición de JavaScript que termina justo antes: «JavaScript de 364 kB, sin caché».',
       caption: 'La misma traza de la carga, cuando llega el JavaScript que faltaba.',
-      frameTitle: 'Demo en directo: el desplazamiento de la portada de trasmed.com en trace.cafe',
+      frameTitle: 'Demo: el desplazamiento de la portada de trasmed.com en trace.cafe',
       partsLabel: 'El desplazamiento de la portada de trasmed.com',
       parts: {
         score: 'Puntuación del desplazamiento: el CLS de los datos de campo',
@@ -100,7 +100,7 @@ export default {
       title: 'A single shift, at 19 seconds',
       alt: "Performance panel of Chrome DevTools with the same trasmed.com load, zoomed in around 19.5 s. On the main thread, a long call is marked: “Site's own code: 229 ms”. On the layout shifts track, right after it, a single shift is marked: “Layout shift of 0.24”. The Annotations tab also marks the JavaScript request that finishes just before: “364 kB of JavaScript, not cached”.",
       caption: 'The same load trace, when the missing JavaScript arrives.',
-      frameTitle: 'Live demo: the layout shift of the trasmed.com home page in trace.cafe',
+      frameTitle: 'Demo: the layout shift of the trasmed.com home page in trace.cafe',
       partsLabel: 'The layout shift of the trasmed.com home page',
       parts: {
         score: 'Shift score: the CLS of the field data',

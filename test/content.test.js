@@ -42,6 +42,15 @@ test('no text contains an em dash or an emoji', () => {
   }
 });
 
+// The talk was given on 18 December 2026: the deck is read afterwards, so no
+// text speaks as if it were happening on stage.
+test('no text speaks of the talk as live', () => {
+  const LIVE = /\ben direct[eo]\b|\blive demo\b|\bnow, live\b|\b(see|write) it live\b/i;
+  for (const slide of slides) {
+    for (const value of strings(slide.text)) assert.doesNotMatch(value, LIVE, `${slide.id}: "${value}"`);
+  }
+});
+
 test('the forbidden pattern catches em dashes and emojis but allows en dashes in ranges', () => {
   assert.match('una pausa — llarga', FORBIDDEN);
   assert.match('a—b', FORBIDDEN);
