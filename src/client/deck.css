@@ -432,10 +432,13 @@ button:disabled { opacity: 0.5; cursor: default; }
 
 /* ------------------------------------------------------------------- Help */
 
+/* Wide rather than tall: on a laptop screen the shortcuts and the settings fit
+   side by side without scrolling. The shortcuts get the wider column, and a
+   key list never breaks in the middle. */
 #help {
-  max-width: min(60rem, 95vw);
-  max-height: 90dvh;
-  padding: 1.5rem;
+  max-width: min(84rem, 96vw);
+  max-height: 94dvh;
+  padding: 1.25rem 1.5rem;
   color: var(--text);
   background: var(--bg);
   border: 1px solid var(--border);
@@ -444,8 +447,14 @@ button:disabled { opacity: 0.5; cursor: default; }
 #help::backdrop { background: rgb(0 0 0 / 0.6); }
 #help h2 { margin-top: 0; }
 .help-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.5rem; }
+@media (min-width: 60rem) {
+  .help-columns { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 2rem; }
+}
+#help h3 { margin-block: 0 0.5rem; }
 #help table { font-size: 0.875rem; }
-#help th, #help td { padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--border); text-align: start; vertical-align: top; }
+#help td:first-child { white-space: nowrap; }
+.help-close { margin-top: 1.5rem; }
+#help th, #help td { padding: 0.25rem 0.5rem; border-bottom: 1px solid var(--border); text-align: start; vertical-align: top; }
 #help fieldset { border: 1px solid var(--border); border-radius: 6px; margin: 0 0 1rem; }
 #help fieldset label { display: block; }
 .muted { color: var(--muted); }

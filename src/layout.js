@@ -64,11 +64,11 @@ const renderHelp = (lang, languages, h) => html`
           <ul class="languages" id="languages" aria-labelledby="languages-title">
             ${languages.map((other) => html`<li><a href="../${other}/" hreflang="${other}" lang="${other}"${other === lang ? html` aria-current="true"` : ''}>${LANGUAGE_NAMES[other]}</a></li>`)}
           </ul>
+          <form method="dialog" class="help-close">
+            <button type="submit">${h.close}</button>
+          </form>
         </div>
       </div>
-      <form method="dialog">
-        <button type="submit">${h.close}</button>
-      </form>
     </dialog>`;
 
 // JSON inside a script element must not be able to close it.
