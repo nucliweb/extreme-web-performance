@@ -738,7 +738,6 @@ button:disabled { opacity: 0.5; cursor: default; }
   color: var(--pillar);
 }
 .agenda-summary { font-size: 0.85em; flex: 1; }
-.agenda-time { color: var(--muted); font-size: 0.8em; font-variant-numeric: tabular-nums; }
 .agenda-closing { color: var(--muted); }
 
 /* ---------------------------------------------------------- Why the p75 */

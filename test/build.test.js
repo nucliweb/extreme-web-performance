@@ -123,7 +123,7 @@ test('right after the cover, the chat where the title came from: the agenda card
   assert.match(slide, /<svg class="chat-sticker" role="img" aria-label="[^"]+"/);
 });
 
-test('the agenda follows About me and lists the three pillars in order, each with its time, outside any pillar', async () => {
+test('the agenda follows About me and lists the three pillars in order, without times, outside any pillar', async () => {
   const slide = await slideHtml('agenda');
   assert.ok(slide, 'the slide exists');
   assert.equal(order().indexOf('agenda'), order().indexOf('about-me') + 1);
@@ -131,7 +131,7 @@ test('the agenda follows About me and lists the three pillars in order, each wit
   assert.doesNotMatch(slide, /class="pillar-track"/);
   const items = [...slide.matchAll(/<li class="agenda-item" data-pillar="(\w+)"/g)].map((match) => match[1]);
   assert.deepEqual(items, PILLARS);
-  assert.equal([...slide.matchAll(/<p class="agenda-time">\d+ min<\/p>/g)].length, PILLARS.length);
+  assert.doesNotMatch(slide, /\d+ min\b|minut/i);
 });
 
 test('the p75 slide follows What are CWV and charts the visits with a table that gives the same values', async () => {
