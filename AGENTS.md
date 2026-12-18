@@ -1,14 +1,14 @@
 # Extreme web performance
 
-Slides for the DevFest Menorca 2026 talk (18 December 2026) "Optimització de rendiment web extrem, Core Web Vitals i l'evolució dels estàndards moderns de frontend", by Joan León. The deck is a web page in Catalan, Spanish and English. Code, comments and identifiers are in English.
+Slides for the DevFest Menorca 2026 talk "Optimització de rendiment web extrem, Core Web Vitals i l'evolució dels estàndards moderns de frontend", by Joan León, given on 18 December 2026. The deck is for people who view it afterwards, and its notes are the base of a post on joanleon.dev. The deck is a web page in Catalan, Spanish and English. Code, comments and identifiers are in English.
 
 ## The talk
 
 40 minutes plus questions, in three pillars, each with its own color:
 
 1. **Core Web Vitals** (`cwv`): LCP, INP and CLS, field data (CrUX, p75) against lab data, so the whole audience starts from the same base.
-2. **Extrem** (`extrem`): real traces recorded with the Performance panel of Chrome DevTools and opened in Perfetto: main thread, network and rendering, and how they affect LCP, INP and CLS. The live demo traces trasmed.com (chosen from CrUX data; see `src/slides/why-trasmed.js`) and a "patient" page of this repository.
-3. **Modern** (`modern`): platform APIs and patterns that replace libraries and workarounds, Baseline as the adoption criterion, and Modern Web Guidance in coding agents (live demo with Antigravity).
+2. **Extrem** (`extrem`): real traces recorded with the Performance panel of Chrome DevTools and opened in Perfetto: main thread, network and rendering, and how they affect LCP, INP and CLS. The demos trace trasmed.com (chosen from CrUX data; see `src/slides/why-trasmed.js`) and a "patient" page of this repository.
+3. **Modern** (`modern`): platform APIs and patterns that replace libraries and workarounds, Baseline as the adoption criterion, and Modern Web Guidance in coding agents (demo with Antigravity).
 
 The cover highlights the words of each pillar in the official title, one per step. Every pillar opens with a section slide in its color, and every slide of a pillar shows the pillar track with the current one marked.
 
@@ -18,7 +18,8 @@ Real sites are presented as "what we find and how it could improve", never as cr
 
 - No emoji and no em dash (U+2014) in any text. An en dash in a range (`2–3`) is fine. `npm test` enforces it on the source and on the generated pages.
 - Catalan is the source language. Write a slide in Catalan first; Spanish and English come later.
-- Notes are written as full sentences an attendee can follow: they are part of the accessible content, not private speaker aids.
+- Notes are written as full sentences a reader can follow: they are part of the accessible content, not private speaker aids.
+- No text speaks of the talk as live ("en directe", "live demo"): the deck is read after the talk. `npm test` enforces it.
 
 ## How the deck is built
 
@@ -49,7 +50,7 @@ npm start        # build and serve dist/ at http://127.0.0.1:8000/
 
 Concepts are explained with interactive demos that follow the contract and the visual language of the webperf-snippets demos (`public/demos/README.md` in that repository): self-contained HTML with no network requests, both themes, reduced motion respected, usable with the keyboard and a screen reader. Demos copied from webperf-snippets are translated; new ones follow the same components.
 
-Every demo of a trace has a screenshot with a text alternative, and an "open" button (shortcut `O`, or `1`, `2`... with several) that loads the annotated trace of its language in trace.cafe or Perfetto UI, as plan B for the live demo. The screenshot shows the trace as it opens, annotations included, so there is one per language (`<name>.<lang>.avif` and `.webp`).
+Every demo of a trace has a screenshot with a text alternative, and an "open" button (shortcut `O`, or `1`, `2`... with several) that loads the annotated trace of its language in trace.cafe or Perfetto UI, so readers can explore it themselves. The screenshot shows the trace as it opens, annotations included, so there is one per language (`<name>.<lang>.avif` and `.webp`).
 
 ## Accessibility is mandatory
 
