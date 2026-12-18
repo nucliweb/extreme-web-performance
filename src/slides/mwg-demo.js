@@ -50,5 +50,39 @@ export default {
         "Si la demo en directe falla, el pla B és aquí mateix: el botó obre la pàgina amb les dues versions, l'original i la millorada, i el mateix panell de mesura.",
       ],
     },
+    es: {
+      title: 'Demo: Antigravity y la página de prueba',
+      steps: {
+        page: { title: 'La página', summary: 'Una web de ferris con los casos de Trasmed: el menú y tres píxeles dentro del clic.' },
+        prompt: { title: 'El prompt', summary: 'Con Modern Web Guidance instalado, le pedimos que mejore el INP con la plataforma.' },
+        measure: { title: 'La medida', summary: 'La misma caja de latencia, antes y después del cambio.' },
+      },
+      prompt: 'Mejora el INP del menú principal y de los clics de esta página con funcionalidades modernas de la plataforma web, y mantenla accesible.',
+      takeaway: 'El plan B está en la misma página: la versión original y la mejorada, con la medida.',
+      frameTitle: 'Demo: la página de prueba, con la versión original y la mejorada',
+      notes: [
+        'Ahora, en directo. Esta es una página de prueba que hemos preparado: una web de ferris que reproduce los casos que hemos visto en Trasmed. El menú principal se construye con JavaScript en cada clic, y tres píxeles de seguimiento escuchan todos los clics, con un primer clic mucho más caro, como en la traza real. En la esquina, una caja mide la latencia de cada interacción con la Event Timing API, la misma que usa el INP.',
+        'En Antigravity, con Modern Web Guidance instalado, le pido que mejore el INP del menú y de los clics usando la plataforma, y que lo mantenga accesible. Fijaos en qué guías busca y recupera: deberían ser la de trocear las tareas largas, con scheduler.yield(), y la del menú.',
+        'Después recargo la página y repito los mismos clics. En la versión de referencia que hemos preparado, el primer clic en el menú pasa de unos 220 milisegundos a unos 30. Y un aviso, que es el de la diapositiva siguiente: lo que medimos aquí es laboratorio; quien decide son los datos de campo.',
+        'Si la demo en directo falla, el plan B está aquí mismo: el botón abre la página con las dos versiones, la original y la mejorada, y el mismo panel de medida.',
+      ],
+    },
+    en: {
+      title: 'Demo: Antigravity and the test page',
+      steps: {
+        page: { title: 'The page', summary: 'A ferry website with the Trasmed cases: the menu and three pixels inside the click.' },
+        prompt: { title: 'The prompt', summary: 'With Modern Web Guidance installed, we ask it to improve INP using the platform.' },
+        measure: { title: 'The measurement', summary: 'The same latency box, before and after the change.' },
+      },
+      prompt: 'Improve the INP of the main menu and of the clicks on this page using modern web platform features, and keep it accessible.',
+      takeaway: 'Plan B is on the same page: the original and the improved versions, with the measurement.',
+      frameTitle: 'Demo: the test page, with the original and the improved versions',
+      notes: [
+        'Now, live. This is a test page we prepared: a ferry website that reproduces the cases we saw on Trasmed. The main menu is built with JavaScript on every click, and three tracking pixels listen to every click, with a much more expensive first click, as in the real trace. In the corner, a box measures the latency of each interaction with the Event Timing API, the same API that INP uses.',
+        'In Antigravity, with Modern Web Guidance installed, I ask it to improve the INP of the menu and the clicks using the platform, and to keep the page accessible. Watch which guides it searches for and retrieves: they should be the one on breaking up long tasks, with scheduler.yield(), and the one on the menu.',
+        'Then I reload the page and repeat the same clicks. In the reference version we prepared, the first click on the menu goes from about 220 milliseconds to about 30. And a warning, the one on the next slide: what we measure here is lab data; field data makes the call.',
+        'If the live demo fails, plan B is right here: the button opens the page with both versions, the original and the improved one, and the same measurement panel.',
+      ],
+    },
   },
 };

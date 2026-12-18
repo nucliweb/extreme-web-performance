@@ -64,5 +64,63 @@ export default {
         "Una distinció important: l'origen agrupa totes les pàgines d'un lloc, i la URL és una sola pàgina. Per tenir dades d'una URL cal prou trànsit; si no n'hi ha, PageSpeed Insights ens mostra les de l'origen. I si el lloc sencer no té prou visites, no hi ha dades: és el que passa amb la majoria de llocs de Menorca.",
       ],
     },
+    es: {
+      title: 'CrUX en la práctica',
+      tools: {
+        pagespeed: 'La consulta rápida: los datos de campo de una URL y de su origen, en móvil y escritorio, encima del informe de Lighthouse.',
+        'crux-vis': 'La evolución semana a semana, para ver si una métrica mejora o empeora.',
+        'crux-api': 'Los mismos datos para scripts, actualizados cada día. La comparativa de Menorca sale de aquí.',
+        devtools: 'El panel Performance pone los datos de CrUX al lado de nuestras medidas locales.',
+      },
+      scopesTitle: 'Origen o URL',
+      scopes: {
+        origin: {
+          label: 'Origen',
+          description: 'Todas las páginas del sitio, agregadas: por ejemplo, todo https://www.trasmed.com.',
+        },
+        url: {
+          label: 'URL',
+          description: 'Una sola página. Necesita suficiente tráfico; si no lo hay, PageSpeed Insights muestra el origen.',
+        },
+      },
+      takeaway: 'Sin suficientes visitas no hay datos: la mayoría de sitios de Menorca no aparecen en CrUX.',
+      notes: [
+        '¿Dónde encontramos estos datos de campo? CrUX es público, y lo podemos consultar de varias maneras según lo que necesitemos.',
+        'PageSpeed Insights es la consulta rápida: ponemos una dirección y, encima del informe de Lighthouse, nos muestra los datos de campo de esa URL y de su origen, para móvil y para escritorio. Es la parte de arriba, la que vale la pena mirar primero.',
+        'CrUX Vis muestra la evolución semana a semana. Es lo que usaremos para saber si un cambio ha mejorado las cosas para quien navega, o si una métrica empeora.',
+        'La CrUX API da los mismos datos para scripts, actualizados cada día con los últimos 28 días. De aquí sale la comparativa de sitios de Menorca que veremos a continuación.',
+        'Y Chrome DevTools, en el panel Performance, puede poner los datos de CrUX al lado de las medidas que hacemos en local. Es el puente entre el campo y el laboratorio.',
+        'Una distinción importante: el origen agrupa todas las páginas de un sitio, y la URL es una sola página. Para tener datos de una URL hace falta suficiente tráfico; si no lo hay, PageSpeed Insights nos muestra los del origen. Y si el sitio entero no tiene suficientes visitas, no hay datos: es lo que pasa con la mayoría de sitios de Menorca.',
+      ],
+    },
+    en: {
+      title: 'CrUX in practice',
+      tools: {
+        pagespeed: 'The quick check: field data for a URL and its origin, on mobile and desktop, above the Lighthouse report.',
+        'crux-vis': 'Week-by-week trends, to see whether a metric gets better or worse.',
+        'crux-api': 'The same data for scripts, updated daily. The Menorca comparison comes from here.',
+        devtools: 'The Performance panel puts CrUX data next to our local measurements.',
+      },
+      scopesTitle: 'Origin or URL',
+      scopes: {
+        origin: {
+          label: 'Origin',
+          description: 'All the pages of the site, aggregated: for example, all of https://www.trasmed.com.',
+        },
+        url: {
+          label: 'URL',
+          description: 'A single page. It needs enough traffic; without it, PageSpeed Insights shows the origin.',
+        },
+      },
+      takeaway: "Without enough visits there is no data: most Menorca sites don't appear in CrUX.",
+      notes: [
+        'Where do we find this field data? CrUX is public, and we can query it in several ways, depending on what we need.',
+        'PageSpeed Insights is the quick check: we enter an address and, above the Lighthouse report, it shows the field data for that URL and its origin, for mobile and for desktop. That top section is the one to look at first.',
+        "CrUX Vis shows the trend week by week. It's what we'll use to find out whether a change has made things better for visitors, or whether a metric is getting worse.",
+        "The CrUX API provides the same data for scripts, updated daily with the last 28 days. The comparison of Menorca sites we'll see next comes from here.",
+        "And Chrome DevTools, in the Performance panel, can put CrUX data next to the measurements we take locally. It's the bridge between field and lab.",
+        "One important distinction: the origin groups all the pages of a site, and the URL is a single page. A URL needs enough traffic to have its own data; without it, PageSpeed Insights shows the origin's data. And if the whole site doesn't have enough visits, there's no data at all: that's the case for most Menorca sites.",
+      ],
+    },
   },
 };

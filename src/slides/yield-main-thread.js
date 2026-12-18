@@ -85,5 +85,83 @@ const yieldToMain = () =>
         "I un avís: cedir no fa la feina més curta, la posa després del pintat. Si qui navega fa un altre clic just després, aquesta feina encara hi pot ser. Per això la feina llarga també s'ha de trossejar, cedint entre tros i tros.",
       ],
     },
+    es: {
+      title: 'INP: primero lo que se ve',
+      foundTitle: 'Qué encontramos',
+      factsLabel: 'Los scripts de seguimiento dentro de los clics de trasmed.com, en el móvil',
+      facts: {
+        toll: 'Peaje de cada clic, casi todo TikTok y GTM',
+        first: 'Primer clic de la visita, el 90 % de tres scripts de seguimiento',
+        blocked: 'El mismo clic, bloqueándolos',
+      },
+      why: 'Escuchan el clic ellos mismos: todos los manejadores van antes del pintado.',
+      fixTitle: 'Cómo podría mejorar',
+      fixSummary: 'Primero lo que se ve; el resto, después del pintado.',
+      code: [
+        { step: 4, code: `// Plan B donde no hay scheduler.yield()
+const yieldToMain = () =>
+  globalThis.scheduler?.yield?.() ??
+  new Promise((resolve) => setTimeout(resolve, 0));` },
+        { code: '' },
+        { code: "menuButton.addEventListener('click', async () => {" },
+        { step: 2, code: '  menu.showModal();      // lo que se ve' },
+        { step: 3, code: '  await yieldToMain();   // el navegador puede pintar' },
+        { step: 5, code: "  dataLayer.push({ event: 'menu_open' }); // después" },
+        { code: '});' },
+      ],
+      status: {
+        name: 'Disponibilidad limitada',
+        detail: 'Chrome y Firefox; en Safari, el plan B con setTimeout.',
+      },
+      pixels: 'Y los píxeles, sin escuchar el clic por su cuenta: los avisamos nosotros, después de ceder.',
+      takeaway: 'Ceder no hace el trabajo más corto: lo pone después del pintado.',
+      notes: [
+        'El otro caso que frena el INP de Trasmed son los scripts de seguimiento. En la sesión de Trasmed, cada clic paga un peaje de unos 20 milisegundos, casi todo de TikTok y Google Tag Manager. Y el primer clic de la visita, cuando se inicializan, paga 123, el 90 % de tres scripts de seguimiento. Si los bloqueamos, ese mismo clic baja a unos 7 milisegundos. No es una recomendación de quitarlos: es el límite de lo que podríamos ganar si no trabajaran dentro del clic.',
+        '¿Por qué cuentan para el INP? Porque escuchan el clic ellos mismos, y todos los manejadores de un clic se ejecutan en la misma tarea, antes de que el navegador pueda pintar la respuesta. Quien navega espera a que terminen todos.',
+        'La idea es ceder el hilo principal: hacer primero lo que se ve, dejar que el navegador pinte y hacer el resto después. scheduler.yield() hace exactamente eso: devuelve una promesa, y el código que viene después del await continúa en una tarea nueva, que pasa por delante de las demás tareas de la misma prioridad. El INP termina en el pintado, así que el trabajo que queda detrás ya no cuenta.',
+        'scheduler.yield() es el caso de disponibilidad limitada que hemos visto: Chrome y Firefox lo tienen, Safari todavía no. El plan B son tres líneas: si no existe, una promesa con setTimeout. También cede, pero la continuación hace cola con el resto de tareas, sin pasar por delante.',
+        'Ceder dentro de nuestro manejador no mueve los manejadores de los demás. Para los píxeles, la mejora es que no escuchen el clic por su cuenta: Meta, el de Facebook, y TikTok tienen una configuración automática que lo hace y que se puede desactivar. Entonces somos nosotros quienes los avisamos, después de ceder, como este dataLayer.push del ejemplo.',
+        'Y un aviso: ceder no hace el trabajo más corto, lo pone después del pintado. Si quien navega hace otro clic justo después, ese trabajo todavía puede estar ahí. Por eso el trabajo largo también hay que trocearlo, cediendo entre trozo y trozo.',
+      ],
+    },
+    en: {
+      title: 'INP: the visible part first',
+      foundTitle: 'What we find',
+      factsLabel: 'The tracking scripts inside the clicks on trasmed.com, on mobile',
+      facts: {
+        toll: 'Toll on every click, mostly TikTok and GTM',
+        first: 'First click of the visit, 90% of it from three tracking scripts',
+        blocked: 'The same click, with them blocked',
+      },
+      why: 'They listen to the click themselves: every handler runs before the paint.',
+      fixTitle: 'How it could improve',
+      fixSummary: 'The visible part first; the rest, after the paint.',
+      code: [
+        { step: 4, code: `// Fallback where there is no scheduler.yield()
+const yieldToMain = () =>
+  globalThis.scheduler?.yield?.() ??
+  new Promise((resolve) => setTimeout(resolve, 0));` },
+        { code: '' },
+        { code: "menuButton.addEventListener('click', async () => {" },
+        { step: 2, code: '  menu.showModal();      // what is visible' },
+        { step: 3, code: '  await yieldToMain();   // the browser can paint' },
+        { step: 5, code: "  dataLayer.push({ event: 'menu_open' }); // afterwards" },
+        { code: '});' },
+      ],
+      status: {
+        name: 'Limited availability',
+        detail: 'Chrome and Firefox; in Safari, the setTimeout fallback.',
+      },
+      pixels: 'And the pixels no longer listen to the click on their own: we notify them ourselves, after yielding.',
+      takeaway: 'Yielding does not make the work shorter: it moves it after the paint.',
+      notes: [
+        'The other thing holding back INP on Trasmed is tracking scripts. In the Trasmed session, every click pays a toll of about 20 milliseconds, mostly TikTok and Google Tag Manager. And the first click of the visit, when they initialize, pays 123, 90% of it from three tracking scripts. With them blocked, that same click drops to about 7 milliseconds. This is not a recommendation to remove them: it is the upper bound of what we could win if they did no work inside the click.',
+        'Why do they count for INP? Because they listen to the click themselves, and all the handlers of a click run in the same task, before the browser can paint the response. Visitors wait for all of them to finish.',
+        'The idea is to yield to the main thread: do what is visible first, let the browser paint, and do the rest afterwards. scheduler.yield() does exactly that: it returns a promise, and the code after the await continues in a new task, which goes ahead of other tasks of the same priority. INP ends at the paint, so the work left behind no longer counts.',
+        'scheduler.yield() is the case of limited availability we saw: Chrome and Firefox have it, Safari does not yet. The fallback is three lines: if it does not exist, a promise with setTimeout. It also yields, but the continuation queues up with the rest of the tasks instead of going ahead of them.',
+        "Yielding inside our handler does not move anyone else's handlers. For the pixels, the improvement is that they stop listening to the click on their own: the Meta (Facebook) and TikTok pixels have an automatic setting that does it, and it can be turned off. Then we are the ones who notify them, after yielding, like the dataLayer.push in the example.",
+        'And a warning: yielding does not make the work shorter, it moves it after the paint. If someone clicks again right after, that work may still be there. That is why long work also has to be split into chunks, yielding between one chunk and the next.',
+      ],
+    },
   },
 };

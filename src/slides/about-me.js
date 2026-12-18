@@ -51,5 +51,29 @@ export default {
         "Soc Web Performance Artisan: em dedico al rendiment web, i m'agrada fer-ho amb la cura d'un artesà. Vaig fundar PerfReviews, on ajudem empreses perquè els seus webs carreguin i responguin més de pressa. Soc Google Developer Expert en tecnologies web, organitzo el GDG Girona i soc soci de GeeksCAT. Em trobareu a joanleon.dev, LinkedIn, X i Bluesky.",
       ],
     },
+    es: {
+      photoAlt: 'Joan León, en blanco y negro, con gafas y barba, mirando una pantalla en el Performance Help Desk de performance.now().',
+      logos: {
+        perfreviews: 'Fundador de PerfReviews',
+        gde: 'Google Developer Expert en Web Technologies',
+        gdgGirona: 'Organizador del GDG Girona',
+        geekscat: 'Socio de GeeksCAT',
+      },
+      notes: [
+        'Soy Web Performance Artisan: me dedico al rendimiento web, y me gusta hacerlo con el cuidado de un artesano. Fundé PerfReviews, donde ayudamos a empresas a que sus webs carguen y respondan más rápido. Soy Google Developer Expert en tecnologías web, organizo el GDG Girona y soy socio de GeeksCAT. Me encontraréis en joanleon.dev, LinkedIn, X y Bluesky.',
+      ],
+    },
+    en: {
+      photoAlt: 'Joan León, in black and white, with glasses and a beard, looking at a screen at the Performance Help Desk of performance.now().',
+      logos: {
+        perfreviews: 'Founder of PerfReviews',
+        gde: 'Google Developer Expert in Web Technologies',
+        gdgGirona: 'Organizer of GDG Girona',
+        geekscat: 'Member of GeeksCAT',
+      },
+      notes: [
+        "I'm a Web Performance Artisan: I work on web performance, and I like to do it with the care of a craftsman. I founded PerfReviews, where we help companies make their websites load and respond faster. I'm a Google Developer Expert in Web Technologies, I organize GDG Girona and I'm a member of GeeksCAT. You can find me at joanleon.dev, LinkedIn, X and Bluesky.",
+      ],
+    },
   },
 };

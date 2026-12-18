@@ -39,7 +39,7 @@ const heart = html`<svg class="chat-heart" aria-hidden="true" viewBox="0 0 24 24
 export default {
   id: 'talk-origin',
   section: 'opening',
-  render: ({ t }) => {
+  render: ({ t, lang }) => {
     const card = t.card;
     return html`
     <h2>${t.title}</h2>
@@ -47,7 +47,7 @@ export default {
       <div class="origin-start">
         <article class="event-card" aria-label="${card.label}">
           <p class="event-time"><span>${card.time}</span> <span class="event-duration">${card.duration}</span></p>
-          <h3 class="event-title">${marked(card.title)}</h3>
+          <h3 class="event-title"${lang === 'ca' ? '' : html` lang="ca"`}>${marked(card.title)}</h3>
           <p class="event-speaker">${card.speaker}</p>
           <p class="event-description">${marked(card.description)}</p>
           <p class="event-place">${card.place}</p>
@@ -101,6 +101,72 @@ export default {
         "Abans de començar, una confessió: el títol d'aquesta xerrada no el vaig proposar jo. El 22 de novembre vaig veure a l'agenda del DevFest una xerrada meva que es deia «Web Performance extrem i noves fronteres del Frontend», i li vaig preguntar a l'Alex Alemany si me l'havia passat ell.",
         "La resposta va ser que no: en Sergi i en Guillem l'havien posat d'exemple mentre feien el web, i es podia canviar. Però m'agradava massa per canviar-lo, i li vaig dir que intentaria que la xerrada fos extrema de debò. Repte acceptat.",
         "D'aquell títol d'exemple surten els tres blocs: les Core Web Vitals de la descripció, la part extrema, i les noves fronteres del frontend, que són els estàndards moderns de la plataforma. El títol oficial ho diu amb altres paraules, però la idea és la mateixa.",
+      ],
+    },
+    es: {
+      title: 'De dónde sale esta charla',
+      card: {
+        label: 'La charla en la agenda del DevFest Menorca',
+        time: '17:55–18:35',
+        duration: '40 min',
+        title: 'Web Performance {extrem:extrem} i {modern:noves fronteres del Frontend}',
+        speaker: 'Joan León',
+        description: 'Técnicas clave de medición, {cwv:Core Web Vitals} y cómo acelerar al máximo experiencias de usuario.',
+        place: 'Auditorio',
+      },
+      chatLabel: 'Conversación con Alex Alemany',
+      with: 'Alex Alemany',
+      date: '22 de noviembre',
+      senders: { joan: 'Joan:', alex: 'Alex:' },
+      turns: [
+        ['¡Hola, crack!', '¿Este título tan chulo te lo pasé yo?'],
+        ['¡Buenos días! No, supongo que lo pusieron ellos cuando hacían la web', 'Sergi y guillem'],
+        ['¡Mola mucho!'],
+        ['Pero bueno, está abierto a cambios, obviamente xD no sabía que habían puesto un ejemplo', 'Ah, mira jajajj'],
+        ['A ver si consigo que sea extremo', '¡Reto aceptado!'],
+        ['¡A tope! Jaja'],
+      ],
+      quote: { reply: 'En respuesta a', from: 'Joan León', text: '¡Mola mucho!' },
+      stickerAlt: 'Adhesivo: una cara que ríe hasta llorar',
+      reaction: 'Alex reacciona con un corazón.',
+      outcome: 'Un título de ejemplo y un reto aceptado: de aquí salen los tres bloques de la charla.',
+      notes: [
+        'Antes de empezar, una confesión: el título de esta charla no lo propuse yo. El 22 de noviembre vi en la agenda del DevFest una charla mía que se llamaba «Web Performance extrem i noves fronteres del Frontend» («Web Performance extremo y nuevas fronteras del Frontend»), y le pregunté a Alex Alemany si me lo había pasado él.',
+        'La respuesta fue que no: Sergi y Guillem lo habían puesto de ejemplo mientras hacían la web, y se podía cambiar. Pero me gustaba demasiado para cambiarlo, y le dije que intentaría que la charla fuera extrema de verdad. Reto aceptado.',
+        'De aquel título de ejemplo salen los tres bloques: las Core Web Vitals de la descripción, la parte extrema, y las nuevas fronteras del frontend, que son los estándares modernos de la plataforma. El título oficial lo dice con otras palabras, pero la idea es la misma.',
+      ],
+    },
+    en: {
+      title: 'Where this talk comes from',
+      card: {
+        label: 'The talk in the DevFest Menorca agenda',
+        time: '17:55–18:35',
+        duration: '40 min',
+        title: 'Web Performance {extrem:extrem} i {modern:noves fronteres del Frontend}',
+        speaker: 'Joan León',
+        description: 'Key measurement techniques, {cwv:Core Web Vitals} and how to make user experiences as fast as possible.',
+        place: 'Auditorium',
+      },
+      chatLabel: 'Chat with Alex Alemany',
+      with: 'Alex Alemany',
+      date: '22 November',
+      senders: { joan: 'Joan:', alex: 'Alex:' },
+      turns: [
+        ['Hey, legend!', 'Did I send you this cool title?'],
+        ['Morning! No, I guess they put it there when they were building the website', 'Sergi and guillem'],
+        ['Love it!'],
+        ["But anyway, it's open to change, obviously xD didn't know they'd put in a placeholder", 'Oh look hahahh'],
+        ["Let's see if I can make it extreme", 'Challenge accepted!'],
+        ['Go for it! Haha'],
+      ],
+      quote: { reply: 'Replying to', from: 'Joan León', text: 'Love it!' },
+      stickerAlt: 'Sticker: a face laughing to tears',
+      reaction: 'Alex reacts with a heart.',
+      outcome: 'A placeholder title and a challenge accepted: that is where the three parts of the talk come from.',
+      notes: [
+        'Before we start, a confession: I did not come up with the title of this talk. On 22 November I saw a talk of mine on the DevFest agenda called “Web Performance extrem i noves fronteres del Frontend” (“Extreme web performance and new frontiers of the frontend”), and I asked Alex Alemany whether he had given me the title.',
+        'He had not: Sergi and Guillem had put it there as a placeholder while they were building the website, and it could be changed. But I liked it too much to change it, and I told him I would try to make the talk truly extreme. Challenge accepted.',
+        'The three parts come from that placeholder title: the Core Web Vitals in the description, the extreme part, and the new frontiers of the frontend, which are the modern standards of the platform. The official title says it in other words, but the idea is the same.',
       ],
     },
   },

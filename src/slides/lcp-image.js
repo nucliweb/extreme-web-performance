@@ -81,5 +81,67 @@ export default {
         "Un matís: aquesta traça es va gravar amb la memòria cau plena, i la imatge va trigar 2 mil·lisegons a carregar. Sense memòria cau, el retard seria el mateix, i a més s'hi sumaria la descàrrega.",
       ],
     },
+    es: {
+      title: 'LCP: la imagen que el navegador espera',
+      foundTitle: 'Qué encontramos',
+      factsLabel: 'La imagen del LCP de la portada de trasmed.com, en el móvil',
+      facts: {
+        delay: 'Retraso de carga de la imagen, después del primer byte',
+        priority: 'Prioridad con la que se pide',
+        low: 'Baja',
+        lcp: 'LCP, con la caché llena',
+      },
+      why: 'La imagen del LCP lleva loading="lazy": el navegador no la pide hasta que sabe dónde está.',
+      fixTitle: 'Cómo podría mejorar',
+      fixSummary: 'La imagen del LCP, sin lazy y con prioridad alta.',
+      code: `<img src="mallorca.jpg.webp" alt="…"
+     width="640" height="360"
+     fetchpriority="high">`,
+      statuses: { newly: 'Baseline Newly', widely: 'Baseline Widely' },
+      options: {
+        lazy: 'Ningún loading="lazy" en la imagen del LCP: en las de debajo de la pantalla, sí.',
+        priority: 'fetchpriority="high": que la pida entre las primeras.',
+        sizes: 'srcset y sizes en las tarjetas: no 1920 × 1080 para mostrarlas a 116 px.',
+      },
+      takeaway: 'Lazy es para lo que no se ve; el LCP es, por definición, lo que más se ve.',
+      notes: [
+        'Volvemos a la carga de Trasmed. El LCP es una imagen, y el tiempo que se pierde es el de la imagen esperando: 280 milisegundos después del primer byte, y pedida con prioridad baja.',
+        'La causa es un atributo: loading lazy. Es una buena práctica para las imágenes de debajo de la pantalla, pero en la imagen del LCP hace que el navegador no la pida hasta que ha calculado el layout, y con prioridad baja. Muchos componentes de imagen lo ponen por defecto.',
+        '¿Cómo podría mejorar? En la imagen del LCP, ningún loading lazy, y fetchpriority high para que el navegador la pida entre las primeras. fetchpriority es Baseline Newly available desde octubre de 2024; donde no está, el navegador ignora el atributo y no se rompe nada: es mejora progresiva por sí sola.',
+        'Y ya que estamos: las imágenes de las tarjetas de ofertas son de 1920 por 1080, unos 200 kB cada una, para mostrarlas a unos 116 píxeles CSS de ancho, unos 350 píxeles reales en un móvil de densidad 3. Con srcset y sizes, que son Baseline Widely available desde hace años, el navegador elige el tamaño que necesita.',
+        'Un matiz: esta traza se grabó con la caché llena, y la imagen tardó 2 milisegundos en cargar. Sin caché, el retraso sería el mismo, y además se sumaría la descarga.',
+      ],
+    },
+    en: {
+      title: 'LCP: the image the browser waits for',
+      foundTitle: 'What we find',
+      factsLabel: 'The LCP image of the trasmed.com home page, on mobile',
+      facts: {
+        delay: 'Image load delay, after the first byte',
+        priority: 'Priority it is requested with',
+        low: 'Low',
+        lcp: 'LCP, with a warm cache',
+      },
+      why: 'The LCP image has loading="lazy": the browser does not request it until it knows where it is.',
+      fixTitle: 'How it could improve',
+      fixSummary: 'The LCP image, without lazy and with high priority.',
+      code: `<img src="mallorca.jpg.webp" alt="…"
+     width="640" height="360"
+     fetchpriority="high">`,
+      statuses: { newly: 'Baseline Newly', widely: 'Baseline Widely' },
+      options: {
+        lazy: 'No loading="lazy" on the LCP image: on images below the fold, yes.',
+        priority: 'fetchpriority="high": so it is among the first requests.',
+        sizes: 'srcset and sizes on the cards: not 1920 × 1080 to show them at 116 px.',
+      },
+      takeaway: 'Lazy is for what is not visible; the LCP is, by definition, the most visible thing.',
+      notes: [
+        'Back to the Trasmed load. The LCP is an image, and the time lost is the image waiting: 280 milliseconds after the first byte, and requested with low priority.',
+        'The cause is one attribute: loading lazy. It is good practice for images below the fold, but on the LCP image it makes the browser hold the request until it has computed the layout, and then request it with low priority. Many image components set it by default.',
+        'How could it improve? On the LCP image, no loading lazy, and fetchpriority high so the browser requests it among the first. fetchpriority has been Baseline Newly available since October 2024; where it is not supported, the browser ignores the attribute and nothing breaks: it is progressive enhancement on its own.',
+        'And while we are at it: the images on the offer cards are 1920 by 1080, about 200 kB each, to show them about 116 CSS pixels wide, about 350 device pixels on a phone with a pixel density of 3. With srcset and sizes, Baseline Widely available for years, the browser picks the size it needs.',
+        'A caveat: this trace was recorded with a warm cache, and the image took 2 milliseconds to load. Without the cache, the delay would be the same, plus the download time.',
+      ],
+    },
   },
 };

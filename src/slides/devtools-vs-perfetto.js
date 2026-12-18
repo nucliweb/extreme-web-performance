@@ -68,5 +68,71 @@ export default {
         'En resum: DevTools per entendre una interacció; Perfetto quan la pregunta és sobre moltes.',
       ],
     },
+    es: {
+      title: '¿DevTools o Perfetto?',
+      cards: {
+        devtools: {
+          label: 'Panel Performance de DevTools',
+          title: 'Quédate si…',
+          reasons: [
+            'La pregunta es sobre una carga o una interacción',
+            'Tienes que llegar a la función y al código, con source maps',
+            'Quieres el desglose del LCP o del INP, y los insights',
+            'Lo tienes que explicar a alguien que no conoce las trazas',
+          ],
+        },
+        perfetto: {
+          label: 'Perfetto UI',
+          title: 'Pásate si…',
+          reasons: [
+            'La pregunta es sobre muchos eventos: todos los clics, todas las tareas',
+            'Tienes que comparar trazas: antes y después, muchas sesiones',
+            'Tienes que mirar otros procesos o hilos: el navegador, la GPU, el compositor',
+            'Quieres una consulta que se pueda repetir, incluso en la integración continua',
+          ],
+        },
+      },
+      takeaway: 'DevTools para entender una interacción; Perfetto cuando la pregunta es sobre muchas.',
+      frameTitle: 'Demo: DevTools o Perfetto, cinco preguntas sobre los clics de Trasmed',
+      notes: [
+        '¿Cómo elegimos la herramienta? DevTools responde por qué es lenta esta interacción, y llega más abajo que Perfetto: hasta la función y el script, con el desglose del INP y los insights. Es la primera herramienta, casi siempre.',
+        'Perfetto entra cuando la pregunta cambia: si pasa en todos los clics, cuánto cuesta cada proveedor en toda la sesión, si hemos mejorado entre dos trazas. También cuando hay que mirar fuera del hilo principal de la página: el proceso del navegador, la GPU o el compositor.',
+        'La demo repasa las cinco preguntas del caso de Trasmed, una por pestaña, y en cada una dice qué herramienta responde y qué queda fuera. En la última, la de fuera del hilo principal, la respuesta es que aquí no hace falta: la presentación dura entre 0 y 11 milisegundos. Saber cuándo no hace falta abrir una herramienta también es usarla bien.',
+        'En resumen: DevTools para entender una interacción; Perfetto cuando la pregunta es sobre muchas.',
+      ],
+    },
+    en: {
+      title: 'DevTools or Perfetto?',
+      cards: {
+        devtools: {
+          label: 'DevTools Performance panel',
+          title: 'Stay there if…',
+          reasons: [
+            'The question is about one load or one interaction',
+            'You need to get down to the function and the code, with source maps',
+            'You want the LCP or INP breakdown, and the insights',
+            "You have to explain it to someone who doesn't know traces",
+          ],
+        },
+        perfetto: {
+          label: 'Perfetto UI',
+          title: 'Move to it if…',
+          reasons: [
+            'The question is about many events: every click, every task',
+            'You need to compare traces: before and after, many sessions',
+            'You need to look at other processes or threads: the browser, the GPU, the compositor',
+            'You want a query you can repeat, even in continuous integration',
+          ],
+        },
+      },
+      takeaway: 'DevTools to understand one interaction; Perfetto when the question is about many.',
+      frameTitle: 'Demo: DevTools or Perfetto, five questions about the Trasmed clicks',
+      notes: [
+        'How do we pick the tool? DevTools answers why this interaction is slow, and it goes deeper than Perfetto: down to the function and the script, with the INP breakdown and the insights. It is the first tool, almost always.',
+        'Perfetto comes in when the question changes: whether it happens on every click, how much each provider costs over the whole session, whether we improved between two traces. Also when we need to look outside the main thread of the page: the browser process, the GPU or the compositor.',
+        "The demo goes through the five questions of the Trasmed case, one per tab, and for each one it says which tool answers it and what is left out. In the last one, about what happens outside the main thread, the answer is that we don't need it here: presentation takes between 0 and 11 milliseconds. Knowing when not to open a tool is also part of using it well.",
+        'In short: DevTools to understand one interaction; Perfetto when the question is about many.',
+      ],
+    },
   },
 };

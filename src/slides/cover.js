@@ -39,5 +39,25 @@ export default {
         'La xerrada té tres parts. Primer, les Core Web Vitals, perquè tothom parteixi de la mateixa base. Després, la part extrema: traces reals amb Chrome DevTools i Perfetto. I per acabar, la part moderna: cap a on evoluciona la plataforma i com ens ajuda a resoldre problemes de rendiment.',
       ],
     },
+    es: {
+      title: 'Optimización de rendimiento web {extrem:extremo}, {cwv:Core Web Vitals} y la evolución de los estándares {modern:modernos} de frontend',
+      byline: 'Joan León',
+      description:
+        'Análisis a fondo de trazas con Chrome DevTools y Perfetto, Core Web Vitals y estándares modernos de frontend con Modern Web Guidance. Charla de Joan León en el DevFest Menorca 2026.',
+      notes: [
+        'Hola a todos. Soy Joan León y esta charla va de rendimiento web cuando las herramientas habituales ya no explican por qué una página va lenta.',
+        'La charla tiene tres partes. Primero, las Core Web Vitals, para que todo el mundo parta de la misma base. Después, la parte extrema: trazas reales con Chrome DevTools y Perfetto. Y para acabar, la parte moderna: hacia dónde evoluciona la plataforma y cómo nos ayuda a resolver problemas de rendimiento.',
+      ],
+    },
+    en: {
+      title: '{extrem:Extreme} web performance optimization, {cwv:Core Web Vitals} and the evolution of {modern:modern} frontend standards',
+      byline: 'Joan León',
+      description:
+        'An in-depth look at traces with Chrome DevTools and Perfetto, Core Web Vitals and modern frontend standards with Modern Web Guidance. A talk by Joan León at DevFest Menorca 2026.',
+      notes: [
+        "Hi everyone. I'm Joan León, and this talk is about web performance when the usual tools no longer explain why a page is slow.",
+        'The talk has three parts. First, the Core Web Vitals, so that everyone starts from the same base. Then the extreme part: real traces with Chrome DevTools and Perfetto. And to finish, the modern part: where the platform is going and how it helps us solve performance problems.',
+      ],
+    },
   },
 };

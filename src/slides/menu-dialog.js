@@ -107,5 +107,89 @@ export default {
         "No us donaré una xifra de millora d'aquest menú, perquè no és el nostre codi. Però a la pàgina de prova que hem preparat, al final del bloc, farem aquest canvi i el mesurarem.",
       ],
     },
+    es: {
+      title: 'INP: un menú que no hace falta construir',
+      foundTitle: 'Qué encontramos',
+      factsLabel: 'El clic en el menú principal de trasmed.com, en el móvil',
+      facts: {
+        tap: 'Del clic al pintado',
+        code: 'Código de la web dentro del clic',
+        built: 'Elementos que se crean al abrirlo y se borran al cerrarlo',
+      },
+      alreadyAccessible: 'Y ya es accesible: el foco entra en él y Esc lo cierra.',
+      fixTitle: 'Cómo podría mejorar',
+      fixSummary: 'El menú, en el HTML desde el principio: al hacer clic, el navegador solo lo abre.',
+      code: {
+        html: `<button commandfor="menu" command="show-modal">Menú</button>
+<dialog id="menu" aria-label="Menú principal">
+  <button commandfor="menu" command="close">Cerrar</button>
+  <nav>…</nav>
+</dialog>`,
+        css: 'html:has(#menu[open]) { overflow: hidden; }',
+      },
+      table: {
+        caption: 'Lo que hace el componente del menú y la pieza de la plataforma que lo hace, con su estado Baseline',
+        need: 'Lo que hace el menú',
+        platform: 'La plataforma',
+      },
+      needs: {
+        open: 'Se abre desde el botón',
+        modal: 'Modal: foco dentro, el resto inerte, Esc lo cierra',
+        scroll: 'La página de detrás no hace scroll',
+        animate: 'Anima la entrada',
+      },
+      statuses: { newly: 'Newly', widely: 'Widely' },
+      takeaway: 'Lo que hace el componente, la plataforma ya lo sabe hacer: nuestro código sale del clic.',
+      notes: [
+        'Volvemos al clic en el menú de Trasmed, el más lento de la sesión: 171 milisegundos del clic al pintado, y 80 eran código de la propia web. Hemos mirado qué hace este código en la web real, con un móvil emulado. El menú está bien hecho: es un diálogo modal, el foco entra en él y la tecla Esc lo cierra. Pero no está en la página: se construye en el momento del clic, con 92 elementos nuevos, y se borra al cerrarlo. Cada vez que lo abrimos, el componente de JavaScript vuelve a hacer todo el trabajo dentro del clic.',
+        '¿Cómo podría mejorar? Que el menú esté en el HTML desde el principio, dentro de un elemento dialog. Al hacer clic en el botón, el navegador solo tiene que abrirlo: no hay ningún elemento nuevo que crear ni ningún componente que montar.',
+        'Y todo lo que hace el componente, la plataforma ya lo sabe hacer. showModal abre el diálogo como modal: el foco entra en él, el resto de la página queda inerte, Esc lo cierra y, al cerrarlo, el foco vuelve al botón. Es Baseline Widely available. Si el menú no fuera modal, por ejemplo un desplegable, el equivalente sería el atributo popover, que es Baseline Newly available.',
+        'Para abrirlo sin JavaScript están los Invoker Commands: los atributos commandfor y command del botón. Son Baseline Newly available desde diciembre de 2025, y el plan B es una línea de JavaScript que llame a showModal. Esta misma presentación los usa para abrir la consulta SQL de Perfetto.',
+        'Para que la página de detrás no haga scroll basta con una regla de CSS con :has(). Y para animar la entrada, @starting-style, sin ninguna librería.',
+        'No os daré una cifra de mejora de este menú, porque no es nuestro código. Pero en la página de prueba que hemos preparado, al final del bloque, haremos este cambio y lo mediremos.',
+      ],
+    },
+    en: {
+      title: 'INP: a menu that needs no building',
+      foundTitle: 'What we find',
+      factsLabel: 'The click on the main menu of trasmed.com, on mobile',
+      facts: {
+        tap: 'From click to paint',
+        code: "Site's own code inside the click",
+        built: 'Elements created on open and deleted on close',
+      },
+      alreadyAccessible: 'And it is already accessible: focus moves into it and Esc closes it.',
+      fixTitle: 'How it could improve',
+      fixSummary: 'The menu in the HTML from the start: on click, the browser only opens it.',
+      code: {
+        html: `<button commandfor="menu" command="show-modal">Menu</button>
+<dialog id="menu" aria-label="Main menu">
+  <button commandfor="menu" command="close">Close</button>
+  <nav>…</nav>
+</dialog>`,
+        css: 'html:has(#menu[open]) { overflow: hidden; }',
+      },
+      table: {
+        caption: 'What the menu component does and the platform piece that does it, with its Baseline status',
+        need: 'What the menu does',
+        platform: 'The platform',
+      },
+      needs: {
+        open: 'Opens from the button',
+        modal: 'Modal: focus inside, the rest inert, Esc closes it',
+        scroll: 'The page behind does not scroll',
+        animate: 'Animates the entrance',
+      },
+      statuses: { newly: 'Newly', widely: 'Widely' },
+      takeaway: 'The platform already does what the component does: our code moves out of the click.',
+      notes: [
+        "Back to the click on the Trasmed menu, the slowest of the session: 171 milliseconds from click to paint, and 80 of them were the site's own code. We looked at what that code does on the live site, with an emulated phone. The menu is well built: it is a modal dialog, focus moves into it and the Esc key closes it. But it is not in the page: it is built at the moment of the click, with 92 new elements, and deleted on close. Every time we open it, the JavaScript component does all the work again inside the click.",
+        'How could it improve? With the menu in the HTML from the start, inside a dialog element. When someone clicks the button, the browser only has to open it: there are no new elements to create and no component to mount.',
+        'And the platform already does everything the component does. showModal opens the dialog as a modal: focus moves into it, the rest of the page becomes inert, Esc closes it and, on close, focus returns to the button. It is Baseline Widely available. If the menu were not modal, a dropdown for example, the equivalent would be the popover attribute, which is Baseline Newly available.',
+        'To open it without JavaScript there are Invoker Commands: the commandfor and command attributes of the button. They have been Baseline Newly available since December 2025, and the fallback is one line of JavaScript that calls showModal. This very deck uses them to open the Perfetto SQL query.',
+        'To stop the page behind from scrolling, one CSS rule with :has() is enough. And to animate the entrance, @starting-style, with no library.',
+        'I will not give you an improvement figure for this menu, because it is not our code. But on the test page we prepared, at the end of the block, we will make this change and measure it.',
+      ],
+    },
   },
 };

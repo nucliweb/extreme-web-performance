@@ -42,5 +42,39 @@ export default {
         "Incrustar un vídeo és habitual, i no és cap error. La pregunta és una altra: cal carregar-lo tan aviat, abans que qui navega l'hagi vist i abans que hagi decidit res sobre les galetes?",
       ],
     },
+    es: {
+      title: 'YouTube, antes de ningún consentimiento',
+      alt: 'Panel Network de Chrome DevTools con balearia.com en un iPhone emulado y el banner de cookies todavía abierto. El filtro es «youtube» y las peticiones se agrupan por frame: una imagen youtube.png y cuatro frames de www.youtube.com, marcados. En la barra inferior, también marcado: 27 de 282 peticiones, 2.321 kB de 10.629 kB transferidos y 9.362 kB de 29.645 kB de recursos.',
+      caption: 'balearia.com/es en un iPhone emulado, antes de aceptar las cookies. Filtro: «youtube».',
+      factsLabel: 'Peticiones con «youtube» en la URL, antes del consentimiento',
+      facts: {
+        requests: 'Peticiones, de {total}',
+        transferred: 'Transferido, de {total}: el {share}',
+        resources: 'Recursos descomprimidos, de {total}: el {share}',
+      },
+      takeaway: 'Antes de ningún clic y de ninguna decisión sobre las cookies, YouTube ya es una quinta parte de los bytes de la portada.',
+      notes: [
+        'La traza no es la única evidencia. En el panel Network, antes de aceptar las cookies y filtrando por «youtube», ya hay 27 peticiones: 2,3 MB transferidos, una quinta parte de toda la carga, y 9,4 MB de recursos una vez descomprimidos.',
+        'Agrupando las peticiones por frame se ve de dónde salen: cuatro frames de www.youtube.com. En la página hay dos iframes con el mismo vídeo, uno para el móvil y otro para el escritorio, y los dos se cargan.',
+        'Incrustar un vídeo es habitual, y no es ningún error. La pregunta es otra: ¿hace falta cargarlo tan pronto, antes de que quien navega lo haya visto y antes de que haya decidido nada sobre las cookies?',
+      ],
+    },
+    en: {
+      title: 'YouTube, before any consent',
+      alt: 'Network panel of Chrome DevTools with balearia.com on an emulated iPhone and the cookie banner still open. The filter is “youtube” and the requests are grouped by frame: a youtube.png image and four www.youtube.com frames, marked. In the bottom bar, also marked: 27 of 282 requests, 2,321 kB of 10,629 kB transferred and 9,362 kB of 29,645 kB of resources.',
+      caption: 'balearia.com/es on an emulated iPhone, before accepting cookies. Filter: “youtube”.',
+      factsLabel: 'Requests with “youtube” in the URL, before consent',
+      facts: {
+        requests: 'Requests, of {total}',
+        transferred: 'Transferred, of {total}: {share}',
+        resources: 'Decompressed resources, of {total}: {share}',
+      },
+      takeaway: 'Before any click and before any decision about cookies, YouTube is already a fifth of the bytes of the home page.',
+      notes: [
+        'The trace is not the only evidence. In the Network panel, before accepting cookies and filtering by “youtube”, there are already 27 requests: 2.3 MB transferred, a fifth of the whole load, and 9.4 MB of resources once decompressed.',
+        'Grouping the requests by frame shows where they come from: four www.youtube.com frames. The page has two iframes with the same video, one for mobile and one for desktop, and both of them load.',
+        "Embedding a video is common, and it's not a mistake. The question is a different one: does it need to load that early, before visitors have seen it and before they have decided anything about cookies?",
+      ],
+    },
   },
 };

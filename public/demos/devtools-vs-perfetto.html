@@ -318,7 +318,7 @@ const ORIGINS = ["tiktok", "facebook", "gtm", "antibots", "trasmed", "other", "n
 const PHASES = ["delay", "processing", "presentation"];
 const QUESTIONS = ["which", "why", "all", "better", "beyond"];
 
-// Interface text, Catalan first. The demo takes ?lang=es.
+// Interface text, Catalan first. The demo takes ?lang=es or ?lang=en.
 const T = {
   ca: {
     title: "DevTools Performance o Perfetto: fins on arriba cadascun",
@@ -381,7 +381,7 @@ const T = {
     sqlSummary: "La consulta SQL de Perfetto",
     rating: { ok: "Responde bien", warn: "Responde con esfuerzo", bad: "No responde" },
     origins: { tiktok: "TikTok Pixel", facebook: "Facebook Pixel", gtm: "Google Tag Manager", antibots: "Antibots (stormcaster.js)", trasmed: "Código de Trasmed", other: "Otros", none: "Sin autor" },
-    phases: { delay: "Retardo de entrada", processing: "Procesamiento", presentation: "Presentación" },
+    phases: { delay: "Retraso de entrada", processing: "Procesamiento", presentation: "Presentación" },
     clicks: { next1: "1. Siguiente tarjeta (primer clic)", next: "2. Siguiente tarjeta", prev: "3. Tarjeta anterior", dot5: "4. Diapositiva 5", menu: "5. Menú principal" },
     runs: { with1: "Con rastreadores, sesión 1", with2: "Con rastreadores, sesión 2", with3: "Con rastreadores, sesión 3", without1: "Sin rastreadores, sesión 1", without2: "Sin rastreadores, sesión 2" },
     views: { samples: "DevTools: muestras de JS", calls: "Perfetto: FunctionCall" },
@@ -390,7 +390,7 @@ const T = {
     questions: {
       which: {
         tab: "1. ¿Qué clic es lento?",
-        devtools: ["ok", "La pista Interactions marca cada clic y lo desglosa en retardo de entrada, procesamiento y presentación, con los umbrales de INP."],
+        devtools: ["ok", "La pista Interactions marca cada clic y lo desglosa en retraso de entrada, procesamiento y presentación, con los umbrales de INP."],
         perfetto: ["warn", "Tiene los eventos EventTiming en bruto, sin desglose: las fases las tienes que calcular tú."],
         verdict: ["t-ok", "<strong>Quédate en DevTools.</strong> Los dos clics lentos, de 152 y 168 ms, son de <strong>procesamiento</strong>: el tiempo se lo llevan los manejadores del clic, no la entrada ni la presentación."],
       },
@@ -398,7 +398,7 @@ const T = {
         tab: "2. ¿Por qué tarda tanto?",
         devtools: ["ok", "El flame chart mezcla las muestras de JavaScript con los eventos y atribuye cada milisegundo a un script: TikTok 62,5 ms, Facebook 40,4 ms, Google Tag Manager 7,5 ms. El código del carrusel, 1,8 ms."],
         perfetto: ["warn", "Ve las llamadas (FunctionCall) con la URL del script, pero las muestras de esta traza no la llevan: 42,9 ms de microtareas se quedan sin autor. DevTools sabe que son de TikTok."],
-        verdict: ["t-ok", "<strong>Quédate en DevTools.</strong> Para entender una interacción llega más abajo: hasta la función y el script, con source maps y enlace al código. Aquí, el 90% del primer clic es de tres rastreadores."],
+        verdict: ["t-ok", "<strong>Quédate en DevTools.</strong> Para entender una interacción llega más abajo: hasta la función y el script, con source maps y enlace al código. Aquí, el 90 % del primer clic es de tres rastreadores."],
       },
       all: {
         tab: "3. ¿Pasa en todos los clics?",
@@ -410,13 +410,64 @@ const T = {
         tab: "4. ¿Hemos mejorado?",
         devtools: ["warn", "Abres cada traza y comparas a ojo. Con dos trazas se puede; con diez, no."],
         perfetto: ["ok", "La misma consulta en cada traza (o en todas a la vez, con trace_processor) da números comparables de antes y después."],
-        verdict: ["t-neutral", "<strong>Perfetto.</strong> Sin los tres rastreadores, los manejadores del primer clic pasan de <strong>122–126 ms a 7–8 ms</strong> en todas las sesiones. Es un límite superior: lo que ganaríamos si no hicieran trabajo dentro del clic, no una recomendación de quitarlos. La solución realista es apartarlos de la interacción, y eso es el bloque Modern."],
+        verdict: ["t-neutral", "<strong>Perfetto.</strong> Sin los tres rastreadores, los manejadores del primer clic pasan de <strong>122–126 ms a 7–8 ms</strong> en todas las sesiones. Es un límite superior: lo que ganaríamos si no hicieran trabajo dentro del clic, no una recomendación de quitarlos. La solución realista es apartarlos de la interacción, y eso es el bloque Moderno."],
       },
       beyond: {
-        tab: "5. ¿Y fuera del main thread?",
+        tab: "5. ¿Y fuera del hilo principal?",
         devtools: ["ok", "Muestra la presentación de cada interacción y los hilos de raster y de GPU de la página. Aquí la presentación es de 0 a 11 ms."],
         perfetto: ["ok", "Tiene el camino entero del dedo al píxel (EventLatency, el proceso del navegador, Viz), si la traza se graba con las categorías de entrada."],
-        verdict: ["t-warn", "<strong>No hace falta ir más allá.</strong> La presentación es de 0 a 11 ms: el problema está en el main thread. Abrir aquí el camino entero solo impresionaría. Y ojo: con entrada sintética (Playwright, el MCP de DevTools) las etapas del navegador no son las de un dedo real."],
+        verdict: ["t-warn", "<strong>No hace falta ir más allá.</strong> La presentación es de 0 a 11 ms: el problema está en el hilo principal. Abrir aquí el camino entero solo impresionaría. Y ojo: con entrada sintética (Playwright, el MCP de DevTools) las etapas del navegador no son las de un dedo real."],
+      },
+    },
+    detailSep: ", ",
+    ms: "ms",
+  },
+  en: {
+    title: "DevTools Performance or Perfetto: how far each one goes",
+    tabsLabel: "Question",
+    toolsLabel: "What each tool answers",
+    dataLabel: "The data",
+    legendOrigins: "Time by origin",
+    legendPhases: "Interaction phases",
+    sqlSummary: "The Perfetto SQL query",
+    rating: { ok: "Answers it well", warn: "Answers it with effort", bad: "Doesn't answer it" },
+    origins: { tiktok: "TikTok Pixel", facebook: "Facebook Pixel", gtm: "Google Tag Manager", antibots: "Bot protection (stormcaster.js)", trasmed: "Trasmed code", other: "Other", none: "No author" },
+    phases: { delay: "Input delay", processing: "Processing", presentation: "Presentation" },
+    clicks: { next1: "1. Next card (first click)", next: "2. Next card", prev: "3. Previous card", dot5: "4. Slide 5", menu: "5. Main menu" },
+    runs: { with1: "With trackers, session 1", with2: "With trackers, session 2", with3: "With trackers, session 3", without1: "Without trackers, session 1", without2: "Without trackers, session 2" },
+    views: { samples: "DevTools: JS samples", calls: "Perfetto: FunctionCall" },
+    scale: "Scale: 0 to {max} ms, the same for every bar in this question.",
+    source: "Real data from trasmed.com, 2 December 2026: emulated phone, 4x CPU slowdown, headless Chromium, cookies accepted and five clicks. This is lab data: it helps find the cause, but it doesn't replace field data (INP p75 of 384 ms in CrUX).",
+    questions: {
+      which: {
+        tab: "1. Which click is slow?",
+        devtools: ["ok", "The Interactions track marks each click and breaks it down into input delay, processing and presentation, with the INP thresholds."],
+        perfetto: ["warn", "It has the raw EventTiming events, with no breakdown: you have to work out the phases yourself."],
+        verdict: ["t-ok", "<strong>Stay in DevTools.</strong> The two slow clicks, 152 and 168 ms, are <strong>processing</strong>: the time goes to the click handlers, not to input or presentation."],
+      },
+      why: {
+        tab: "2. Why does it take so long?",
+        devtools: ["ok", "The flame chart combines the JavaScript samples with the events and attributes each millisecond to a script: TikTok 62.5 ms, Facebook 40.4 ms, Google Tag Manager 7.5 ms. The carousel code, 1.8 ms."],
+        perfetto: ["warn", "It sees the calls (FunctionCall) with the script URL, but the samples in this trace don't carry it: 42.9 ms of microtasks have no author. DevTools knows they belong to TikTok."],
+        verdict: ["t-ok", "<strong>Stay in DevTools.</strong> To understand one interaction it goes deeper: down to the function and the script, with source maps and a link to the code. Here, 90% of the first click belongs to three trackers."],
+      },
+      all: {
+        tab: "3. Does it happen on every click?",
+        devtools: ["warn", "You have to open the clicks one by one and add them up by hand. The Bottom-up view groups by third party, but it mixes the load, the timers and the clicks."],
+        perfetto: ["ok", "One SQL query gives a row per click and per origin, for the whole session at once. And you can save it and run it again."],
+        verdict: ["t-neutral", "<strong>Now move to Perfetto.</strong> The question is no longer about one click but about all of them, and three patterns show up: a <strong>fixed toll</strong> on every click (about 20 ms, TikTok and Google Tag Manager), a much more expensive <strong>first click</strong> (Facebook initializes, 123 ms in total) and a slow <strong>menu</strong>, mostly because of the site's own code (81 ms of 139)."],
+      },
+      better: {
+        tab: "4. Have we improved?",
+        devtools: ["warn", "You open each trace and compare by eye. With two traces that works; with ten, it doesn't."],
+        perfetto: ["ok", "The same query on each trace (or on all of them at once, with trace_processor) gives before and after numbers you can compare."],
+        verdict: ["t-neutral", "<strong>Perfetto.</strong> Without the three trackers, the first-click handlers go from <strong>122–126 ms to 7–8 ms</strong> in every session. That is an upper bound: what we would gain if they did no work inside the click, not a recommendation to remove them. The realistic fix is to move them out of the interaction, and that is the Modern block."],
+      },
+      beyond: {
+        tab: "5. And beyond the main thread?",
+        devtools: ["ok", "It shows the presentation of each interaction and the page's raster and GPU threads. Here the presentation takes 0 to 11 ms."],
+        perfetto: ["ok", "It has the whole path from finger to pixel (EventLatency, the browser process, Viz), if the trace is recorded with the input categories."],
+        verdict: ["t-warn", "<strong>No need to go further.</strong> Presentation takes 0 to 11 ms: the problem is on the main thread. Opening the whole path here would only be for show. And be careful: with synthetic input (Playwright, the DevTools MCP) the browser stages are not those of a real finger."],
       },
     },
     detailSep: ", ",
