@@ -98,7 +98,7 @@ export default {
       reaction: "L'Alex hi reacciona amb un cor.",
       outcome: "Un títol d'exemple i un repte acceptat: d'aquí surten els tres blocs de la xerrada.",
       notes: [
-        "Abans de començar, una confessió: el títol d'aquesta xerrada no el vaig proposar jo. El 22 de novembre vaig veure a l'agenda del DevFest una xerrada meva que es deia «Web Performance extrem i noves fronteres del Frontend», i li vaig preguntar a l'Alex Alemany si me l'havia passat ell.",
+        "Abans de començar, una confessió: el títol d'aquesta xerrada no el vaig proposar jo. El 22 de novembre vaig veure a l'agenda del DevFest una xerrada meva que es deia «Web Performance extrem i noves fronteres del Frontend», i li vaig preguntar a l'Alex Alemany si aquell títol li havia passat jo.",
         "La resposta va ser que no: en Sergi i en Guillem l'havien posat d'exemple mentre feien el web, i es podia canviar. Però m'agradava massa per canviar-lo, i li vaig dir que intentaria que la xerrada fos extrema de debò. Repte acceptat.",
         "D'aquell títol d'exemple surten els tres blocs: les Core Web Vitals de la descripció, la part extrema, i les noves fronteres del frontend, que són els estàndards moderns de la plataforma. El títol oficial ho diu amb altres paraules, però la idea és la mateixa.",
       ],
@@ -131,7 +131,7 @@ export default {
       reaction: 'Alex reacciona con un corazón.',
       outcome: 'Un título de ejemplo y un reto aceptado: de aquí salen los tres bloques de la charla.',
       notes: [
-        'Antes de empezar, una confesión: el título de esta charla no lo propuse yo. El 22 de noviembre vi en la agenda del DevFest una charla mía que se llamaba «Web Performance extrem i noves fronteres del Frontend» («Web Performance extremo y nuevas fronteras del Frontend»), y le pregunté a Alex Alemany si me lo había pasado él.',
+        'Antes de empezar, una confesión: el título de esta charla no lo propuse yo. El 22 de noviembre vi en la agenda del DevFest una charla mía que se llamaba «Web Performance extrem i noves fronteres del Frontend» («Web Performance extremo y nuevas fronteras del Frontend»), y le pregunté a Alex Alemany si ese título se lo había pasado yo.',
         'La respuesta fue que no: Sergi y Guillem lo habían puesto de ejemplo mientras hacían la web, y se podía cambiar. Pero me gustaba demasiado para cambiarlo, y le dije que intentaría que la charla fuera extrema de verdad. Reto aceptado.',
         'De aquel título de ejemplo salen los tres bloques: las Core Web Vitals de la descripción, la parte extrema, y las nuevas fronteras del frontend, que son los estándares modernos de la plataforma. El título oficial lo dice con otras palabras, pero la idea es la misma.',
       ],
@@ -164,7 +164,7 @@ export default {
       reaction: 'Alex reacts with a heart.',
       outcome: 'A placeholder title and a challenge accepted: that is where the three parts of the talk come from.',
       notes: [
-        'Before we start, a confession: I did not come up with the title of this talk. On 22 November I saw a talk of mine on the DevFest agenda called “Web Performance extrem i noves fronteres del Frontend” (“Extreme web performance and new frontiers of the frontend”), and I asked Alex Alemany whether he had given me the title.',
+        'Before we start, a confession: I did not come up with the title of this talk. On 22 November I saw a talk of mine on the DevFest agenda called “Web Performance extrem i noves fronteres del Frontend” (“Extreme web performance and new frontiers of the frontend”), and I asked Alex Alemany whether I had sent him that title.',
         'He had not: Sergi and Guillem had put it there as a placeholder while they were building the website, and it could be changed. But I liked it too much to change it, and I told him I would try to make the talk truly extreme. Challenge accepted.',
         'The three parts come from that placeholder title: the Core Web Vitals in the description, the extreme part, and the new frontiers of the frontend, which are the modern standards of the platform. The official title says it in other words, but the idea is the same.',
       ],
