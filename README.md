@@ -6,13 +6,15 @@ Extreme web performance: deep trace analysis with Chrome DevTools and Perfetto, 
 
 ## Extreme web performance optimization, Core Web Vitals and the evolution of modern frontend standards
 
-DevFest Menorca 2026, 18 December 2026.
+Talk given in Catalan at DevFest Menorca 2026, on 18 December 2026.
 
-When the usual tools no longer explain why a page is slow, you need to go one level deeper. In this talk we'll go beyond the Lighthouse score. We'll record real traces with the Performance panel in Chrome DevTools and open them in Perfetto to see what happens on the main thread, on the network and in rendering, and how all of it ends up affecting LCP, INP and CLS.
+**Slides:** https://nucliweb.github.io/extreme-web-performance/ (Catalan, Spanish and English). The deck is a web page: `L` switches the language, `?` lists every keyboard shortcut and `N` shows the notes of each slide.
 
-In the second part we'll look at where the platform is heading: modern APIs and patterns that solve performance problems that used to require libraries or workarounds. We'll also see how Modern Web Guidance brings these best practices, along with Baseline compatibility data, straight into coding agents.
+When the usual tools no longer explain why a page is slow, you need to go one level deeper. The talk goes beyond the Lighthouse score: it records real traces with the Performance panel in Chrome DevTools and opens them in Perfetto to see what happens on the main thread, on the network and in rendering, and how all of it ends up affecting LCP, INP and CLS.
 
-You'll leave with a method for investigating performance in depth and criteria for adopting modern standards safely.
+The second part looks at where the platform is heading: modern APIs and patterns that solve performance problems that used to require libraries or workarounds, and how Modern Web Guidance brings these best practices, along with Baseline compatibility data, straight into coding agents.
+
+It closes with a method for investigating performance in depth and criteria for adopting modern standards safely.
 
 ## License
 
